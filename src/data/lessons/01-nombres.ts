@@ -1,0 +1,116 @@
+import type { Lesson } from '../../types'
+
+const lesson: Lesson = {
+  id: '01-nombres',
+  number: 1,
+  title: 'Les nombres de 1 à 10',
+  titleEn: 'Numbers 1 to 10',
+  titleNp: 'संख्या १ देखि १० सम्म',
+  level: 'A1',
+  minutes: 15,
+  goals: [
+    "Apprendre à compter jusqu'à dix: learn to count to ten",
+    "Dire combien d'euros on a sur soi: say how many euros you have on you",
+  ],
+  sections: [
+    {
+      kind: 'cards',
+      title: 'Les nombres de un à dix',
+      intro: 'Tap ▶ to hear each number. Repeat it out loud 3 times.',
+      items: [
+        { num: 1, fr: 'un', say: 'uhn (through the nose)', dev: 'अँ', en: 'one', np: 'एक' },
+        { num: 2, fr: 'deux', say: 'duh (lips rounded)', dev: 'दू', en: 'two', np: 'दुई' },
+        { num: 3, fr: 'trois', say: 'trwah', dev: 'त्र्वा', en: 'three', np: 'तीन' },
+        { num: 4, fr: 'quatre', say: 'katr', dev: 'कात्र', en: 'four', np: 'चार' },
+        { num: 5, fr: 'cinq', say: 'sank', dev: 'सँक', en: 'five', np: 'पाँच' },
+        { num: 6, fr: 'six', say: 'sees', dev: 'सिस', en: 'six', np: 'छ' },
+        { num: 7, fr: 'sept', say: 'set (p is silent)', dev: 'सेत', en: 'seven', np: 'सात' },
+        { num: 8, fr: 'huit', say: 'weet', dev: 'उइत', en: 'eight', np: 'आठ' },
+        { num: 9, fr: 'neuf', say: 'nuhf', dev: 'नफ', en: 'nine', np: 'नौ' },
+        { num: 10, fr: 'dix', say: 'dees', dev: 'दिस', en: 'ten', np: 'दस' },
+      ],
+    },
+    {
+      kind: 'tips',
+      title: 'Pronunciation tips',
+      items: [
+        { title: 'un · nasal', text: 'Let the air go through your nose and don\'t fully say the "n". For feminine words use une ("ün"): une pomme, one apple.' },
+        { title: 'deux · neuf', text: 'No exact Nepali sound. Round your lips as for "ओ", then say "ए".' },
+        { title: 'sept · silent p', text: 'Say "set". The p is never pronounced.' },
+        { title: 'd and t are soft', text: 'French d/t sound like Nepali द / त, not hard English ड / ट.' },
+        { title: 'r in trois, quatre', text: 'Made at the back of the throat, like a soft ग़.' },
+        { title: "Where you'll use them", text: "Age (J'ai huit ans), money, phone numbers, prices, time. They appear in every TEF/TCF listening section." },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Combien as-tu de … ?',
+      intro: '"How many … do you have?" · तिमीसँग कति … छ?',
+      formula: ['Combien de + thing + as-tu ?', "J'ai + number + thing."],
+      rule: "Before a vowel, de becomes d'. So de euros becomes d'euros.",
+      items: [
+        { fr: 'Combien ?', say: 'kohm-byan', en: 'How many? / How much?', np: 'कति?' },
+        { fr: 'as-tu', say: 'ah-tü', en: 'do you have (informal)', np: 'तिमीसँग छ' },
+        { fr: 'avez-vous', say: 'ah-vay-voo', en: 'do you have (formal)', np: 'तपाईंसँग छ' },
+        { fr: "J'ai", say: 'zhay (like "measure")', en: 'I have', np: 'मसँग छ' },
+        { fr: 'sur toi', say: 'sür twah', en: 'on you (right now)', np: 'तिमीसँग (अहिले)' },
+        { fr: "Combien d'euros as-tu sur toi ?", say: 'kohm-byan duh-ro ah-tü sür twah', en: 'How many euros do you have on you?', np: 'तिमीसँग अहिले कति यूरो छ?' },
+        { fr: "J'ai cinq euros.", say: 'zhay san-kuh-ro', en: 'I have five euros.', np: 'मसँग पाँच यूरो छ।' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Liaison: joining sounds',
+      intro: '"Euros" starts with a vowel, so the number links to it. The x and s become a z sound.',
+      items: [
+        { fr: 'un euro', say: 'uh-nuh-ro', en: 'one euro', np: 'एक यूरो' },
+        { fr: 'deux euros', say: 'duh-zuh-ro', en: 'two euros', np: 'दुई यूरो' },
+        { fr: 'trois euros', say: 'trwah-zuh-ro', en: 'three euros', np: 'तीन यूरो' },
+        { fr: 'cinq euros', say: 'san-kuh-ro', en: 'five euros', np: 'पाँच यूरो' },
+        { fr: 'six euros', say: 'see-zuh-ro', en: 'six euros', np: 'छ यूरो' },
+        { fr: 'huit euros', say: 'wee-tuh-ro', en: 'eight euros', np: 'आठ यूरो' },
+        { fr: 'dix euros', say: 'dee-zuh-ro', en: 'ten euros', np: 'दस यूरो' },
+      ],
+    },
+    {
+      kind: 'dialogue',
+      title: 'Mini dialogue',
+      intro: "Listen to the whole conversation, then read Rupesh's lines out loud yourself.",
+      lines: [
+        { who: 'Marie', fr: "Bonjour Rupesh ! Combien d'euros as-tu sur toi ?", en: 'Hi Rupesh! How many euros do you have on you?', np: 'नमस्ते रुपेश! तिमीसँग अहिले कति यूरो छ?' },
+        { who: 'Rupesh', fr: "J'ai dix euros. Et toi ?", en: 'I have ten euros. And you?', np: 'मसँग दस यूरो छ। अनि तिमीसँग?', me: true },
+        { who: 'Marie', fr: "Moi, j'ai trois euros.", en: 'Me, I have three euros.', np: 'मसँग तीन यूरो छ।' },
+      ],
+    },
+    {
+      kind: 'quiz',
+      title: 'Quiz',
+      intro: '10 questions: listen and pick, or translate.',
+      questions: [
+        { question: 'Listen. Which number do you hear?', listen: 'sept', answer: '7', options: ['7', '6', '10', '2'] },
+        { question: 'Listen. Which number do you hear?', listen: 'trois', answer: '3', options: ['3', '4', '8', '1'] },
+        { question: 'Listen. Which number do you hear?', listen: 'neuf', answer: '9', options: ['9', '2', '5', '6'] },
+        { question: 'Listen. Which number do you hear?', listen: 'huit', answer: '8', options: ['8', '1', '4', '10'] },
+        { question: 'How do you say "four" in French?', answer: 'quatre', options: ['quatre', 'cinq', 'trois', 'huit'] },
+        { question: 'How do you say "seven" in French?', answer: 'sept', options: ['sept', 'six', 'dix', 'neuf'] },
+        { question: 'How do you say "two" in French?', answer: 'deux', options: ['deux', 'dix', 'un', 'douze'] },
+        { question: '"I have six euros." in French is…', answer: "J'ai six euros.", options: ["J'ai six euros.", 'Je suis six euros.', 'As-tu six euros ?', "J'ai sept euros."] },
+        { question: 'How many euros do you have on you? (informal)', answer: "Combien d'euros as-tu sur toi ?", options: ["Combien d'euros as-tu sur toi ?", 'Combien de euros as-tu sur toi ?', "J'ai d'euros sur toi.", 'Combien euros tu as ?'] },
+        { question: '"dix euros" sounds like…', listen: 'dix euros', answer: 'dee-zuh-ro', options: ['dee-zuh-ro', 'dix-euros', 'dees-uh-ro', 'dee-ro'] },
+      ],
+    },
+    {
+      kind: 'summary',
+      title: 'Résumé · Summary',
+      points: [
+        '1 to 10: un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix',
+        "Combien de … ? asks \"how many?\". Use d' before a vowel.",
+        "J'ai … means \"I have …\" (मसँग … छ)",
+        'Link the number to euros: deux‿euros sounds like "duh-zuh-ro"',
+        "Formal: Combien d'euros avez-vous ? Informal: as-tu",
+      ],
+    },
+  ],
+}
+
+export default lesson

@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Colours and fonts used everywhere. Change them here to restyle the whole site. */
+@theme {
+  --color-fr-blue: #1f3fa8;
+  --color-fr-deep: #142c7a;
+  --color-fr-red: #e1263b;
+  --color-fr-bg: #eef2fb;
+  --color-fr-soft: #e6ecfa;
+  --color-fr-line: #d9e0f0;
+  --color-fr-mute: #57607a;
+  --font-display: "Outfit", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-np: "Noto Sans Devanagari", "Inter", sans-serif;
+}
+
+body {
+  @apply bg-fr-bg text-slate-900 font-sans antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-fr-red);
+  outline-offset: 2px;
+}
+
+@keyframes pop {
+  from { transform: scale(0.85); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}
+.animate-pop { animation: pop 0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

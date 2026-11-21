@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { StoreProvider } from './lib/store'
 import Layout from './components/Layout'
@@ -11,7 +12,7 @@ import PracticePage from './pages/PracticePage'
 export default function App() {
   return (
     <StoreProvider>
-      <BrowserRouter>
+      <BrowserRouter basename="/ruain_french_v1">
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />

@@ -8,6 +8,18 @@ export interface Entry {
   en: string
   np: string
   num?: number
+  /** Picture for the word. With `num`, it is repeated (e.g. 💶 three times for "trois euros"). */
+  emoji?: string
+  /** Memory trick in English / Nepali */
+  memo?: string
+  memoNp?: string
+}
+
+/** "In simple words" explanation shown at the top of a section, with a picture. */
+export interface Simple {
+  emoji?: string
+  en: string
+  np: string
 }
 
 export interface Tip {
@@ -31,13 +43,22 @@ export interface QuizQuestion {
   options: string[]
 }
 
-export type Section =
-  | { kind: 'cards'; title: string; intro?: string; items: Entry[] }
-  | { kind: 'table'; title: string; intro?: string; formula?: string[]; rule?: string; items: Entry[] }
-  | { kind: 'tips'; title: string; items: Tip[] }
-  | { kind: 'dialogue'; title: string; intro?: string; lines: DialogueLine[] }
-  | { kind: 'quiz'; title: string; intro?: string; questions: QuizQuestion[] }
-  | { kind: 'summary'; title: string; points: string[] }
+interface SectionBase {
+  title: string
+  intro?: string
+  simple?: Simple
+}
+
+export type Section = SectionBase &
+  (
+    | { kind: 'cards'; items: Entry[] }
+    /** `formula` parts are split on " + "; write slots in brackets: "J'ai + [number] + [thing]". `liaison` draws the sound links. */
+    | { kind: 'table'; formula?: string[]; rule?: string; liaison?: boolean; items: Entry[] }
+    | { kind: 'tips'; items: Tip[] }
+    | { kind: 'dialogue'; lines: DialogueLine[] }
+    | { kind: 'quiz'; questions: QuizQuestion[] }
+    | { kind: 'summary'; points: string[] }
+  )
 
 export interface Lesson {
   id: string

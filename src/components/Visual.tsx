@@ -1,0 +1,146 @@
+// Pictures made automatically from lesson data. No image files or AI service needed:
+//  - numbers → "ten frame" (dots in rows of five, the way children learn to count)
+//  - emoji + num → the picture repeated (💶 × 3)
+//  - formulas → coloured building blocks
+//  - liaison → the silent letter that joins the next word, drawn with ‿
+import type { Entry, Simple } from '../types'
+import { useStore } from '../lib/store'
+import { T } from '../lib/i18n'
+
+export const hasPicture = (e: Pick<Entry, 'num' | 'emoji'>) => !!e.emoji || (e.num !== undefined && e.num <= 20)
+
+/** Dots in rows of five. 7 = one full row + two. */
+export function TenFrame({ n, size = 'md' }: { n: number; size?: 'sm' | 'md' | 'lg' }) {
+  const frames = Math.max(1, Math.ceil(n / 10))
+  const dot = size === 'lg' ? 'size-7 sm:size-8' : size === 'md' ? 'size-5' : 'size-2.5'
+  const gap = size === 'sm' ? 'gap-0.5 p-0.5' : 'gap-1.5 p-1.5'
+  return (
+    <span className="inline-flex flex-wrap justify-center gap-2" role="img" aria-label={String(n)}>
+      {Array.from({ length: frames }, (_, f) => (
+        <span key={f} className={`inline-grid grid-cols-5 rounded-lg border-2 border-fr-line bg-surface ${gap}`}>
+          {Array.from({ length: 10 }, (_, i) => {
+            const on = f * 10 + i < n
+            return (
+              <span
+                key={i}
+                className={`${dot} rounded-full transition ${on ? (i < 5 ? 'bg-fr-red' : 'bg-fr-blue') : 'bg-fr-soft'}`}
+              />
+            )
+          })}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+/** Best picture for a word, or nothing. */
+export function EntryPicture({ e, size = 'md' }: { e: Pick<Entry, 'num' | 'emoji' | 'fr'>; size?: 'sm' | 'md' | 'lg' }) {
+  if (e.emoji && e.num !== undefined) {
+    // Same rows of five as the counting frame, so the learner sees "how many" at a glance.
+    const n = Math.min(e.num, 10)
+    const text = size === 'lg' ? 'text-4xl gap-1.5' : size === 'md' ? 'text-2xl gap-1' : 'text-sm gap-0.5'
+    return (
+      <span className={`inline-grid grid-cols-5 ${text} leading-none`} role="img" aria-label={`${e.num} ${e.emoji}`}>
+        {Array.from({ length: n }, (_, i) => <span key={i}>{e.emoji}</span>)}
+      </span>
+    )
+  }
+  if (e.emoji) {
+    const text = size === 'lg' ? 'text-7xl' : size === 'md' ? 'text-4xl' : 'text-2xl'
+    return <span className={`${text} leading-none`} role="img" aria-label={e.fr}>{e.emoji}</span>
+  }
+  if (e.num !== undefined && e.num <= 20) return <TenFrame n={e.num} size={size} />
+  return null
+}
+
+const BLOCK_COLORS = [
+  'bg-fr-blue text-white',
+  'bg-amber-400 text-slate-900',
+  'bg-fr-red text-white',
+  'bg-emerald-600 text-white',
+  'bg-violet-600 text-white',
+]
+
+/** "Combien de + [thing] + as-tu ?" → coloured blocks. [slots] are dashed: you fill them in. */
+export function FormulaBlocks({ formula }: { formula: string[] }) {
+  return (
+    <div className="space-y-3 rounded-2xl border border-fr-line bg-surface p-4 sm:p-5">
+      <div className="text-xs font-semibold uppercase tracking-wide text-fr-mute">🧱 <T k="buildingBlocks" /></div>
+      {formula.map((line, li) => (
+        <div key={li} className="flex flex-wrap items-center gap-2">
+          {line.split(/\s+\+\s+/).map((part, i, arr) => {
+            const slot = /^\[.*\]/.test(part)
+            const label = part.replace(/^\[(.*?)\]/, '$1')
+            return (
+              <span key={i} className="flex items-center gap-2">
+                <span
+                  className={`rounded-xl px-3 py-2 font-display text-lg font-semibold shadow-sm ${slot ? 'border-2 border-dashed border-fr-mute/60 bg-fr-soft italic text-fr-mute' : BLOCK_COLORS[i % BLOCK_COLORS.length]}`}
+                >
+                  {label}
+                </span>
+                {i < arr.length - 1 && <span className="text-xl font-bold text-fr-mute">+</span>}
+              </span>
+            )
+          })}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+const VOWEL = /^[aeiouyhàâéèêëîïôûùüœ]/i
+
+/** Draw liaison: "deux euros" → deu[x]‿euros with the linking letter in red. */
+export function LiaisonText({ fr }: { fr: string }) {
+  const words = fr.split(' ')
+  return (
+    <span>
+      {words.map((w, i) => {
+        const next = words[i + 1]
+        const links = next && VOWEL.test(next) && /[sxtdnzfp]$/i.test(w)
+        if (!links) return <span key={i}>{w}{i < words.length - 1 ? ' ' : ''}</span>
+        return (
+          <span key={i}>
+            {w.slice(0, -1)}
+            <span className="text-fr-red">{w.slice(-1)}</span>
+            <svg viewBox="0 0 20 10" className="mx-px inline-block h-[0.45em] w-[0.9em] translate-y-[0.3em] text-fr-red" aria-hidden="true">
+              <path d="M1 1 Q10 12 19 1" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          </span>
+        )
+      })}
+    </span>
+  )
+}
+
+/** Friendly explanation box with a big picture. */
+export function SimpleBox({ simple }: { simple: Simple }) {
+  const { prefs } = useStore()
+  const showEn = prefs.uiLang !== 'np'
+  const showNp = prefs.uiLang !== 'en'
+  return (
+    <div className="mb-6 flex gap-4 rounded-2xl border border-emerald-500/30 bg-emerald-50 p-4 sm:p-5 dark:bg-emerald-500/10">
+      {simple.emoji && <div className="grid size-16 shrink-0 place-items-center rounded-2xl bg-surface text-4xl shadow-sm sm:size-20 sm:text-5xl" aria-hidden="true">{simple.emoji}</div>}
+      <div className="min-w-0">
+        <div className="text-sm font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">🧠 <T k="inSimpleWords" /></div>
+        {showEn && <p className="mt-1">{simple.en}</p>}
+        {showNp && <p className={`font-np ${showEn ? 'mt-1 text-[15px] text-fr-mute' : 'mt-1'}`}>{simple.np}</p>}
+      </div>
+    </div>
+  )
+}
+
+/** 💡 memory trick line */
+export function MemoLine({ e, className = '' }: { e: Pick<Entry, 'memo' | 'memoNp'>; className?: string }) {
+  const { prefs } = useStore()
+  if (!e.memo && !e.memoNp) return null
+  const en = prefs.uiLang !== 'np' && e.memo
+  const np = prefs.uiLang !== 'en' && e.memoNp
+  return (
+    <div className={`rounded-lg bg-amber-50 px-2.5 py-1.5 text-sm dark:bg-amber-400/10 ${className}`}>
+      💡 {en}
+      {en && np && ' · '}
+      {np && <span className="font-np">{np}</span>}
+    </div>
+  )
+}

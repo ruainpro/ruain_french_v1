@@ -27,41 +27,65 @@ To reset the environment, delete `node_modules/` and run the setup again.
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Check the code for mistakes |
 
-## 3. Project structure
+## 3. Features
+
+- **Course map:** Level (A1 → B2 / NCLC 7) › Unit › Lesson › Section tabs. Lessons that aren't written yet show as "Coming soon".
+- **English / नेपाली / both interface:** switch from the top bar. In Settings you can hide pronunciation, English or Nepali to test yourself.
+- **Notes:** a 📝 panel in every lesson (linked to the section you're on) plus a full **Notebook**, with search, tags, level filter, pin, templates, French accent bar (é è ç …), simple Markdown, and export to `.md`.
+- **My words:** tap ☆ on any word to save it, then review it with spaced-repetition flashcards. The **Dictionary** tab searches every word in every lesson (accents optional: `francais` finds `français`).
+- **Progress:** sections tick off with "Done · next", lesson rings and level bars fill up, daily streak, best quiz score.
+- **Pictures that teach:** generated automatically from the lesson data, with no image files: counting frames for numbers, emoji pictures (`emoji`), coloured sentence building blocks (`formula`), and liaison arcs (`liaison: true`). Each section can have a 🧠 "In simple words" box (`simple`), and each word a 💡 memory trick (`memo` / `memoNp`).
+- **Memorise each section:** 3 guided steps under every word / dialogue section: Flashcards → Quick quiz → Spell it (or Build sentences). A 🏅 appears on the tab when all three are done.
+- **Practice hub** (`/practice`): choose Everything › Level › Unit › Lesson › Section, *My saved words* or *My mistakes*, then a mode: flashcards, mixed quiz, listening, picture quiz, spelling, match pairs, sentence builder, or a **timed mock exam** scored by skill (listening, reading, writing, sentence building). Questions are generated from the lesson content, so new lessons get practice for free.
+- **My mistakes:** every wrong answer is remembered and leaves the list after two right answers in a row.
+- **Links & references:** attach your own videos, articles, podcasts, PDFs or exercises to the whole course, a level, a lesson or a single section. They show in the lesson's 🔗 panel, under the section, and in *Notebook → Library* (with a built-in YouTube player and a list of trusted free resources).
+- **Dark mode**, and **Backup / Restore** (Settings) to move your notes and progress to another device. All data stays in the browser (`localStorage`).
+
+## 4. Project structure
 
 ```
 src/
-├─ data/lessons/        ← LESSON CONTENT (you edit these most)
-│  ├─ 01-nombres.ts
-│  └─ index.ts          ← list of all lessons
-├─ components/          ← reusable UI: SpeakButton, WordTable, NumberCards, Dialogue, Quiz, Layout
-├─ pages/               ← Home (lesson list), LessonPage
+├─ data/
+│  ├─ course.ts          ← COURSE MAP: levels → units → lessons (titles in FR/EN/NP)
+│  ├─ resources.ts       ← trusted free resources shown in the Library
+│  └─ lessons/           ← LESSON CONTENT (you edit these most)
+│     ├─ 01-nombres.ts
+│     └─ index.ts        ← list of all written lessons
+├─ components/           ← Layout (top bar, sidebar, bottom tabs), CourseTree, SettingsDialog,
+│                           NotesPanel, NoteEditor, Markdown, WordTable, NumberCards, Dialogue, Quiz …
+├─ pages/                ← Home, CoursePage, LessonPage, PracticePage, NotebookPage (+ LibraryView), WordsPage
 ├─ lib/
-│  ├─ speech.ts         ← French text-to-speech
-│  └─ settings.tsx      ← slow voice and saved quiz scores
-├─ types.ts             ← the shape every lesson must follow
-├─ index.css            ← colours and fonts (change the theme here)
-└─ App.tsx              ← routes:  /   and   /lesson/:id
-public/                 ← icons, _redirects (for Cloudflare)
+│  ├─ store.tsx          ← saved data: preferences, progress, notes, words, backup
+│  ├─ i18n.tsx           ← interface text in English + Nepali (add new labels here)
+│  ├─ practice.ts        ← question generator (quiz, listening, spelling, builder, mock exam)
+│  ├─ progress.ts        ← lesson status helpers, accent-free search
+│  └─ speech.ts          ← French text-to-speech
+├─ types.ts              ← the shape every lesson must follow
+├─ index.css             ← colours (light + dark) and fonts
+└─ App.tsx               ← routes: /  /course  /lesson/:id  /practice  /notes  /words
+public/                  ← icons, _redirects (for Cloudflare)
 ```
 
-## 4. Add a new lesson
+## 5. Add a new lesson
 
-1. Copy `src/data/lessons/01-nombres.ts` to `02-your-topic.ts`.
-2. Change `id`, `number`, `title` and the content. TypeScript will warn you if anything is missing.
+1. Pick a lesson in `src/data/course.ts` (for example `a1-salutations`). That `id` is the lesson's file id.
+2. Copy `src/data/lessons/01-nombres.ts` to `02-salutations.ts` and set `id: 'a1-salutations'`, then change the title and content. TypeScript will warn you if anything is missing.
 3. Register it in `src/data/lessons/index.ts`:
    ```ts
-   import l02 from './02-your-topic'
+   import l02 from './02-salutations'
    export const lessons: Lesson[] = [l01, l02]
    ```
-4. Run `npm run dev` and check it.
+4. Run `npm run dev`. The lesson's "Coming soon" badge is replaced by a link automatically.
 
 Section types you can use in a lesson: `cards`, `table`, `tips`, `dialogue`, `quiz`, `summary` (see `src/types.ts`).
+Optional extras that make a lesson easier: `simple` on any section, `emoji` / `memo` / `memoNp` on any word, `formula` with `[slots]` and `liaison: true` on tables. See `01-nombres.ts` for examples.
+To add a new unit or level, edit `course.ts`.
 
-## 5. Add a feature
+### Add a feature
 
 - A new kind of section: add it to `Section` in `types.ts`, create a component in `components/`, and add a `case` in `pages/LessonPage.tsx`.
-- A new page: create it in `pages/` and add a `<Route>` in `App.tsx`.
+- A new page: create it in `pages/`, add a `<Route>` in `App.tsx`, and (optionally) a tab in `NAV` in `components/Layout.tsx`.
+- New interface text: add a `key: ['English', 'नेपाली']` line to `lib/i18n.tsx` and use `<T k="key" />`.
 
 ## 6. Deploy (free) with Cloudflare Pages
 

@@ -1,35 +1,71 @@
 @import "tailwindcss";
 
+/* Dark mode follows the `dark` class on <html> (set from Settings → Appearance). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Colours and fonts used everywhere. Change them here to restyle the whole site. */
 @theme {
-  --color-fr-blue: #1f3fa8;
-  --color-fr-deep: #142c7a;
-  --color-fr-red: #e1263b;
-  --color-fr-bg: #eef2fb;
-  --color-fr-soft: #e6ecfa;
-  --color-fr-line: #d9e0f0;
-  --color-fr-mute: #57607a;
+  --color-fr-blue: #1f3fa8;   /* brand background (hero, primary buttons) */
+  --color-fr-deep: #142c7a;   /* header */
+  --color-fr-red: #e1263b;    /* accent */
+  --color-fr-link: #1f3fa8;   /* blue text */
+  --color-fr-bg: #f3f5fb;     /* page background */
+  --color-surface: #ffffff;   /* cards */
+  --color-ink: #0f172a;       /* main text */
+  --color-fr-soft: #e6ecfa;   /* soft buttons, chips */
+  --color-fr-line: #dde3f1;   /* borders */
+  --color-fr-mute: #57607a;   /* secondary text */
   --font-display: "Outfit", "Inter", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-np: "Noto Sans Devanagari", "Inter", sans-serif;
 }
 
+.dark {
+  --color-fr-blue: #2a4bc0;
+  --color-fr-deep: #0e1530;
+  --color-fr-red: #ff4d5e;
+  --color-fr-link: #9fb4ff;
+  --color-fr-bg: #0b1020;
+  --color-surface: #131a2e;
+  --color-ink: #e6eaf5;
+  --color-fr-soft: #1d2645;
+  --color-fr-line: #29345a;
+  --color-fr-mute: #9aa4c0;
+  color-scheme: dark;
+}
+
 body {
-  @apply bg-fr-bg text-slate-900 font-sans antialiased;
-  padding-bottom: env(safe-area-inset-bottom);
+  @apply bg-fr-bg text-ink font-sans antialiased;
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 3px solid var(--color-fr-red);
   outline-offset: 2px;
 }
+
+button:not(:disabled) { cursor: pointer; }
+
+/* Devanagari needs a bit more line height to stay readable */
+.font-np { line-height: 1.65; }
 
 @keyframes pop {
   from { transform: scale(0.85); opacity: 0.4; }
   to { transform: none; opacity: 1; }
 }
 .animate-pop { animation: pop 0.25s ease-out; }
+
+@keyframes slide-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.animate-slide-up { animation: slide-up 0.2s ease-out; }
+
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

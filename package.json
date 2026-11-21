@@ -1,6 +1,8 @@
 {
   "name": "french-course",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,7 +11,11 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "phone": "vite --host"
+    "phone": "vite --host",
+    "predev": "node scripts/check-node.mjs",
+    "prebuild": "node scripts/check-node.mjs",
+    "prepreview": "node scripts/check-node.mjs",
+    "prephone": "node scripts/check-node.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

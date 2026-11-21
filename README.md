@@ -116,6 +116,17 @@ git push
 ```
 Cloudflare rebuilds and publishes automatically in about a minute. Pushing to another branch gives you a separate preview link for testing.
 
+## 6b. Deploy with GitHub Pages (current setup)
+
+The site is published at `https://ruainpro.github.io/ruain_french_v1/`.
+
+- `vite.config.ts` has `base: '/ruain_french_v1/'` (must match the repository name), and the router uses the same base automatically.
+- `.github/workflows/deploy.yml` builds the site and publishes `dist/` on every push to `main`.
+- **One-time:** on GitHub open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions** (not "Deploy from a branch", which shows a blank page because it serves the unbuilt source).
+- Check progress in the repository's **Actions** tab. The site updates about a minute after a successful run.
+
+> If the page is blank locally, check `node -v`. It must be 22 or newer: run `nvm use` in this folder.
+
 ## 7. Install on iPhone / iPad
 
 Open the site in **Safari**, tap **Share**, then **Add to Home Screen**. It opens full-screen like an app and works offline after the first visit.

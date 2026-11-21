@@ -12,7 +12,7 @@ import PracticePage from './pages/PracticePage'
 export default function App() {
   return (
     <StoreProvider>
-      <BrowserRouter basename="/ruain_french_v1">
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />

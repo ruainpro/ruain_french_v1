@@ -7,7 +7,7 @@ import type { Entry, Simple } from '../types'
 import { useStore } from '../lib/store'
 import { T } from '../lib/i18n'
 
-export const hasPicture = (e: Pick<Entry, 'num' | 'emoji'>) => !!e.emoji || (e.num !== undefined && e.num <= 20)
+export const hasPicture = (e: Pick<Entry, 'num' | 'emoji'>) => !!e.emoji || (e.num !== undefined && e.num <= 100)
 
 /** Dots in rows of five. 7 = one full row + two. */
 export function TenFrame({ n, size = 'md' }: { n: number; size?: 'sm' | 'md' | 'lg' }) {
@@ -33,6 +33,28 @@ export function TenFrame({ n, size = 'md' }: { n: number; size?: 'sm' | 'md' | '
   )
 }
 
+/** Base-ten blocks for 21–100: each bar is ten, each dot is one. 47 = ▮▮▮▮ ••••••• */
+export function BaseTen({ n, size = 'md' }: { n: number; size?: 'sm' | 'md' | 'lg' }) {
+  const tens = Math.floor(n / 10)
+  const ones = n % 10
+  const bar = size === 'lg' ? 'h-16 w-3' : size === 'md' ? 'h-12 w-2.5' : 'h-7 w-1.5'
+  const dot = size === 'lg' ? 'size-3.5' : size === 'md' ? 'size-2.5' : 'size-1.5'
+  return (
+    <span className="inline-flex items-end gap-2" role="img" aria-label={`${tens} × 10 + ${ones}`}>
+      <span className="inline-flex items-end gap-0.5">
+        {Array.from({ length: tens }, (_, i) => (
+          <span key={i} className={`${bar} rounded-sm ${i % 2 ? 'bg-fr-blue' : 'bg-fr-blue/80'} ${i >= 6 ? 'ring-2 ring-fr-red/60' : ''}`} />
+        ))}
+      </span>
+      {ones > 0 && (
+        <span className="inline-grid grid-cols-5 gap-0.5">
+          {Array.from({ length: ones }, (_, i) => <span key={i} className={`${dot} rounded-full bg-fr-red`} />)}
+        </span>
+      )}
+    </span>
+  )
+}
+
 /** Best picture for a word, or nothing. */
 export function EntryPicture({ e, size = 'md' }: { e: Pick<Entry, 'num' | 'emoji' | 'fr'>; size?: 'sm' | 'md' | 'lg' }) {
   if (e.emoji && e.num !== undefined) {
@@ -50,6 +72,7 @@ export function EntryPicture({ e, size = 'md' }: { e: Pick<Entry, 'num' | 'emoji
     return <span className={`${text} leading-none`} role="img" aria-label={e.fr}>{e.emoji}</span>
   }
   if (e.num !== undefined && e.num <= 20) return <TenFrame n={e.num} size={size} />
+  if (e.num !== undefined && e.num <= 100) return <BaseTen n={e.num} size={size} />
   return null
 }
 
@@ -127,6 +150,24 @@ export function SimpleBox({ simple }: { simple: Simple }) {
         {showNp && <p className={`font-np ${showEn ? 'mt-1 text-[15px] text-fr-mute' : 'mt-1'}`}>{simple.np}</p>}
       </div>
     </div>
+  )
+}
+
+/** Gender badge (blue m. / red f.) and plural form under a noun. */
+export function WordMeta({ e, className = '' }: { e: Pick<Entry, 'g' | 'pl'>; className?: string }) {
+  if (!e.g && !e.pl) return null
+  return (
+    <span className={`flex flex-wrap items-center gap-1.5 text-xs ${className}`}>
+      {e.g && (
+        <span
+          title={e.g === 'm' ? 'masculine' : 'feminine'}
+          className={`rounded px-1.5 py-0.5 font-bold ${e.g === 'm' ? 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'}`}
+        >
+          {e.g === 'm' ? 'm.' : 'f.'}
+        </span>
+      )}
+      {e.pl && <span className="text-fr-mute">pl. <span className="font-semibold">{e.pl}</span></span>}
+    </span>
   )
 }
 

@@ -126,14 +126,15 @@ export function buildPool(scope: Scope, saved: { fr: string; say: string; dev?: 
 export const scopeKey = (s: Scope) => [s.kind, s.id, s.section].filter((x) => x !== undefined).join(':')
 
 function eligible(t: QType, it: Item) {
-  if (t === 'picture') return !it.sentence && hasPicture(it)
+  // Ordinals (with a `big` label like "2e") share pictures with cardinals, so they are not used for picture questions.
+  if (t === 'picture') return !it.sentence && !it.big && hasPicture(it) && tokenize(it.fr).length <= 4
   if (t === 'spell') return it.fr.length <= 32
   if (t === 'build') return tokenize(it.fr).length >= 3
   if (t === 'given') return false
   return true
 }
 
-function distractors(it: Item, pool: Item[], field: 'fr' | 'en', n = 3): Item[] {
+function distractors(it: Item, pool: Item[], field: 'fr' | 'en', n = 3, samePicture = false): Item[] {
   const all = everything()
   const same = (x: Item) => !!x.sentence === !!it.sentence
   const candidates = dedupe([...shuffle(pool.filter(same)), ...shuffle(all.filter(same)), ...shuffle(all)])
@@ -142,6 +143,8 @@ function distractors(it: Item, pool: Item[], field: 'fr' | 'en', n = 3): Item[] 
   for (const c of candidates) {
     const k = normalize(c[field])
     if (used.has(k)) continue
+    // When the question shows a picture, a wrong answer must not have the same picture.
+    if (samePicture && c.num === it.num && c.emoji === it.emoji) continue
     used.add(k)
     out.push(c)
     if (out.length === n) break
@@ -162,7 +165,7 @@ function makeQ(u: Unit, t: QType, poolItems: Item[]): Q {
     return { type: t, item: it, answer: it.fr, tokens: mixed }
   }
   const field = t === 'meaning' ? 'en' : 'fr'
-  return { type: t, item: it, answer: it.fr, options: shuffle([it, ...distractors(it, poolItems, field)]).map((x) => ({ key: x.fr, item: x })) }
+  return { type: t, item: it, answer: it.fr, options: shuffle([it, ...distractors(it, poolItems, field, 3, t === 'picture' || t === 'french')]).map((x) => ({ key: x.fr, item: x })) }
 }
 
 /**

@@ -125,7 +125,12 @@ export default function WordsPage() {
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
-      <h1 className="font-display text-3xl font-bold sm:text-4xl"><T k="myWords" /></h1>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="mr-auto font-display text-3xl font-bold sm:text-4xl"><T k="myWords" /></h1>
+        <Link to="/lists" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-fr-soft px-4 font-semibold">
+          📚 <T k="wordLists" />
+        </Link>
+      </div>
 
       <div role="tablist" className="mt-5 grid grid-cols-3 gap-1 rounded-2xl bg-fr-soft p-1">
         {TABS.map((x) => (

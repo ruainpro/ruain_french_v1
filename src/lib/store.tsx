@@ -28,6 +28,8 @@ export interface Progress {
   memo: Record<string, string[]>
   /** French text → times answered wrong (cleared after 2 right answers in a row) */
   mistakes: Record<string, number>
+  /** Words the learner marked "I know this" on a word list */
+  known: string[]
 }
 
 export type ResourceKind = 'video' | 'article' | 'audio' | 'exercise' | 'book' | 'other'
@@ -117,7 +119,7 @@ const defaultPrefs: Prefs = {
   showEn: true,
   showNp: true,
 }
-const defaultProgress: Progress = { best: legacy('best', {}), done: {}, days: [], practice: {}, memo: {}, mistakes: {} }
+const defaultProgress: Progress = { best: legacy('best', {}), done: {}, days: [], practice: {}, memo: {}, mistakes: {}, known: [] }
 
 export const today = () => {
   const d = new Date()
@@ -165,6 +167,7 @@ interface Store {
   savePractice: (key: string, pct: number) => void
   markMemo: (lessonId: string, section: number, step: string) => void
   recordAnswer: (fr: string, correct: boolean) => void
+  toggleKnown: (fr: string) => void
   resources: Resource[]
   addResource: (r: Omit<Resource, 'id' | 'createdAt' | 'done'>) => Resource
   updateResource: (id: string, patch: Partial<Resource>) => void
@@ -273,6 +276,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  const toggleKnown = useCallback((fr: string) => {
+    setProgress((p) => {
+      const known = p.known ?? []
+      return { ...p, known: known.includes(fr) ? known.filter((x) => x !== fr) : [...known, fr] }
+    })
+  }, [])
+
   const addResource = useCallback((r: Omit<Resource, 'id' | 'createdAt' | 'done'>) => {
     const res: Resource = { ...r, id: uid(), createdAt: Date.now(), done: false }
     setResources((rs) => [res, ...rs])
@@ -295,7 +305,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (Array.isArray(data.resources)) setResources(data.resources)
   }, [])
   const resetAll = useCallback(() => {
-    setProgress({ best: {}, done: {}, days: [], practice: {}, memo: {}, mistakes: {} })
+    setProgress({ best: {}, done: {}, days: [], practice: {}, memo: {}, mistakes: {}, known: [] })
     setNotes([])
     setWords([])
     setResources([])
@@ -305,7 +315,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     prefs, setPref, progress, markDone, saveScore, setLast,
     notes, addNote, updateNote, deleteNote,
     words, isSaved, toggleWord, reviewWord, removeWord,
-    savePractice, markMemo, recordAnswer,
+    savePractice, markMemo, recordAnswer, toggleKnown,
     resources, addResource, updateResource, deleteResource,
     exportAll, importAll, resetAll,
   }

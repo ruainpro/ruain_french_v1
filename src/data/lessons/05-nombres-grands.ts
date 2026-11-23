@@ -1,0 +1,127 @@
+import type { Lesson } from '../../types'
+
+const lesson: Lesson = {
+  id: 'a1-nombres-grands',
+  number: 5,
+  title: 'De cent à un million',
+  titleEn: '100 to a million',
+  titleNp: 'सय देखि दस लाख सम्म',
+  level: 'A1',
+  activity: 'numbers',
+  cover: '🏗️💵📆',
+  minutes: 20,
+  goals: [
+    'Dire les centaines, les milliers et les millions: say hundreds, thousands and millions',
+    'Lire les prix, les années et les décimales: read prices, years and decimals the French way',
+  ],
+  sections: [
+    {
+      kind: 'cards',
+      title: 'Les grands nombres',
+      intro: 'Big numbers are built from small ones you already know.',
+      simple: {
+        emoji: '🏗️',
+        en: 'Big numbers are like stacking boxes: [how many] + cent (100), [how many] + mille (1,000), [how many] + million. Then add the small number you know: deux mille vingt-six = 2,000 + 26.',
+        np: 'ठूला संख्या बाकस थुपार्नु जस्तै हुन्: [कति] + cent (सय), [कति] + mille (हजार), [कति] + million (दस लाख)। अनि आफूलाई आउने सानो संख्या जोड्नुहोस्: deux mille vingt-six = २००० + २६।',
+      },
+      items: [
+        { num: 100, fr: 'cent', say: 'son', dev: 'साँ', en: 'one hundred', np: 'सय (१००)', memo: 'Like "cent" (1/100 of a dollar). Never "un cent".', memoNp: 'सेन्ट (डलरको सयौं भाग) जस्तै। "un cent" होइन।' },
+        { num: 101, fr: 'cent un', say: 'son-uhn', en: 'one hundred and one', np: '१०१', memo: 'No "et", no hyphen: cent un.', memoNp: '"et" र हाइफन छैन: cent un।' },
+        { num: 200, fr: 'deux cents', say: 'duh son', en: 'two hundred', np: 'दुई सय (२००)', memo: 's because nothing follows.', memoNp: 'पछाडि केही नभएकोले s लाग्छ।' },
+        { num: 250, fr: 'deux cent cinquante', say: 'duh son san-kont', en: 'two hundred and fifty', np: '२५०', memo: 'No s on cent: a number follows.', memoNp: 'पछाडि संख्या आएकोले cent मा s छैन।' },
+        { num: 1000, fr: 'mille', say: 'meel', dev: 'मिल', en: 'one thousand', np: 'हजार (१ ०००)', memo: 'A millennium = 1,000 years. Never "un mille".', memoNp: 'सहस्राब्दी (millennium) = १००० वर्ष। "un mille" होइन।' },
+        { num: 2000, fr: 'deux mille', say: 'duh meel', en: 'two thousand', np: 'दुई हजार', memo: 'mille never takes an s.', memoNp: 'mille मा कहिल्यै s लाग्दैन।' },
+        { num: 2026, fr: 'deux mille vingt-six', say: 'duh meel vant-sees', en: '2026', np: 'दुई हजार छब्बीस', memo: 'Years are said like normal numbers.', memoNp: 'वर्ष सामान्य संख्या जस्तै भनिन्छ।' },
+        { num: 10000, fr: 'dix mille', say: 'dee meel', en: 'ten thousand', np: 'दस हजार', memo: '10 × 1,000', memoNp: '१० × १ ०००' },
+        { num: 100000, fr: 'cent mille', say: 'son meel', en: 'one hundred thousand', np: 'एक लाख', memo: '100 × 1,000 = one lakh (एक लाख).', memoNp: '१०० × १ ००० = एक लाख।' },
+        { num: 1000000, fr: 'un million', say: 'uhn mee-lyohn', dev: 'अँ मिल्यों', en: 'one million', np: 'दस लाख', memo: 'Say "un million" (with un). 1,000,000 = दस लाख.', memoNp: '"un million" भन्नुहोस्। १० लाख।' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Les règles du s',
+      intro: 'When to add s · s कहिले थप्ने',
+      simple: {
+        emoji: '🔤',
+        en: 'Three small rules: cent gets an s only at the end (deux cents). mille NEVER gets an s. million is a noun, so it always takes s in the plural (deux millions).',
+        np: 'तीन साना नियम: cent मा अन्त्यमा मात्र s (deux cents)। mille मा कहिल्यै s लाग्दैन। million नाम हो, बहुवचनमा सधैं s (deux millions)।',
+      },
+      formula: ['[deux, trois …] + cents', '[deux, trois …] + cent + [number]'],
+      rule: 'cents: s only when multiplied and nothing follows. mille: never s. millions: always s in the plural.',
+      items: [
+        { fr: 'trois cents', say: 'trwah son', en: '300', np: '३००' },
+        { fr: 'trois cent dix', say: 'trwah son dees', en: '310', np: '३१०' },
+        { fr: 'cinq mille', say: 'san meel', en: '5,000', np: '५ ०००' },
+        { fr: 'mille neuf cent quatre-vingt-dix-neuf', say: 'meel nuhf son ka-truh-van-deez-nuhf', en: '1999', np: '१९९९' },
+        { fr: 'deux millions', say: 'duh mee-lyohn', en: '2,000,000', np: 'बीस लाख' },
+        { fr: 'un million de dollars', say: 'uhn mee-lyohn duh do-lar', en: 'a million dollars', np: 'दस लाख डलर' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Écrire les nombres à la française',
+      intro: 'Comma for decimals, space for thousands · दशमलवमा अल्पविराम, हजारमा खाली ठाउँ',
+      simple: {
+        emoji: '✍️',
+        en: 'France and Canada swap the English marks: 3,5 means three and a half, and 1 200 means one thousand two hundred. Prices put the $ after: 12,50 $.',
+        np: 'फ्रान्स र क्यानडाले अंग्रेजी चिन्ह उल्टो प्रयोग गर्छन्: 3,5 = साढे तीन, र 1 200 = एक हजार दुई सय। मूल्यमा $ पछाडि: 12,50 $।',
+      },
+      rule: 'Decimal: virgule (comma). Thousands: a space. Percent: pour cent.',
+      items: [
+        { fr: 'trois virgule cinq', say: 'trwah veer-gül sank', en: '3.5 (written 3,5)', np: '३.५' },
+        { fr: 'douze dollars cinquante', emoji: '💵', say: 'dooz do-lar san-kont', en: '$12.50 (written 12,50 $)', np: '१२.५० डलर' },
+        { fr: 'vingt-cinq pour cent', say: 'vant-sank poor son', en: '25% (written 25 %)', np: '२५ प्रतिशत' },
+        { fr: 'mille deux cents', say: 'meel duh son', en: '1,200 (written 1 200)', np: '१ २००' },
+        { fr: 'un million deux cent mille', say: 'uhn mee-lyohn duh son meel', en: '1,200,000 (written 1 200 000)', np: 'बाह्र लाख' },
+      ],
+    },
+    {
+      kind: 'explorer',
+      title: 'Number lab · 100–1 000 000',
+      intro: 'Type your year of birth, your rent or your phone bill and see how it is said.',
+      min: 100,
+      max: 1000000,
+    },
+    {
+      kind: 'dialogue',
+      title: 'Mini dialogue',
+      intro: 'Talking about rent in Montréal.',
+      lines: [
+        { who: 'Sophie', fr: "Ton loyer, c'est combien ?", en: 'How much is your rent?', np: 'तिम्रो घरभाडा कति हो?' },
+        { who: 'Rupesh', fr: 'Mille deux cents dollars par mois.', en: 'Twelve hundred dollars a month.', np: 'महिनाको बाह्र सय डलर।', me: true },
+        { who: 'Sophie', fr: "C'est cher ! Le mien, c'est neuf cent cinquante.", en: "That's expensive! Mine is nine hundred and fifty.", np: 'महँगो रहेछ! मेरो नौ सय पचास।' },
+        { who: 'Rupesh', fr: "Oui, mais Montréal, c'est presque deux millions d'habitants !", en: 'Yes, but Montréal has almost two million people!', np: 'हो, तर मोन्ट्रियलमा झन्डै बीस लाख मानिस छन्!', me: true },
+      ],
+    },
+    {
+      kind: 'quiz',
+      title: 'Quiz',
+      intro: '10 questions on big numbers.',
+      questions: [
+        { question: 'Listen. Which number do you hear?', listen: 'trois cent quarante', answer: '340', options: ['340', '314', '3 040', '430'] },
+        { question: 'Listen. Which year do you hear?', listen: 'deux mille vingt-quatre', answer: '2024', options: ['2024', '2004', '1924', '2014'] },
+        { question: 'Listen. Which number do you hear?', listen: 'quinze mille', answer: '15 000', options: ['15 000', '1 500', '50 000', '5 000'] },
+        { question: '200 is written…', answer: 'deux cents', options: ['deux cents', 'deux cent', 'deux-cents', 'deux centaines'] },
+        { question: '2,000 is written…', answer: 'deux mille', options: ['deux mille', 'deux milles', 'deux-mille-s', 'deux millions'] },
+        { question: '1,000 is…', answer: 'mille', options: ['mille', 'un mille', 'cent cent', 'un million'] },
+        { question: '3,5 in French is…', answer: 'trois virgule cinq', options: ['trois virgule cinq', 'trois point cinq', 'trente-cinq', 'trois et demi cinq'] },
+        { question: 'In Canada, "1 200" means…', answer: 'one thousand two hundred', options: ['one thousand two hundred', 'one point two', 'twelve', 'one hundred and twenty'] },
+        { question: '"deux millions" has an s because…', answer: 'million is a noun', options: ['million is a noun', 'it is a mistake', 'mille also takes s', 'it is feminine'] },
+        { question: '1999 is…', answer: 'mille neuf cent quatre-vingt-dix-neuf', options: ['mille neuf cent quatre-vingt-dix-neuf', 'dix-neuf quatre-vingt-dix-neuf', 'un mille neuf cents quatre-vingt-dix-neuf', 'mille neuf cent nonante-neuf'] },
+      ],
+    },
+    {
+      kind: 'summary',
+      title: 'Résumé · Summary',
+      points: [
+        'cent (100), deux cents (200) but deux cent un (201)',
+        'mille (1 000) never takes s: deux mille, never "un mille"',
+        'un million, deux millions (noun: takes s); un million de dollars',
+        'Years: deux mille vingt-six (2026), mille neuf cent quatre-vingt-dix-neuf (1999)',
+        'Written: 3,5 (decimal comma) · 1 200 (space for thousands) · 12,50 $',
+      ],
+    },
+  ],
+}
+
+export default lesson

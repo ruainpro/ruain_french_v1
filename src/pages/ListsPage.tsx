@@ -1,0 +1,319 @@
+// Word lists: /lists shows all lists, /lists/:id shows one list (e.g. animals) with
+// categories, priorities, "I know this" ticks, search, filters, listen-all, practice and print.
+import { useMemo, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { getList, vocabLists } from '../data/vocab'
+import type { VocabWord } from '../data/vocab/animals'
+import { useStore } from '../lib/store'
+import { speak } from '../lib/speech'
+import { normalize } from '../lib/progress'
+import { Bi, T, useT, type Key } from '../lib/i18n'
+import type { Mode, Pool } from '../lib/practice'
+import PracticeSession, { PracticeOverlay } from '../components/PracticeSession'
+import SpeakButton from '../components/SpeakButton'
+import SaveWordButton from '../components/SaveWordButton'
+import Icon from '../components/Icon'
+
+const STARS = ['', '⭐', '⭐⭐', '⭐⭐⭐']
+const PRIORITY: { p: 0 | 1 | 2 | 3; k: Key }[] = [
+  { p: 0, k: 'all' },
+  { p: 1, k: 'mustKnow' },
+  { p: 2, k: 'useful' },
+  { p: 3, k: 'bonus' },
+]
+const PRACTICE: { mode: Mode; icon: string; k: Key }[] = [
+  { mode: 'flash', icon: '🃏', k: 'modeFlash' },
+  { mode: 'quiz', icon: '🎯', k: 'modeQuiz' },
+  { mode: 'listen', icon: '🎧', k: 'modeListen' },
+  { mode: 'spell', icon: '⌨️', k: 'modeSpell' },
+  { mode: 'match', icon: '🧩', k: 'modeMatch' },
+]
+
+/** "le chien" → article "le " coloured by gender + "chien" */
+function FrenchWord({ w, className = '' }: { w: VocabWord; className?: string }) {
+  const m = /^(le |la |les |l')(.*)$/i.exec(w.fr)
+  const color = w.g === 'f' ? 'text-rose-600 dark:text-rose-400' : 'text-blue-600 dark:text-blue-400'
+  return (
+    <span className={`font-display font-semibold ${className}`}>
+      {m ? <><span className={color}>{m[1]}</span><span>{m[2]}</span></> : w.fr}
+    </span>
+  )
+}
+
+function KnowButton({ fr, small = false }: { fr: string; small?: boolean }) {
+  const { progress, toggleKnown } = useStore()
+  const t = useT()
+  const on = (progress.known ?? []).includes(fr)
+  return (
+    <button
+      onClick={() => toggleKnown(fr)}
+      aria-pressed={on}
+      aria-label={`${t('iKnowThis')}: ${fr}`}
+      title={t('iKnowThis')}
+      className={`grid shrink-0 place-items-center rounded-full transition active:scale-95 ${small ? 'size-9' : 'size-11'} ${on ? 'bg-green-600 text-white' : 'bg-fr-soft text-fr-mute hover:text-green-700'}`}
+    >
+      <Icon name="check" className="size-4" />
+    </button>
+  )
+}
+
+function ListIndex() {
+  const { progress } = useStore()
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-6 sm:py-8">
+      <h1 className="font-display text-3xl font-bold sm:text-4xl"><T k="wordLists" /></h1>
+      <p className="mt-1 text-fr-mute"><T k="wordListsSub" stack /></p>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+        {vocabLists.map((l) => {
+          const known = l.words.filter((w) => (progress.known ?? []).includes(w.fr)).length
+          return (
+            <li key={l.id}>
+              <Link to={`/lists/${l.id}`} className="flex items-center gap-4 rounded-2xl border border-fr-line bg-surface p-5 transition hover:border-fr-blue/50 hover:shadow-md">
+                <span className="grid size-16 place-items-center rounded-2xl bg-fr-soft text-4xl">{l.emoji}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-xl font-semibold">{l.fr}</span>
+                  <Bi en={l.en} np={l.np} stack className="text-sm text-fr-mute" />
+                  <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-fr-soft">
+                    <span className="block h-full rounded-full bg-green-600" style={{ width: `${(known / l.words.length) * 100}%` }} />
+                  </span>
+                  <span className="mt-1 block text-xs text-fr-mute">{known}/{l.words.length} <T k="known" /></span>
+                </span>
+                <Icon name="chevron" className="size-5 text-fr-mute" />
+              </Link>
+            </li>
+          )
+        })}
+        <li className="flex items-center gap-4 rounded-2xl border border-dashed border-fr-line p-5 text-fr-mute">
+          <span className="grid size-16 place-items-center rounded-2xl bg-fr-soft text-4xl opacity-60">🍎</span>
+          <span>La nourriture · Food<span className="block text-xs"><T k="comingSoon" /></span></span>
+        </li>
+      </ul>
+    </main>
+  )
+}
+
+export default function ListsPage() {
+  const { id } = useParams()
+  const list = id ? getList(id) : undefined
+  const { prefs, progress } = useStore()
+  const t = useT()
+  const [q, setQ] = useState('')
+  const [prio, setPrio] = useState<0 | 1 | 2 | 3>(0)
+  const [cat, setCat] = useState('')
+  const [hideKnown, setHideKnown] = useState(false)
+  const [view, setView] = useState<'cards' | 'list'>('cards')
+  const [playing, setPlaying] = useState<string | null>(null)
+  const [practice, setPractice] = useState<Mode | null>(null)
+  const stopRef = useRef(false)
+
+  const known = useMemo(() => new Set(progress.known ?? []), [progress.known])
+  const filtered = useMemo(() => {
+    if (!list) return []
+    const nq = normalize(q.trim())
+    return list.words.filter(
+      (w) =>
+        (!prio || w.p === prio) &&
+        (!cat || w.cat === cat) &&
+        (!hideKnown || !known.has(w.fr)) &&
+        (!nq || normalize(`${w.fr} ${w.en} ${w.np}`).includes(nq)),
+    )
+  }, [list, q, prio, cat, hideKnown, known])
+
+  if (!id) return <ListIndex />
+  if (!list) return <main className="p-8 text-center"><T k="notFound" /> <Link to="/lists" className="text-fr-link underline"><T k="wordLists" /></Link></main>
+
+  const knownCount = list.words.filter((w) => known.has(w.fr)).length
+  const mustCount = list.words.filter((w) => w.p === 1).length
+
+  const playAll = () => {
+    if (playing) {
+      stopRef.current = true
+      window.speechSynthesis?.cancel()
+      setPlaying(null)
+      return
+    }
+    stopRef.current = false
+    const queue = [...filtered]
+    const next = () => {
+      const w = queue.shift()
+      if (!w || stopRef.current) return setPlaying(null)
+      setPlaying(w.fr)
+      speak(w.fr, prefs.slow, () => setTimeout(next, 700))
+    }
+    next()
+  }
+
+  const pool: Pool = { items: filtered.map((w) => ({ ...w, lessonId: list.planLesson ?? '', section: 1 })), quiz: [] }
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      <nav className="mb-3 flex items-center gap-1 text-sm text-fr-mute print:hidden" aria-label="Breadcrumb">
+        <Link to="/lists" className="hover:text-fr-link"><T k="wordLists" /></Link>
+        <Icon name="chevron" className="size-3.5" />
+        <span>{list.en}</span>
+      </nav>
+
+      {/* Header */}
+      <section className="rounded-3xl border border-fr-line bg-surface p-5 sm:p-7">
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-fr-soft text-4xl print:hidden">{list.emoji}</span>
+          <div className="min-w-0 flex-1">
+            <h1 className="font-display text-3xl font-bold sm:text-4xl">{list.fr}</h1>
+            <Bi en={list.en} np={list.np} stack className="text-fr-mute" />
+          </div>
+          <div className="grid grid-cols-3 gap-3 text-center">
+            <div><div className="font-display text-2xl font-bold">{list.words.length}</div><div className="text-xs text-fr-mute"><T k="words" /></div></div>
+            <div><div className="font-display text-2xl font-bold">{mustCount}</div><div className="text-xs text-fr-mute">⭐ <T k="mustKnow" /></div></div>
+            <div><div className="font-display text-2xl font-bold text-green-700 dark:text-green-400">{knownCount}</div><div className="text-xs text-fr-mute">✓ <T k="known" /></div></div>
+          </div>
+        </div>
+        <div className="mt-4 h-2 overflow-hidden rounded-full bg-fr-soft print:hidden">
+          <div className="h-full rounded-full bg-green-600 transition-all" style={{ width: `${(knownCount / list.words.length) * 100}%` }} />
+        </div>
+        <div className="mt-5 flex flex-wrap gap-2 print:hidden">
+          <button onClick={playAll} className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 font-semibold text-white ${playing ? 'bg-fr-deep' : 'bg-fr-red'}`}>
+            {playing ? <>■ <T k="stop" /></> : <><Icon name="play" className="size-4" /> <T k="listenAll" /></>}
+          </button>
+          {PRACTICE.map((m) => (
+            <button key={m.mode} onClick={() => setPractice(m.mode)} disabled={filtered.length < (m.mode === 'match' ? 3 : 1)} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-fr-soft px-3 font-semibold disabled:opacity-40">
+              {m.icon} <T k={m.k} />
+            </button>
+          ))}
+          <button onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-fr-soft px-3 font-semibold">
+            🖨 <T k="printList" />
+          </button>
+        </div>
+      </section>
+
+      {/* How to study */}
+      <details className="mt-4 rounded-2xl border border-amber-300/60 bg-amber-50 px-5 py-3 print:hidden dark:bg-amber-400/10" open={knownCount === 0}>
+        <summary className="cursor-pointer py-1 font-display text-lg font-semibold">🧭 <T k="studyThisList" /></summary>
+        <ol className="mt-2 grid gap-2 pb-2 sm:grid-cols-2">
+          {(['study1', 'study2', 'study3', 'study4'] as const).map((k, i) => (
+            <li key={k} className="flex gap-3">
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-amber-400 text-xs font-bold text-slate-900">{i + 1}</span>
+              <T k={k} stack className="text-[15px]" />
+            </li>
+          ))}
+        </ol>
+        {list.planLesson && (
+          <Link to={`/lesson/${list.planLesson}?s=0`} className="mb-2 inline-block text-sm font-semibold text-fr-link hover:underline"><T k="fullPlan" /> ›</Link>
+        )}
+      </details>
+
+      {/* Toolbar */}
+      <div className="z-10 -mx-4 mt-4 md:sticky md:top-[calc(env(safe-area-inset-top)+3.5rem)] space-y-2 border-b border-fr-line bg-fr-bg/95 px-4 py-3 backdrop-blur print:hidden">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="flex min-w-52 flex-1 items-center gap-2 rounded-xl border border-fr-line bg-surface px-3">
+            <Icon name="search" className="size-4 text-fr-mute" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('searchWords')} aria-label={t('searchWords')} className="min-h-11 min-w-0 flex-1 bg-transparent outline-none" />
+          </label>
+          <div className="flex rounded-xl bg-fr-soft p-1 text-sm font-semibold" role="group" aria-label="Priority">
+            {PRIORITY.map((x) => (
+              <button key={x.p} onClick={() => setPrio(x.p)} aria-pressed={prio === x.p} className={`min-h-9 rounded-lg px-2.5 ${prio === x.p ? 'bg-surface text-fr-link shadow' : 'text-fr-mute'}`}>
+                {x.p ? <span className="mr-1">{STARS[x.p]}</span> : null}<T k={x.k} />
+              </button>
+            ))}
+          </div>
+          <button onClick={() => setHideKnown((v) => !v)} aria-pressed={hideKnown} className={`min-h-11 rounded-xl px-3 text-sm font-semibold ${hideKnown ? 'bg-green-600 text-white' : 'bg-fr-soft text-fr-mute'}`}>
+            ✓ <T k="hideKnown" />
+          </button>
+          <div className="flex rounded-xl bg-fr-soft p-1 text-sm font-semibold" role="group" aria-label="View">
+            {(['cards', 'list'] as const).map((v) => (
+              <button key={v} onClick={() => setView(v)} aria-pressed={view === v} className={`min-h-9 rounded-lg px-3 ${view === v ? 'bg-surface text-fr-link shadow' : 'text-fr-mute'}`}>
+                <T k={v === 'cards' ? 'cardsView' : 'listView'} />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="scrollbar-none -mx-4 flex gap-1.5 overflow-x-auto px-4">
+          <button onClick={() => setCat('')} aria-pressed={!cat} className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold ${!cat ? 'bg-fr-blue text-white' : 'bg-surface ring-1 ring-fr-line'}`}><T k="all" /></button>
+          {list.categories.map((c) => (
+            <button key={c.id} onClick={() => setCat(cat === c.id ? '' : c.id)} aria-pressed={cat === c.id} className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold ${cat === c.id ? 'bg-fr-blue text-white' : 'bg-surface ring-1 ring-fr-line'}`}>
+              {c.emoji} {c.en}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Words, grouped by category */}
+      {filtered.length === 0 ? (
+        <p className="mt-8 rounded-2xl border border-dashed border-fr-line p-8 text-center text-fr-mute"><T k="noWordsFound" stack /></p>
+      ) : (
+        <div className="mt-5 space-y-8">
+          {list.categories.map((c) => {
+            const ws = filtered.filter((w) => w.cat === c.id)
+            if (!ws.length) return null
+            const catKnown = list.words.filter((w) => w.cat === c.id && known.has(w.fr)).length
+            const catTotal = list.words.filter((w) => w.cat === c.id).length
+            return (
+              <section key={c.id} className="break-inside-avoid">
+                <header className="mb-3 flex items-end gap-3 border-b border-fr-line pb-2">
+                  <span className="text-3xl" aria-hidden="true">{c.emoji}</span>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-display text-xl font-semibold">{c.fr}</h2>
+                    <Bi en={c.en} np={c.np} stack className="text-sm text-fr-mute" />
+                  </div>
+                  <span className="text-sm font-semibold text-fr-mute">✓ {catKnown}/{catTotal}</span>
+                </header>
+
+                {view === 'cards' ? (
+                  <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                    {ws.map((w) => (
+                      <li
+                        key={w.fr}
+                        className={`relative flex flex-col rounded-2xl border bg-surface p-3 text-center transition ${playing === w.fr ? 'border-fr-red ring-2 ring-fr-red/30' : known.has(w.fr) ? 'border-green-600/40' : 'border-fr-line'}`}
+                      >
+                        <span className="absolute left-2 top-2 text-[10px]" title={STARS[w.p]}>{STARS[w.p]}</span>
+                        {known.has(w.fr) && <span className="absolute right-2 top-2 grid size-5 place-items-center rounded-full bg-green-600 text-white"><Icon name="check" className="size-3" /></span>}
+                        <button onClick={() => speak(w.fr, prefs.slow)} className="mx-auto mt-3 text-5xl leading-none transition active:scale-90 sm:text-6xl" aria-label={`${t('listen')}: ${w.fr}`}>
+                          {w.emoji}
+                        </button>
+                        <FrenchWord w={w} className="mt-3 text-lg leading-tight" />
+                        <span className="text-xs text-fr-mute">{w.say}</span>
+                        <span className="mt-1.5 text-sm">{prefs.showEn && w.en}</span>
+                        {prefs.showNp && <span className="font-np text-sm text-fr-mute">{w.np}</span>}
+                        {w.pl && <span className="mt-1 text-[11px] text-fr-mute">pl. {w.pl}</span>}
+                        <span className="mt-auto flex justify-center gap-1.5 pt-3 print:hidden">
+                          <SpeakButton text={w.fr} />
+                          <KnowButton fr={w.fr} />
+                          <SaveWordButton entry={w} lessonId={list.planLesson} />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul className="divide-y divide-fr-line overflow-hidden rounded-2xl border border-fr-line bg-surface">
+                    {ws.map((w) => (
+                      <li key={w.fr} className={`grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5 sm:grid-cols-[2.5rem_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_auto] ${playing === w.fr ? 'bg-red-50 dark:bg-red-500/10' : ''}`}>
+                        <span className="text-center text-2xl">{w.emoji}</span>
+                        <span className="min-w-0">
+                          <FrenchWord w={w} className="text-lg" />
+                          <span className="ml-1.5 text-[10px]">{STARS[w.p]}</span>
+                          <span className="block truncate text-xs text-fr-mute">{w.say}{w.pl && <> · pl. {w.pl}</>}</span>
+                          <span className="block truncate text-sm sm:hidden">{w.en} · <span className="font-np">{w.np}</span></span>
+                        </span>
+                        <span className="hidden truncate text-sm sm:block">{w.en}</span>
+                        <span className="hidden truncate font-np text-sm sm:block">{w.np}</span>
+                        <span className="flex gap-1 print:hidden">
+                          <SpeakButton text={w.fr} />
+                          <KnowButton fr={w.fr} small />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )
+          })}
+        </div>
+      )}
+
+      {practice && (
+        <PracticeOverlay>
+          <PracticeSession pool={pool} mode={practice} count={practice === 'flash' || practice === 'match' ? 0 : Math.min(filtered.length, 15)} title={<>{list.emoji} {list.fr}</>} onExit={() => setPractice(null)} />
+        </PracticeOverlay>
+      )}
+    </main>
+  )
+}

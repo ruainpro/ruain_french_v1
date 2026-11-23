@@ -1,6 +1,6 @@
 // Collapsible Level › Unit › Lesson tree for the sidebar.
 import { useState } from 'react'
-import { NavLink, useParams } from 'react-router-dom'
+import { NavLink, useParams, useSearchParams } from 'react-router-dom'
 import { course, findPath } from '../data/course'
 import { getLesson } from '../data/lessons'
 import { useStore } from '../lib/store'
@@ -8,9 +8,12 @@ import { lessonRatio, lessonStatus } from '../lib/progress'
 import { Bi } from '../lib/i18n'
 import Icon from './Icon'
 import StatusDot from './StatusDot'
+import Stepper from './Stepper'
 
 export default function CourseTree({ onNavigate }: { onNavigate?: () => void }) {
   const { id } = useParams()
+  const [params] = useSearchParams()
+  const currentSection = Number(params.get('s')) || 0
   const { progress } = useStore()
   const current = id ? findPath(id) : progress.last ? findPath(progress.last.lessonId) : undefined
   // Explicit user choices; otherwise the current lesson's level and unit are open.
@@ -69,6 +72,20 @@ export default function CourseTree({ onNavigate }: { onNavigate?: () => void }) 
                                 </NavLink>
                               ) : (
                                 <span className="flex items-center gap-2 px-2 py-1.5 text-fr-mute/80" title="Coming soon">{inner}</span>
+                              )}
+                              {lesson && ref.id === id && (
+                                <div className="mb-2 ml-2 mt-2">
+                                  <Stepper
+                                    size="sm"
+                                    steps={lesson.sections.map((s, i) => ({
+                                      key: s.title,
+                                      label: s.title,
+                                      state: i === currentSection ? 'current' : (progress.done[lesson.id] ?? []).includes(i) ? 'done' : 'todo',
+                                      to: `/lesson/${lesson.id}?s=${i}`,
+                                      onClick: onNavigate,
+                                    }))}
+                                  />
+                                </div>
                               )}
                             </li>
                           )

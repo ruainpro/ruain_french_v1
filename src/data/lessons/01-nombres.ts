@@ -3,19 +3,21 @@ import type { Lesson } from '../../types'
 const lesson: Lesson = {
   id: '01-nombres',
   number: 1,
-  title: 'Les nombres de 1 à 10',
-  titleEn: 'Numbers 1 to 10',
-  titleNp: 'संख्या १ देखि १० सम्म',
+  title: 'Les nombres de 0 à 10',
+  titleEn: 'Numbers 0 to 10',
+  titleNp: 'संख्या ० देखि १० सम्म',
   level: 'A1',
+  activity: 'numbers',
+  cover: '🔢✋💶',
   minutes: 15,
   goals: [
-    "Apprendre à compter jusqu'à dix: learn to count to ten",
+    "Apprendre à compter de zéro à dix: learn to count from zero to ten",
     "Dire combien d'euros on a sur soi: say how many euros you have on you",
   ],
   sections: [
     {
       kind: 'cards',
-      title: 'Les nombres de un à dix',
+      title: 'Les nombres de zéro à dix',
       intro: 'Tap ▶ to hear each number. Repeat it out loud 3 times.',
       simple: {
         emoji: '🖐️',
@@ -23,6 +25,7 @@ const lesson: Lesson = {
         np: 'आफ्ना दुई हात सोच्नुहोस्। हरेक औंला एउटा संख्या हो: un, deux, trois… अन्तिम औंला dix (१०) हो। औंला छुँदै त्यसको संख्या ठूलो स्वरमा भन्नुहोस्।',
       },
       items: [
+        { num: 0, fr: 'zéro', say: 'zay-roh', dev: 'जेरो', en: 'zero', np: 'शून्य', memo: 'Same as English "zero", with the French é: zay-ROH.', memoNp: "अंग्रेजी zero जस्तै, तर 'जेरो' भनिन्छ।" },
         { num: 1, fr: 'un', say: 'uhn (through the nose)', dev: 'अँ', en: 'one', np: 'एक', memo: 'A nasal "uh": the sound you make when you are unsure.', memoNp: "नाकबाट 'अँ': एक पटक 'अँ?' भनेजस्तो।" },
         { num: 2, fr: 'deux', say: 'duh (lips rounded)', dev: 'दू', en: 'two', np: 'दुई', memo: '"duh": two is easy, duh!', memoNp: "'दू': नेपाली 'दुई' को सुरुवात जस्तै।" },
         { num: 3, fr: 'trois', say: 'trwah', dev: 'त्र्वा', en: 'three', np: 'तीन', memo: 'A trio is three people.', memoNp: 'trio (तीन जनाको समूह) सम्झनुहोस्।' },
@@ -94,6 +97,18 @@ const lesson: Lesson = {
       ],
     },
     {
+      kind: 'explorer',
+      title: 'Number lab · 0–10',
+      intro: 'Explore, then try Dictation: hear a number and type it.',
+      simple: {
+        emoji: '🧪',
+        en: 'Practise like a game: listen to a number and type the digit. Five correct in a row means you really know them.',
+        np: 'खेल जस्तै अभ्यास गर्नुहोस्: संख्या सुनेर अंक लेख्नुहोस्। लगातार पाँच सही भए तपाईंलाई साँच्चै आयो।',
+      },
+      min: 0,
+      max: 10,
+    },
+    {
       kind: 'dialogue',
       title: 'Mini dialogue',
       intro: "Listen to the whole conversation, then read Rupesh's lines out loud yourself.",
@@ -129,7 +144,7 @@ const lesson: Lesson = {
       kind: 'summary',
       title: 'Résumé · Summary',
       points: [
-        '1 to 10: un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix',
+        '0 to 10: zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix',
         "Combien de … ? asks \"how many?\". Use d' before a vowel.",
         "J'ai … means \"I have …\" (मसँग … छ)",
         'Link the number to euros: deux euros sounds like "duh-zuh-ro"',

@@ -280,6 +280,67 @@ const dict = {
   studyPanel: ['Study panel', 'अध्ययन प्यानल'],
   allLevels: ['All', 'सबै'],
   open: ['Open', 'खोल्नुहोस्'],
+  // Numbers
+  numberLab: ['Number lab', 'संख्या प्रयोगशाला'],
+  numberLabHelp: ['Type any number or tap 🎲. See it in French, hear it, and see how it is built.', 'कुनै पनि संख्या लेख्नुहोस् वा 🎲 थिच्नुहोस्। फ्रेन्चमा हेर्नुहोस्, सुन्नुहोस्, र कसरी बनेको छ हेर्नुहोस्।'],
+  explore: ['Explore', 'अन्वेषण'],
+  dictation: ['Dictation', 'श्रुतलेख'],
+  readAloud: ['Read aloud', 'पढेर बोल्नुहोस्'],
+  typeDigits: ['Listen, then type the number in digits', 'सुन्नुहोस्, अनि संख्या अंकमा लेख्नुहोस्'],
+  sayItThenCheck: ['Say this number out loud in French, then check', 'यो संख्या फ्रेन्चमा ठूलो स्वरमा भन्नुहोस्, अनि जाँच्नुहोस्'],
+  random: ['Random', 'जुनसुकै'],
+  howItsBuilt: ['How it is built', 'कसरी बनेको छ'],
+  variantFr: ['France & Canada', 'फ्रान्स र क्यानडा'],
+  variantBe: ['Belgium', 'बेल्जियम'],
+  variantCh: ['Switzerland', 'स्विट्जरल्याण्ड'],
+  reveal: ['Show the answer', 'उत्तर हेर्नुहोस्'],
+  iSaidIt: ['I said it right', 'मैले सही भनेँ'],
+  streak: ['Streak', 'लगातार'],
+  outOfRange: ['Choose a number between', 'यी बीचको संख्या छान्नुहोस्'],
+  outline: ['Lesson outline', 'पाठको रूपरेखा'],
+  finalTest: ['Final test', 'अन्तिम परीक्षा'],
+  finalTestHelp: ['Timed mock exam on the whole unit', 'पूरै एकाइको समय सहितको नमुना परीक्षा'],
+  // Lesson cover & words
+  studyTime: ['Study time', 'अध्ययन समय'],
+  activityType: ['Activity type', 'गतिविधिको प्रकार'],
+  actVocabulary: ['vocabulary', 'शब्दावली'],
+  actNumbers: ['numbers', 'संख्या'],
+  actGrammar: ['grammar', 'व्याकरण'],
+  actConversation: ['conversation', 'कुराकानी'],
+  continueAt: ['Continue', 'जारी राख्नुहोस्'],
+  shareLink: ['Share link', 'लिङ्क सेयर गर्नुहोस्'],
+  linkCopied: ['Link copied!', 'लिङ्क कपी भयो!'],
+  overview: ['Overview', 'सारांश पृष्ठ'],
+  startOver: ['Start over', 'सुरुबाट'],
+  langHelp: ['EN + ने: menus in English; explanations and meanings in English and Nepali.', 'EN + ने: मेनु अंग्रेजीमा; व्याख्या र अर्थ अंग्रेजी र नेपाली दुवैमा।'],
+  showTrick: ['Memory trick', 'सम्झने तरिका'],
+  howToStudy: ['How to study', 'कसरी पढ्ने'],
+  openActivity: ['Open', 'खोल्नुहोस्'],
+  mustKnow: ['Must know', 'अनिवार्य'],
+  useful: ['Useful', 'उपयोगी'],
+  bonus: ['Bonus', 'थप'],
+  wordLists: ['Word lists', 'शब्द सूची'],
+  wordListsSub: ['Every word you need, grouped and ranked. Tick the ones you know.', 'चाहिने सबै शब्द, समूह र प्राथमिकता अनुसार। आउने शब्दमा चिनो लगाउनुहोस्।'],
+  words: ['words', 'शब्द'],
+  known: ['known', 'आउँछ'],
+  iKnowThis: ['I know this', 'मलाई आउँछ'],
+  hideKnown: ['Hide known', 'आउने लुकाउनुहोस्'],
+  cardsView: ['Cards', 'कार्ड'],
+  listView: ['List', 'सूची'],
+  printList: ['Print / PDF', 'प्रिन्ट / PDF'],
+  listenAll: ['Listen to all', 'सबै सुन्नुहोस्'],
+  stop: ['Stop', 'रोक्नुहोस्'],
+  studyThisList: ['How to study this list', 'यो सूची कसरी पढ्ने'],
+  fullPlan: ['Full 5-day plan', 'पूरा ५ दिने योजना'],
+  noWordsFound: ['No words match. Clear the search or filters.', 'कुनै शब्द मिलेन। खोज वा फिल्टर हटाउनुहोस्।'],
+  fullWordList: ['Full word list', 'पूरा शब्द सूची'],
+  study1: ['Start with ⭐ Must know only: 5–7 new words a day.', '⭐ अनिवार्य शब्दबाट सुरु गर्नुहोस्: दिनमा ५–७ नयाँ शब्द।'],
+  study2: ['Look at the picture, press 🔊, say it 3 times WITH le / la.', 'चित्र हेर्नुहोस्, 🔊 थिच्नुहोस्, le / la सहित ३ पटक भन्नुहोस्।'],
+  study3: ['Test yourself with Flashcards, then tick ✓ the words you know.', 'फ्ल्यासकार्डले आफैंलाई जाँच्नुहोस्, अनि आउने शब्दमा ✓ लगाउनुहोस्।'],
+  study4: ['Turn on "Hide known" and repeat tomorrow with what is left.', '"आउने लुकाउनुहोस्" खोल्नुहोस् र भोलि बाँकी शब्द दोहोर्याउनुहोस्।'],
+  masculine: ['masculine (le, un)', 'पुलिङ्ग (le, un)'],
+  feminine: ['feminine (la, une)', 'स्त्रीलिङ्ग (la, une)'],
+  plural: ['plural', 'बहुवचन'],
 } as const satisfies Record<string, readonly [string, string]>
 
 export type Key = keyof typeof dict
@@ -290,15 +351,20 @@ export function useT() {
   return (k: Key) => (prefs.uiLang === 'np' ? dict[k][1] : prefs.uiLang === 'both' && k.startsWith('confirm') ? `${dict[k][0]}\n${dict[k][1]}` : dict[k][0])
 }
 
-/** Show an English/Nepali pair according to the interface language. `stack` puts Nepali on its own line. */
+/**
+ * Show an English/Nepali pair according to the interface language.
+ * In "both" mode, short inline labels (menus, buttons) show English only so lines stay calm and easy to scan;
+ * the Nepali is still there on hover. Use `stack` for explanations and meanings: then Nepali appears on its own line.
+ */
 export function Bi({ en, np, stack = false, className = '' }: { en: string; np: string; stack?: boolean; className?: string }) {
   const { prefs } = useStore()
   if (prefs.uiLang === 'en') return <span className={className}>{en}</span>
   if (prefs.uiLang === 'np') return <span className={`font-np ${className}`}>{np}</span>
+  if (!stack) return <span className={className} title={np}>{en}</span>
   return (
     <span className={className}>
       {en}
-      <span className={`font-np font-normal opacity-75 ${stack ? 'block text-[0.85em]' : 'ml-1.5 text-[0.88em]'}`}>{np}</span>
+      <span className="block font-np text-[0.88em] font-normal opacity-75">{np}</span>
     </span>
   )
 }

@@ -1,0 +1,123 @@
+import type { Lesson } from '../../types'
+
+const lesson: Lesson = {
+  id: 'a1-nombres-70-99',
+  number: 4,
+  title: 'Les nombres de 70 à 99',
+  titleEn: 'Numbers 70 to 99',
+  titleNp: 'संख्या ७० देखि ९९ सम्म',
+  level: 'A1',
+  activity: 'numbers',
+  cover: '🧮🏷️',
+  minutes: 20,
+  goals: [
+    'Comprendre la logique de 70, 80 et 90: understand the maths inside 70, 80 and 90',
+    'Entendre la différence entre 70 et 90 à l\'examen: hear 70s vs 90s in the TEF/TCF',
+  ],
+  sections: [
+    {
+      kind: 'cards',
+      title: 'De soixante-dix à quatre-vingt-dix-neuf',
+      intro: 'Listen carefully: the end of the number tells you the answer.',
+      simple: {
+        emoji: '🧮',
+        en: 'After 60, France and Canada count in twenties, like the old Nepali "kodi" (a group of 20). 70 = 60 + 10. 80 = 4 × 20. 90 = 4 × 20 + 10.',
+        np: '६० पछि फ्रान्स र क्यानडामा २० को समूहमा गनिन्छ, पुरानो "कोडी" (२० को समूह) जस्तै। ७० = ६० + १०। ८० = ४ × २०। ९० = ४ × २० + १०।',
+      },
+      items: [
+        { num: 70, fr: 'soixante-dix', say: 'swa-sont-dees', dev: 'स्वासाँत-दिस', en: 'seventy', np: 'सत्तरी', memo: '60 + 10', memoNp: '६० + १०' },
+        { num: 71, fr: 'soixante et onze', say: 'swa-son-tay-ohnz', dev: 'स्वासाँते-ओँज', en: 'seventy-one', np: 'एकहत्तर', memo: '60 + 11, with "et" (like 21, 31…).', memoNp: '६० + ११, "et" सहित।' },
+        { num: 75, fr: 'soixante-quinze', say: 'swa-sont-kanz', dev: 'स्वासाँत-काँज', en: 'seventy-five', np: 'पचहत्तर', memo: '60 + 15', memoNp: '६० + १५' },
+        { num: 79, fr: 'soixante-dix-neuf', say: 'swa-sont-deez-nuhf', en: 'seventy-nine', np: 'उनासी', memo: '60 + 19', memoNp: '६० + १९' },
+        { num: 80, fr: 'quatre-vingts', say: 'ka-truh-van', dev: 'कात्र-वाँ', en: 'eighty', np: 'असी', memo: '4 × 20. Four twenties.', memoNp: '४ × २०। चार कोडी।' },
+        { num: 81, fr: 'quatre-vingt-un', say: 'ka-truh-van-uhn', en: 'eighty-one', np: 'एकासी', memo: '4 × 20 + 1. No "et" and no s here!', memoNp: '४ × २० + १। यहाँ "et" र s दुवै छैन!' },
+        { num: 85, fr: 'quatre-vingt-cinq', say: 'ka-truh-van-sank', en: 'eighty-five', np: 'पचासी', memo: '4 × 20 + 5', memoNp: '४ × २० + ५' },
+        { num: 90, fr: 'quatre-vingt-dix', say: 'ka-truh-van-dees', dev: 'कात्र-वाँ-दिस', en: 'ninety', np: 'नब्बे', memo: '4 × 20 + 10', memoNp: '४ × २० + १०' },
+        { num: 91, fr: 'quatre-vingt-onze', say: 'ka-truh-van-ohnz', en: 'ninety-one', np: 'एकानब्बे', memo: '4 × 20 + 11', memoNp: '४ × २० + ११' },
+        { num: 99, fr: 'quatre-vingt-dix-neuf', say: 'ka-truh-van-deez-nuhf', en: 'ninety-nine', np: 'उनान्सय', memo: '4 × 20 + 19', memoNp: '४ × २० + १९' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Les maths cachées',
+      intro: 'The hidden maths · लुकेको हिसाब',
+      simple: {
+        emoji: '🧠',
+        en: 'Don\'t translate word by word. Do the maths: hear "soixante" → 60 + what? Hear "quatre-vingt" → 80 + what? The last word gives the answer.',
+        np: 'शब्दशः अनुवाद नगर्नुहोस्। हिसाब गर्नुहोस्: "soixante" सुन्नुभयो → ६० + कति? "quatre-vingt" सुन्नुभयो → ८० + कति? अन्तिम शब्दले उत्तर दिन्छ।',
+      },
+      formula: ['soixante + [dix … dix-neuf]', 'quatre-vingt + [un … dix-neuf]'],
+      rule: 'quatre-vingts has an s only when nothing follows (80). 81–99 drop the s: quatre-vingt-un. 71 uses et; 81 and 91 do not.',
+      items: [
+        { fr: 'soixante-douze', num: 72, say: 'swa-sont-dooz', en: '60 + 12 = 72', np: '६० + १२ = ७२' },
+        { fr: 'soixante-dix-sept', num: 77, say: 'swa-sont-dee-set', en: '60 + 17 = 77', np: '६० + १७ = ७७' },
+        { fr: 'quatre-vingt-trois', num: 83, say: 'ka-truh-van-trwah', en: '80 + 3 = 83', np: '८० + ३ = ८३' },
+        { fr: 'quatre-vingt-huit', num: 88, say: 'ka-truh-van-weet', en: '80 + 8 = 88', np: '८० + ८ = ८८' },
+        { fr: 'quatre-vingt-douze', num: 92, say: 'ka-truh-van-dooz', en: '80 + 12 = 92', np: '८० + १२ = ९२' },
+        { fr: 'quatre-vingt-seize', num: 96, say: 'ka-truh-van-sez', en: '80 + 16 = 96', np: '८० + १६ = ९६' },
+        { fr: 'quatre-vingt-dix-sept', num: 97, say: 'ka-truh-van-dee-set', en: '80 + 17 = 97', np: '८० + १७ = ९७' },
+      ],
+    },
+    {
+      kind: 'tips',
+      title: 'Tips & exam traps',
+      items: [
+        { title: 'Wait for the end', text: 'When you hear "soixante…" or "quatre-vingt…", don\'t write yet. 60? 70? 80? 90? The last word decides.' },
+        { title: 'Write as you listen', text: 'Exam trick: hear "quatre-vingt" → write 8_, hear "dix-sept" → add 17 → 97.' },
+        { title: 'Canada = France here', text: 'In Canada and France: soixante-dix, quatre-vingts, quatre-vingt-dix. This is what TEF/TCF Canada uses.' },
+        { title: 'Belgium & Switzerland', text: 'They say septante (70) and nonante (90). Switzerland also says huitante (80). Good to recognise, but use the France/Canada forms.' },
+        { title: 'One s only', text: 'quatre-vingts (80) has an s. 81–99 do not: quatre-vingt-un, quatre-vingt-dix.' },
+        { title: 'Prices', text: '€79 = soixante-dix-neuf euros. $95 = quatre-vingt-quinze dollars. Very common in listening tests.' },
+      ],
+    },
+    {
+      kind: 'explorer',
+      title: 'Number lab · 60–99',
+      intro: 'Switch to Belgium/Switzerland to compare. Then do 10 dictations in a row.',
+      min: 60,
+      max: 99,
+    },
+    {
+      kind: 'dialogue',
+      title: 'Mini dialogue',
+      intro: 'At a shop: a classic 75 vs 95 mix-up.',
+      lines: [
+        { who: 'Rupesh', fr: "Bonjour, c'est combien, ce manteau ?", en: 'Hello, how much is this coat?', np: 'नमस्ते, यो कोट कति हो?', me: true },
+        { who: 'Vendeuse', fr: 'Quatre-vingt-quinze dollars.', en: 'Ninety-five dollars.', np: 'पन्चानब्बे डलर।' },
+        { who: 'Rupesh', fr: 'Pardon, soixante-quinze ?', en: 'Sorry, seventy-five?', np: 'माफ गर्नुहोस्, पचहत्तर?', me: true },
+        { who: 'Vendeuse', fr: 'Non, quatre-vingt-quinze. Mais aujourd\'hui, il y a soixante-dix dollars de réduction !', en: 'No, ninety-five. But today there is seventy dollars off!', np: 'होइन, पन्चानब्बे। तर आज सत्तरी डलर छुट छ!' },
+        { who: 'Rupesh', fr: 'Super, alors vingt-cinq dollars !', en: 'Great, so twenty-five dollars!', np: 'राम्रो, त्यसो भए पच्चीस डलर!', me: true },
+      ],
+    },
+    {
+      kind: 'quiz',
+      title: 'Quiz',
+      intro: '10 questions. Listen to the end of each number!',
+      questions: [
+        { question: 'Listen. Which number do you hear?', listen: 'soixante-dix-huit', answer: '78', options: ['78', '68', '98', '88'] },
+        { question: 'Listen. Which number do you hear?', listen: 'quatre-vingt-quatorze', answer: '94', options: ['94', '84', '74', '14'] },
+        { question: 'Listen. Which number do you hear?', listen: 'quatre-vingt-deux', answer: '82', options: ['82', '92', '42', '62'] },
+        { question: 'Listen. Which number do you hear?', listen: 'soixante et onze', answer: '71', options: ['71', '61', '81', '11'] },
+        { question: '70 in France and Canada is…', answer: 'soixante-dix', options: ['soixante-dix', 'septante', 'sept-dix', 'soixante-et-dix'] },
+        { question: '80 is written…', answer: 'quatre-vingts', options: ['quatre-vingts', 'quatre-vingt', 'huitante', 'quatre-dix'] },
+        { question: '81 is written…', answer: 'quatre-vingt-un', options: ['quatre-vingt-un', 'quatre-vingts et un', 'quatre-vingt et un', 'quatre-vingts-un'] },
+        { question: '"quatre-vingt-dix-sept" is…', answer: '97', options: ['97', '87', '77', '417'] },
+        { question: 'What is the maths inside 90?', answer: '4 × 20 + 10', options: ['4 × 20 + 10', '9 × 10', '60 + 30', '80 + 1'] },
+        { question: 'Which country says "nonante" for 90?', answer: 'Belgium', options: ['Belgium', 'France', 'Canada', 'Nepal'] },
+      ],
+    },
+    {
+      kind: 'summary',
+      title: 'Résumé · Summary',
+      points: [
+        '70–79 = soixante + 10…19: soixante-dix, soixante et onze, soixante-douze…',
+        '80 = quatre-vingts (4 × 20). 81–89 = quatre-vingt-un … quatre-vingt-neuf (no s)',
+        '90–99 = quatre-vingt + 10…19: quatre-vingt-dix … quatre-vingt-dix-neuf',
+        'Listen to the END of the number before you write it',
+        'Belgium/Switzerland: septante, nonante (Switzerland: huitante). France & Canada: no.',
+      ],
+    },
+  ],
+}
+
+export default lesson

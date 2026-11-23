@@ -1,0 +1,127 @@
+import type { Lesson } from '../../types'
+
+const lesson: Lesson = {
+  id: 'a1-nombres-vie',
+  number: 7,
+  title: 'Les nombres dans la vie',
+  titleEn: 'Numbers in real life: prices, phone, age',
+  titleNp: 'दैनिक जीवनमा संख्या: मूल्य, फोन, उमेर',
+  level: 'A1',
+  activity: 'numbers',
+  cover: '🛒📞⏰',
+  minutes: 20,
+  goals: [
+    'Demander et dire un prix: ask for and say a price',
+    'Donner un numéro de téléphone, son âge, une année et une heure: give a phone number, age, year and time',
+  ],
+  sections: [
+    {
+      kind: 'table',
+      title: 'Les prix',
+      intro: 'Prices · मूल्य',
+      simple: {
+        emoji: '🛒',
+        en: 'Prices are said "dollars first, cents after": 3,50 $ = trois dollars cinquante. You don\'t say "and" or "point".',
+        np: 'मूल्यमा पहिले डलर, अनि सेन्ट: 3,50 $ = trois dollars cinquante। "and" वा "point" भनिँदैन।',
+      },
+      formula: ["Ça coûte + [prix].", "C'est + [prix]."],
+      rule: 'Price = number + dollars/euros + cents number. Written: 3,50 $ (Canada) or 3,50 € (France).',
+      items: [
+        { fr: 'Ça coûte combien ?', emoji: '🏷️', say: 'sa koot kohm-byan', en: 'How much does it cost?', np: 'यसको कति पर्छ?' },
+        { fr: "C'est combien ?", emoji: '🤔', say: 'say kohm-byan', en: 'How much is it?', np: 'कति हो?' },
+        { fr: 'Ça fait vingt dollars.', emoji: '💵', say: 'sa feh van do-lar', en: 'That comes to twenty dollars.', np: 'बीस डलर भयो।' },
+        { fr: "C'est trois dollars cinquante.", emoji: '☕', say: 'say trwah do-lar san-kont', en: "It's $3.50.", np: 'साढे तीन डलर हो।' },
+        { fr: 'quatre-vingt-dix-neuf dollars quatre-vingt-dix-neuf', emoji: '🏷️', say: 'ka-truh-van-deez-nuhf do-lar ka-truh-van-deez-nuhf', en: '$99.99', np: '९९.९९ डलर' },
+        { fr: 'moins vingt pour cent', emoji: '🔻', say: 'mwan vant poor son', en: '20% off', np: '२० प्रतिशत छुट' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Le numéro de téléphone',
+      intro: 'Phone numbers · फोन नम्बर',
+      simple: {
+        emoji: '📞',
+        en: 'France reads phone numbers in pairs: 06 12 34 56 78 = zéro six, douze, trente-quatre… In Canada people often say each digit, or the area code then groups.',
+        np: 'फ्रान्समा फोन नम्बर दुई-दुई अंकमा पढिन्छ: 06 12 34 56 78 = zéro six, douze, trente-quatre… क्यानडामा प्रायः एक-एक अंक भनिन्छ।',
+      },
+      rule: 'France: pairs (06 12 34 56 78). Canada: usually digit by digit (5-1-4, 5-5-5…). Always repeat a number back to check.',
+      items: [
+        { fr: 'Quel est votre numéro de téléphone ?', emoji: '📱', say: 'kel ay vot nü-may-roh duh tay-lay-fon', en: 'What is your phone number?', np: 'तपाईंको फोन नम्बर के हो?' },
+        { fr: 'zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit', emoji: '🇫🇷', say: 'zay-roh sees, dooz, tront-katr, san-kont-sees, swa-sont-dee-zweet', en: '06 12 34 56 78 (France, in pairs)', np: '०६ १२ ३४ ५६ ७८ (फ्रान्स, जोडीमा)' },
+        { fr: 'cinq, un, quatre, cinq, cinq, cinq, zéro, un, neuf, neuf', emoji: '🇨🇦', say: 'sank, uhn, katr, sank, sank, sank, zay-roh, uhn, nuhf, nuhf', en: '514 555-0199 (Canada, digit by digit)', np: '५१४ ५५५-०१९९ (क्यानडा, एक-एक अंक)' },
+        { fr: 'Pouvez-vous répéter, s\'il vous plaît ?', emoji: '🔁', say: 'poo-vay voo ray-pay-tay seel voo pleh', en: 'Can you repeat, please?', np: 'कृपया फेरि भन्नुहुन्छ?' },
+        { fr: 'Plus lentement, s\'il vous plaît.', emoji: '🐢', say: 'plü lont-mon seel voo pleh', en: 'More slowly, please.', np: 'कृपया अलि बिस्तारै।' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: "L'âge, l'année et l'heure",
+      intro: 'Age, year and time · उमेर, वर्ष र समय',
+      liaison: true,
+      simple: {
+        emoji: '⏰',
+        en: 'Age uses avoir (J\'ai 30 ans). Years are normal numbers (en deux mille). Time often uses the 24-hour clock: quinze heures trente = 3:30 pm.',
+        np: 'उमेरमा avoir (J\'ai 30 ans)। वर्ष सामान्य संख्या (en deux mille)। समय प्रायः २४ घण्टाको: quinze heures trente = दिउँसो ३:३०।',
+      },
+      rule: 'Age: avoir + number + ans. Year: en + year. Time: Il est + number + heure(s) (24-hour clock in official settings).',
+      items: [
+        { fr: "J'ai trente-deux ans.", num: 32, say: 'zhay tront-duh-zahn', en: "I'm thirty-two.", np: 'म बत्तीस वर्षको भएँ।' },
+        { fr: 'Je suis né en deux mille.', emoji: '👶', say: 'zhuh swee nay on duh meel', en: 'I was born in 2000. (woman: née)', np: 'म सन् २००० मा जन्मिएँ।' },
+        { fr: 'en mille neuf cent quatre-vingt-quinze', emoji: '📆', say: 'on meel nuhf son ka-truh-van-kanz', en: 'in 1995', np: 'सन् १९९५ मा' },
+        { fr: 'Il est huit heures.', emoji: '🕗', say: 'ee-lay wee-tuhr', en: "It's eight o'clock.", np: 'आठ बज्यो।' },
+        { fr: 'à quinze heures trente', emoji: '🕞', say: 'ah kan-zuhr tront', en: 'at 3:30 pm (15:30)', np: 'दिउँसो ३:३० मा' },
+        { fr: 'à dix-sept heures', emoji: '🕔', say: 'ah dee-se-tuhr', en: 'at 5 pm (17:00)', np: 'साँझ ५ बजे' },
+      ],
+    },
+    {
+      kind: 'explorer',
+      title: 'Number lab · mixed review',
+      intro: 'Dictation with any number up to 10 000. This is exactly how numbers appear in the TEF/TCF listening test.',
+      min: 0,
+      max: 10000,
+    },
+    {
+      kind: 'dialogue',
+      title: 'Mini dialogue',
+      intro: 'Booking an appointment by phone. Answer with your own number and time.',
+      lines: [
+        { who: 'Réception', fr: 'Clinique Santé Plus, bonjour !', en: 'Santé Plus Clinic, hello!', np: 'सान्ते प्लस क्लिनिक, नमस्ते!' },
+        { who: 'Rupesh', fr: 'Bonjour, je voudrais un rendez-vous, s\'il vous plaît.', en: 'Hello, I would like an appointment, please.', np: 'नमस्ते, मलाई भेटको समय चाहियो।', me: true },
+        { who: 'Réception', fr: 'Votre numéro de téléphone ?', en: 'Your phone number?', np: 'तपाईंको फोन नम्बर?' },
+        { who: 'Rupesh', fr: 'Quatre, trois, huit, cinq, cinq, cinq, zéro, un, quatre, deux.', en: '438 555-0142.', np: '४३८ ५५५-०१४२।', me: true },
+        { who: 'Réception', fr: "Merci. Le rendez-vous coûte quatre-vingt-cinq dollars. Jeudi à quatorze heures quinze, ça va ?", en: 'Thank you. The appointment costs $85. Thursday at 2:15 pm, is that OK?', np: 'धन्यवाद। भेटको शुल्क पचासी डलर। बिहीबार दिउँसो २:१५, ठीक छ?' },
+        { who: 'Rupesh', fr: 'Parfait, merci beaucoup !', en: 'Perfect, thank you very much!', np: 'ठीक छ, धेरै धन्यवाद!', me: true },
+      ],
+    },
+    {
+      kind: 'quiz',
+      title: 'Quiz',
+      intro: '10 real-life questions, TEF/TCF style.',
+      questions: [
+        { question: 'Listen. How much is it?', listen: "C'est quatre dollars soixante-quinze.", answer: '4,75 $', options: ['4,75 $', '4,65 $', '75,04 $', '4,95 $'] },
+        { question: 'Listen. How much is it?', listen: 'Ça fait quatre-vingt-douze dollars.', answer: '92 $', options: ['92 $', '72 $', '82 $', '12 $'] },
+        { question: 'Listen. What time is the appointment?', listen: 'à seize heures trente', answer: '16:30', options: ['16:30', '6:30', '13:30', '16:13'] },
+        { question: 'Listen. Which year?', listen: 'en deux mille dix-neuf', answer: '2019', options: ['2019', '2009', '1999', '2091'] },
+        { question: 'Listen. Which phone number (France)?', listen: 'zéro sept, quatre-vingts, quinze, vingt-deux, soixante', answer: '07 80 15 22 60', options: ['07 80 15 22 60', '07 20 15 22 60', '07 80 50 22 16', '17 80 15 22 60'] },
+        { question: '"How much does it cost?" is…', answer: 'Ça coûte combien ?', options: ['Ça coûte combien ?', 'Combien âge ?', 'Quel est le numéro ?', 'Il est quelle heure ?'] },
+        { question: '"I am 32." is…', answer: "J'ai trente-deux ans.", options: ["J'ai trente-deux ans.", 'Je suis trente-deux ans.', "J'ai trente-deux.", 'Je suis trente-deux.'] },
+        { question: '15:30 is…', answer: 'quinze heures trente', options: ['quinze heures trente', 'cinq heures trente', 'quinze et trente', 'trente heures quinze'] },
+        { question: 'To ask someone to repeat:', answer: "Pouvez-vous répéter, s'il vous plaît ?", options: ["Pouvez-vous répéter, s'il vous plaît ?", 'Ça coûte combien ?', 'Plus vite, merci.', 'Quel âge avez-vous ?'] },
+        { question: '"20% off" is…', answer: 'moins vingt pour cent', options: ['moins vingt pour cent', 'vingt pour moins', 'plus vingt pour cent', 'vingt cents'] },
+      ],
+    },
+    {
+      kind: 'summary',
+      title: 'Résumé · Summary',
+      points: [
+        'Price: Ça coûte combien ? → trois dollars cinquante (3,50 $)',
+        'Phone: France in pairs (06 12 34 56 78); Canada usually digit by digit',
+        "Age: J'ai trente-deux ans · Year: en deux mille · Time: à quinze heures trente",
+        "If you didn't catch a number: Pouvez-vous répéter, s'il vous plaît ?",
+        'In the exam: write digits while you listen, and wait for the end of 70–99',
+      ],
+    },
+  ],
+}
+
+export default lesson

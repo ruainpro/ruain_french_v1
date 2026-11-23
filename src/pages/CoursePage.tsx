@@ -73,20 +73,28 @@ export default function CoursePage() {
                   </Link>
                 )}
               </header>
-              <ul className="divide-y divide-fr-line">
-                {unit.lessons.map((ref) => {
+              <ul className="py-2">
+                {unit.lessons.map((ref, li) => {
                   const n = findPath(ref.id)?.number
                   const lesson = getLesson(ref.id)
                   const status = lessonStatus(lesson, progress)
                   const ratio = lessonRatio(lesson, progress)
                   const body = (
                     <>
-                      <StatusDot status={status} ratio={ratio} size="size-8" />
+                      <span className="relative z-[1]">
+                        {status === 'new' ? (
+                          <span className="grid size-8 place-items-center rounded-full bg-fr-soft text-sm font-bold text-fr-mute ring-4 ring-surface">{li + 1}</span>
+                        ) : status === 'progress' ? (
+                          <span className="grid size-8 place-items-center rounded-full bg-fr-deep text-sm font-bold text-white ring-4 ring-fr-blue/20 dark:bg-fr-blue">{li + 1}</span>
+                        ) : (
+                          <span className="block rounded-full ring-4 ring-surface"><StatusDot status={status} ratio={ratio} size="size-8" /></span>
+                        )}
+                      </span>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-semibold text-fr-mute"><T k="lesson" /> {n}{lesson && <> · {lesson.minutes} <T k="minutes" /></>}</div>
                         <div className="font-display text-lg font-semibold">{ref.fr}</div>
                         <div className="text-sm text-fr-mute">
-                          <Bi en={ref.en} np={ref.np} />
+                          <Bi en={ref.en} np={ref.np} stack />
                         </div>
                       </div>
                       {lesson ? (
@@ -102,15 +110,36 @@ export default function CoursePage() {
                     </>
                   )
                   return (
-                    <li key={ref.id}>
+                    <li key={ref.id} className="relative">
+                      {/* connector line between the numbered circles */}
+                      <span className="absolute bottom-0 left-[35px] top-0 w-0.5 bg-fr-line" aria-hidden="true" style={li === 0 ? { top: '50%' } : undefined} />
                       {lesson ? (
-                        <Link to={`/lesson/${ref.id}`} className="flex items-center gap-4 px-5 py-4 transition hover:bg-fr-soft/50">{body}</Link>
+                        <Link to={`/lesson/${ref.id}`} className="relative flex items-center gap-4 px-5 py-3 transition hover:bg-fr-soft/50">{body}</Link>
                       ) : (
-                        <div className="flex items-center gap-4 px-5 py-4 opacity-60">{body}</div>
+                        <div className="relative flex items-center gap-4 px-5 py-3 opacity-60">{body}</div>
                       )}
                     </li>
                   )
                 })}
+                <li className="relative">
+                  <span className="absolute left-[35px] top-0 h-1/2 w-0.5 bg-fr-line" aria-hidden="true" />
+                  {ready > 0 ? (
+                    <Link to={`/practice?scope=unit&id=${unit.id}&mode=mock`} className="relative flex items-center gap-4 px-5 py-3 transition hover:bg-fr-soft/50">
+                      <span className="relative z-[1] grid size-8 place-items-center rounded-full bg-fr-red text-base ring-4 ring-surface">🏁</span>
+                      <span className="min-w-0 flex-1">
+                        <T k="finalTest" className="block font-display text-lg font-semibold" />
+                        <T k="finalTestHelp" className="block text-sm text-fr-mute" />
+                      </span>
+                      {progress.practice[`unit:${unit.id}|mock`] !== undefined && <span className="rounded-full bg-fr-soft px-2 py-0.5 text-xs font-semibold">🏆 {progress.practice[`unit:${unit.id}|mock`]}%</span>}
+                      <Icon name="chevron" className="size-5 text-fr-mute" />
+                    </Link>
+                  ) : (
+                    <div className="relative flex items-center gap-4 px-5 py-3 opacity-50">
+                      <span className="relative z-[1] grid size-8 place-items-center rounded-full bg-fr-soft text-base ring-4 ring-surface">🏁</span>
+                      <T k="finalTest" className="font-display text-lg font-semibold" />
+                    </div>
+                  )}
+                </li>
               </ul>
             </section>
           )

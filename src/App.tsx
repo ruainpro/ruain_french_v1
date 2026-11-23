@@ -8,6 +8,7 @@ import LessonPage from './pages/LessonPage'
 import NotebookPage from './pages/NotebookPage'
 import WordsPage from './pages/WordsPage'
 import PracticePage from './pages/PracticePage'
+import ListsPage from './pages/ListsPage'
 
 export default function App() {
   return (
@@ -21,6 +22,8 @@ export default function App() {
             <Route path="/notes" element={<NotebookPage />} />
             <Route path="/words" element={<WordsPage />} />
             <Route path="/practice" element={<PracticePage />} />
+            <Route path="/lists" element={<ListsPage />} />
+            <Route path="/lists/:id" element={<ListsPage />} />
             <Route path="*" element={<Home />} />
           </Route>
         </Routes>

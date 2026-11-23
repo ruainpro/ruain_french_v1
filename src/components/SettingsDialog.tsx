@@ -83,6 +83,7 @@ export default function SettingsDialog({ open, onClose }: { open: boolean; onClo
               { v: 'both', label: <>EN + <span className="font-np">ने</span></> },
             ]}
           />
+          <p className="mt-2 text-xs text-fr-mute"><T k="langHelp" /></p>
         </section>
 
         <section>

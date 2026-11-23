@@ -36,7 +36,7 @@ export default function Layout() {
   return (
     <div className="min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-2">Skip to content</a>
-      <header className="sticky top-0 z-30 bg-fr-deep pt-[env(safe-area-inset-top)] text-white shadow-sm">
+      <header className="sticky top-0 z-30 print:hidden bg-fr-deep pt-[env(safe-area-inset-top)] text-white shadow-sm">
         <div className="mx-auto flex h-14 max-w-[90rem] items-center gap-2 px-4">
           <Link to="/" className="mr-auto flex items-center gap-2 font-display text-lg font-semibold">
             <span className="flex h-5 w-7 overflow-hidden rounded-sm" aria-hidden="true">
@@ -73,7 +73,7 @@ export default function Layout() {
 
       <div className="mx-auto flex max-w-[90rem]">
         {/* Desktop sidebar */}
-        <aside className="sticky top-[calc(env(safe-area-inset-top)+3.5rem)] hidden h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] w-72 shrink-0 flex-col border-r border-fr-line lg:flex">
+        <aside className="sticky top-[calc(env(safe-area-inset-top)+3.5rem)] hidden print:!hidden h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] w-72 shrink-0 flex-col border-r border-fr-line lg:flex">
           <nav className="space-y-0.5 p-3">
             {NAV.map((n) => (
               <NavLink
@@ -87,6 +87,13 @@ export default function Layout() {
                 {n.to === '/words' && due > 0 && <span className="rounded-full bg-fr-red px-2 text-xs text-white">{due}</span>}
               </NavLink>
             ))}
+            <NavLink
+              to="/lists"
+              className={({ isActive }) => `flex min-h-10 items-center gap-3 rounded-xl px-3 font-semibold ${isActive ? 'bg-fr-blue text-white' : 'text-fr-mute hover:bg-fr-soft hover:text-ink'}`}
+            >
+              <Icon name="list" />
+              <T k="wordLists" className="flex-1" />
+            </NavLink>
           </nav>
           <div className="mx-3 border-t border-fr-line" />
           <div className="flex-1 overflow-y-auto p-3">
@@ -96,14 +103,14 @@ export default function Layout() {
 
         <div id="main" className="min-w-0 flex-1 pb-[calc(env(safe-area-inset-bottom)+5rem)] lg:pb-0">
           <Outlet />
-          <footer className="px-4 py-8 text-center text-xs text-fr-mute">
+          <footer className="px-4 py-8 text-center text-xs text-fr-mute print:hidden">
             <T k="voiceHelp" stack />
           </footer>
         </div>
       </div>
 
       {/* Phone bottom tabs */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-fr-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Main">
+      <nav className="fixed inset-x-0 bottom-0 z-30 print:hidden border-t border-fr-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Main">
         <div className="grid grid-cols-5">
           {NAV.map((n) => (
             <NavLink

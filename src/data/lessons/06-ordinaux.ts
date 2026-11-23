@@ -1,0 +1,116 @@
+import type { Lesson } from '../../types'
+
+const lesson: Lesson = {
+  id: 'a1-ordinaux',
+  number: 6,
+  title: 'Premier, deuxième… : les ordinaux',
+  titleEn: '1st, 2nd, 3rd: ordinal numbers',
+  titleNp: 'पहिलो, दोस्रो… (क्रमसूचक संख्या)',
+  level: 'A1',
+  activity: 'numbers',
+  cover: '🥇🥈🥉🏢',
+  minutes: 15,
+  goals: [
+    'Former les ordinaux avec -ième: make 2nd, 3rd, 10th… with -ième',
+    'Dire les dates et les étages: say dates and building floors',
+  ],
+  sections: [
+    {
+      kind: 'cards',
+      title: 'Les ordinaux',
+      intro: 'Number + -ième. Only "first" is special.',
+      simple: {
+        emoji: '🥇',
+        en: 'Take the number and add -ième: deux → deuxième (2nd), dix → dixième (10th). Only 1st is a special word: premier (masculine) / première (feminine).',
+        np: 'संख्यामा -ième थप्नुहोस्: deux → deuxième (दोस्रो), dix → dixième (दसौं)। केवल पहिलो विशेष शब्द हो: premier (पुलिङ्ग) / première (स्त्रीलिङ्ग)।',
+      },
+      items: [
+        { num: 1, big: '1er', fr: 'premier / première', say: 'pruh-myay / pruh-myair', dev: 'प्रम्ये / प्रम्येर', en: 'first', np: 'पहिलो', memo: 'Like "premier" league: the first, the best.', memoNp: '"Premier League" जस्तै: पहिलो, उत्कृष्ट।' },
+        { num: 2, big: '2e', fr: 'deuxième', say: 'duh-zyem', dev: 'दुज्येम', en: 'second', np: 'दोस्रो', memo: 'deux + ième (x sounds like z).', memoNp: 'deux + ième (x को आवाज z)।' },
+        { num: 3, big: '3e', fr: 'troisième', say: 'trwa-zyem', dev: 'त्र्वाज्येम', en: 'third', np: 'तेस्रो', memo: 'trois + ième.', memoNp: 'trois + ième।' },
+        { num: 4, big: '4e', fr: 'quatrième', say: 'ka-tree-yem', dev: 'कात्रियेम', en: 'fourth', np: 'चौथो', memo: 'quatre loses its final e.', memoNp: 'quatre को अन्तिम e हट्छ।' },
+        { num: 5, big: '5e', fr: 'cinquième', say: 'san-kyem', dev: 'सँक्येम', en: 'fifth', np: 'पाँचौं', memo: 'cinq + u + ième (cinquième).', memoNp: 'cinq + u + ième।' },
+        { num: 6, big: '6e', fr: 'sixième', say: 'see-zyem', en: 'sixth', np: 'छैटौं', memo: 'six + ième (x sounds like z).', memoNp: 'six + ième।' },
+        { num: 7, big: '7e', fr: 'septième', say: 'set-yem', en: 'seventh', np: 'सातौं', memo: 'sept + ième (p still silent).', memoNp: 'sept + ième (p बोलिँदैन)।' },
+        { num: 8, big: '8e', fr: 'huitième', say: 'wee-tyem', en: 'eighth', np: 'आठौं', memo: 'huit + ième.', memoNp: 'huit + ième।' },
+        { num: 9, big: '9e', fr: 'neuvième', say: 'nuh-vyem', dev: 'नभ्येम', en: 'ninth', np: 'नवौं', memo: 'neuf: f becomes v → neuvième.', memoNp: 'neuf को f → v: neuvième।' },
+        { num: 10, big: '10e', fr: 'dixième', say: 'dee-zyem', en: 'tenth', np: 'दसौं', memo: 'dix + ième.', memoNp: 'dix + ième।' },
+        { num: 21, big: '21e', fr: 'vingt et unième', say: 'van-tay-ü-nyem', en: 'twenty-first', np: 'एक्काइसौं', memo: '21st uses unième, not premier.', memoNp: '२१औंमा premier होइन, unième।' },
+        { num: 100, big: '100e', fr: 'centième', say: 'son-tyem', en: 'hundredth', np: 'सयौं', memo: 'cent + ième.', memoNp: 'cent + ième।' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: "L'orthographe : petits changements",
+      intro: 'Spelling changes · हिज्जेमा साना परिवर्तन',
+      formula: ['[nombre] + ième'],
+      rule: 'Drop a final e (quatre → quatrième), add u after q (cinquième), f becomes v (neuvième). Written short: 1er/1re, 2e, 3e.',
+      items: [
+        { fr: 'quatre → quatrième', say: 'ka-tree-yem', en: 'drop the final e', np: 'अन्तिम e हटाउनुहोस्' },
+        { fr: 'onze → onzième', say: 'ohn-zyem', en: 'drop the final e', np: 'अन्तिम e हटाउनुहोस्' },
+        { fr: 'cinq → cinquième', say: 'san-kyem', en: 'add u after q', np: 'q पछि u थप्नुहोस्' },
+        { fr: 'neuf → neuvième', say: 'nuh-vyem', en: 'f becomes v', np: 'f → v' },
+        { fr: 'un → premier (1er) / unième (21e)', say: 'pruh-myay / ü-nyem', en: '1st alone = premier; in 21st, 31st… = unième', np: 'एक्लै पहिलो = premier; २१औं, ३१औं… = unième' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Dates, étages et classement',
+      intro: 'Where you use them · कहाँ प्रयोग हुन्छ',
+      simple: {
+        emoji: '📅',
+        en: 'Surprise: dates use normal numbers (le deux mai, le quatorze juillet). Only the 1st uses premier: le premier mai. Floors and rankings use ordinals.',
+        np: 'अचम्म: मितिमा सामान्य संख्या (le deux mai, le quatorze juillet)। केवल १ गते premier: le premier mai। तल्ला र स्थानमा क्रमसूचक।',
+      },
+      rule: 'Dates: le premier, then le deux, le trois… (normal numbers). Floors: au premier étage, au deuxième étage.',
+      items: [
+        { fr: 'le premier mai', emoji: '📅', say: 'luh pruh-myay meh', en: 'May 1st', np: 'मे १ गते' },
+        { fr: 'le deux mai', emoji: '📅', say: 'luh duh meh', en: 'May 2nd (not deuxième!)', np: 'मे २ गते' },
+        { fr: 'le quatorze juillet', emoji: '🇫🇷', say: 'luh ka-torz zhwee-yeh', en: 'July 14th (French national day)', np: 'जुलाई १४ (फ्रान्सको राष्ट्रिय दिवस)' },
+        { fr: 'au premier étage', emoji: '🏢', say: 'oh pruh-myay-ray-tazh', en: 'on the first floor', np: 'पहिलो तल्लामा' },
+        { fr: 'au troisième étage', emoji: '🏢', say: 'oh trwa-zyem ay-tazh', en: 'on the third floor', np: 'तेस्रो तल्लामा' },
+        { fr: 'la deuxième rue à droite', emoji: '➡️', say: 'la duh-zyem rü ah drwat', en: 'the second street on the right', np: 'दायाँतिरको दोस्रो सडक' },
+        { fr: 'le vingt et unième siècle', emoji: '🗓️', say: 'luh van-tay-ü-nyem syekl', en: 'the 21st century', np: 'एक्काइसौं शताब्दी' },
+      ],
+    },
+    {
+      kind: 'dialogue',
+      title: 'Mini dialogue',
+      intro: 'Finding an office in a building.',
+      lines: [
+        { who: 'Rupesh', fr: "Excusez-moi, le bureau d'immigration, c'est à quel étage ?", en: 'Excuse me, which floor is the immigration office on?', np: 'माफ गर्नुहोस्, अध्यागमन कार्यालय कति तल्लामा छ?', me: true },
+        { who: 'Agent', fr: 'Au troisième étage, la deuxième porte à gauche.', en: 'On the third floor, the second door on the left.', np: 'तेस्रो तल्लामा, बायाँतिरको दोस्रो ढोका।' },
+        { who: 'Rupesh', fr: 'Merci ! Et mon rendez-vous, c\'est le premier juin ?', en: 'Thank you! And my appointment is on June 1st?', np: 'धन्यवाद! अनि मेरो भेट जुन १ गते हो?', me: true },
+        { who: 'Agent', fr: 'Non, le deux juin, à dix heures.', en: 'No, June 2nd, at ten o\'clock.', np: 'होइन, जुन २ गते, दस बजे।' },
+      ],
+    },
+    {
+      kind: 'quiz',
+      title: 'Quiz',
+      intro: '8 questions on ordinals and dates.',
+      questions: [
+        { question: '"first" (masculine) is…', answer: 'premier', options: ['premier', 'unième', 'unier', 'première'] },
+        { question: '"ninth" is…', answer: 'neuvième', options: ['neuvième', 'neufième', 'neuvime', 'nonième'] },
+        { question: '"fifth" is…', answer: 'cinquième', options: ['cinquième', 'cinqième', 'cinquème', 'cinqueième'] },
+        { question: '"May 2nd" in French is…', answer: 'le deux mai', options: ['le deux mai', 'le deuxième mai', 'le second mai', 'deux de mai'] },
+        { question: '"May 1st" in French is…', answer: 'le premier mai', options: ['le premier mai', 'le un mai', 'le unième mai', 'la première mai'] },
+        { question: 'Listen. Which floor?', listen: 'au quatrième étage', answer: '4th', options: ['4th', '14th', '40th', '8th'] },
+        { question: '"21st" is…', answer: 'vingt et unième', options: ['vingt et unième', 'vingt et premier', 'vingt-unième', 'vingtième-un'] },
+        { question: 'Short form of "deuxième" is…', answer: '2e', options: ['2e', '2nd', '2ème-e', '2d'] },
+      ],
+    },
+    {
+      kind: 'summary',
+      title: 'Résumé · Summary',
+      points: [
+        'Ordinal = number + ième: deuxième, troisième, dixième, centième',
+        '1st = premier (m) / première (f). 21st = vingt et unième',
+        'Spelling: quatrième (no e), cinquième (+u), neuvième (f → v)',
+        'Dates use normal numbers except the 1st: le premier mai, le deux mai',
+        'Floors: au premier étage, au deuxième étage',
+      ],
+    },
+  ],
+}
+
+export default lesson

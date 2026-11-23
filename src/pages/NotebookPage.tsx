@@ -145,7 +145,7 @@ export default function NotebookPage() {
                 <button onClick={() => select(null)} className="font-semibold text-fr-link md:hidden">‹ <T k="back" /></button>
                 {selected.lessonId && findPath(selected.lessonId)?.lesson && (
                   <Link
-                    to={`/lesson/${selected.lessonId}${selected.section ? `?s=${selected.section}` : ''}`}
+                    to={`/lesson/${selected.lessonId}${selected.section !== undefined ? `?s=${selected.section}` : ''}`}
                     className="ml-auto inline-flex items-center gap-1 rounded-full bg-fr-soft px-3 py-1 font-semibold text-fr-link hover:underline"
                   >
                     📖 {findPath(selected.lessonId)?.ref.fr} ›

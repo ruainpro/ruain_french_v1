@@ -14,19 +14,26 @@ import SectionMemorise from '../components/SectionMemorise'
 import { ResourceCard } from '../components/Resources'
 import { FormulaBlocks, SimpleBox } from '../components/Visual'
 import Icon from '../components/Icon'
+import NumberExplorer from '../components/NumberExplorer'
+import Stepper from '../components/Stepper'
+import LessonCover from '../components/LessonCover'
+import SortGame from '../components/SortGame'
+import StudyPlan from '../components/StudyPlan'
 
 const SECTION_ICON: Record<Section['kind'], string> = {
-  cards: '🃏', table: '📋', tips: '💡', dialogue: '💬', quiz: '✏️', summary: '📌',
+  cards: '🃏', table: '📋', tips: '💡', dialogue: '💬', quiz: '✏️', summary: '📌', explorer: '🔢', sort: '🧺', plan: '🗺️',
 }
 
 /** Learn → Use → Test: groups the section tabs into the three phases of a lesson. */
 const PHASE: Record<Section['kind'], { k: Key; n: number }> = {
+  plan: { k: 'phaseLearn', n: 1 },
   cards: { k: 'phaseLearn', n: 1 }, table: { k: 'phaseLearn', n: 1 }, tips: { k: 'phaseLearn', n: 1 },
-  dialogue: { k: 'phaseUse', n: 2 },
+  dialogue: { k: 'phaseUse', n: 2 }, explorer: { k: 'phaseUse', n: 2 }, sort: { k: 'phaseUse', n: 2 },
   quiz: { k: 'phaseTest', n: 3 }, summary: { k: 'phaseTest', n: 3 },
 }
 
 function SectionView({ s, lesson, onQuizDone }: { s: Section; lesson: Lesson; onQuizDone: () => void }) {
+  const { prefs } = useStore()
   switch (s.kind) {
     case 'cards':
       return <NumberCards items={s.items} lessonId={lesson.id} />
@@ -44,13 +51,20 @@ function SectionView({ s, lesson, onQuizDone }: { s: Section; lesson: Lesson; on
           {s.items.map((t) => (
             <div key={t.title} className="rounded-2xl border border-fr-line bg-surface p-4">
               <h3 className="font-display text-lg font-semibold text-fr-link">{t.title}</h3>
-              <p className="font-np text-[15px]">{t.text}</p>
+              {(prefs.uiLang !== 'np' || !t.np) && <p className="text-[15px]">{t.text}</p>}
+              {t.np && prefs.uiLang !== 'en' && <p className={`font-np text-[15px] ${prefs.uiLang === 'both' ? 'mt-2 border-t border-fr-line pt-2 text-fr-mute' : ''}`}>{t.np}</p>}
             </div>
           ))}
         </div>
       )
     case 'dialogue':
       return <Dialogue lines={s.lines} />
+    case 'plan':
+      return <StudyPlan steps={s.steps} rules={s.rules} />
+    case 'sort':
+      return <SortGame groups={s.groups} items={s.items} onFinish={onQuizDone} />
+    case 'explorer':
+      return <NumberExplorer min={s.min} max={s.max} />
     case 'quiz':
       return <Quiz lessonId={lesson.id} questions={s.questions} onFinish={onQuizDone} />
     case 'summary':
@@ -77,15 +91,17 @@ export default function LessonPage() {
   const [panel, setPanel] = useState<PanelTab | null>(null)
 
   const count = lesson?.sections.length ?? 0
+  // No ?s= in the address → show the lesson cover first.
+  const cover = params.get('s') === null
   const tab = Math.min(Math.max(Number(params.get('s')) || 0, 0), Math.max(count - 1, 0))
   const setTab = (i: number) => {
-    setParams(i ? { s: String(i) } : {}, { replace: true })
+    setParams({ s: String(i) }, { replace: !cover })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   useEffect(() => {
-    if (lesson) setLast(lesson.id, tab)
-  }, [lesson, tab, setLast])
+    if (lesson && !cover) setLast(lesson.id, tab)
+  }, [lesson, tab, cover, setLast])
 
   // Lock page scroll behind the phone study sheet
   useEffect(() => {
@@ -101,6 +117,14 @@ export default function LessonPage() {
         {path && <h1 className="mt-3 font-display text-2xl font-semibold">{path.ref.fr}</h1>}
         <p className="mt-2"><T k={path ? 'notReady' : 'notFound'} stack /></p>
         <Link to="/course" className="mt-4 inline-block font-semibold text-fr-link underline"><T k="backToCourse" /></Link>
+      </main>
+    )
+  }
+
+  if (cover) {
+    return (
+      <main>
+        <LessonCover lesson={lesson} path={path} onStart={setTab} />
       </main>
     )
   }
@@ -132,12 +156,14 @@ export default function LessonPage() {
             <Link to={`/course?level=${path.level.id}`} className="hover:text-fr-link">{path.level.code}</Link>
             <Icon name="chevron" className="size-3.5" />
             <span className="truncate"><Bi en={path.unit.en} np={path.unit.np} /></span>
+            <Icon name="chevron" className="size-3.5" />
+            <Link to={`/lesson/${lesson.id}`} className="font-semibold hover:text-fr-link">🏠 <T k="overview" /></Link>
           </nav>
           <div className="mt-2 flex flex-wrap items-start gap-4">
             <div className="min-w-0 flex-1">
               <div className="text-sm font-semibold text-fr-red"><T k="lesson" /> {path.number} · {lesson.level} · {lesson.minutes} <T k="minutes" /></div>
               <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">{lesson.title}</h1>
-              <p className="mt-0.5 text-fr-mute"><Bi en={lesson.titleEn} np={lesson.titleNp} /></p>
+              <p className="mt-0.5 text-fr-mute"><Bi en={lesson.titleEn} np={lesson.titleNp} stack /></p>
             </div>
             <div className="flex flex-wrap gap-2">
               <button
@@ -167,6 +193,21 @@ export default function LessonPage() {
             </div>
             <span className="text-sm font-semibold text-fr-mute">{Math.round(ratio * 100)}%</span>
           </div>
+          {/* Phone / tablet: numbered outline of the lesson (desktop shows it in the sidebar) */}
+          <details className="mt-3 rounded-2xl border border-fr-line bg-fr-bg/50 px-4 py-2 lg:hidden">
+            <summary className="cursor-pointer py-1 font-semibold">🧭 <T k="outline" /> · {tab + 1}/{count}</summary>
+            <div className="pb-2 pt-2">
+              <Stepper
+                size="sm"
+                steps={lesson.sections.map((sec, i) => ({
+                  key: sec.title,
+                  label: sec.title,
+                  state: i === tab ? 'current' : done.has(i) ? 'done' : 'todo',
+                  onClick: () => setTab(i),
+                }))}
+              />
+            </div>
+          </details>
           {tab === 0 && (
             <details className="mt-3 text-[15px]" open>
               <summary className="cursor-pointer font-semibold"><T k="goals" /></summary>

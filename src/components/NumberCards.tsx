@@ -7,7 +7,7 @@ import { T } from '../lib/i18n'
 import Icon from './Icon'
 import WordTable from './WordTable'
 import SaveWordButton from './SaveWordButton'
-import { EntryPicture, MemoLine } from './Visual'
+import { EntryPicture, MemoLine, WordMeta } from './Visual'
 
 export default function NumberCards({ items, lessonId }: { items: Entry[]; lessonId?: string }) {
   const [i, setI] = useState(0)
@@ -25,11 +25,13 @@ export default function NumberCards({ items, lessonId }: { items: Entry[]; lesso
         <div className="absolute right-4 top-4">
           <SaveWordButton entry={item} lessonId={lessonId} />
         </div>
+        {/* Top: the ordinal label, the number, or the picture for words */}
         <div key={i} className="animate-pop font-display text-8xl font-bold leading-none text-fr-link sm:text-9xl">
-          {item.num ?? item.fr}
+          {item.big ?? (item.num !== undefined ? item.num.toLocaleString('fr-CA') : item.emoji ?? item.fr)}
         </div>
-        <div key={`p${i}`} className="animate-pop mt-4 flex justify-center"><EntryPicture e={item} size="md" /></div>
+        {item.num !== undefined && <div key={`p${i}`} className="animate-pop mt-4 flex justify-center"><EntryPicture e={item} size="md" /></div>}
         <div className="mt-3 font-display text-4xl font-semibold">{item.fr}</div>
+        <WordMeta e={item} className="mt-2 justify-center" />
         {prefs.showSay && <div className="mt-1 text-fr-mute">{item.say}</div>}
         <div className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-1">
           {prefs.showEn && <span>English: <b className="font-semibold text-fr-red">{item.en}</b></span>}
@@ -53,7 +55,7 @@ export default function NumberCards({ items, lessonId }: { items: Entry[]; lesso
               aria-current={j === i}
               className={`min-h-11 rounded-xl font-display text-lg ${j === i ? 'bg-fr-blue text-white' : 'bg-fr-soft'}`}
             >
-              {it.num ?? j + 1}
+              <span className={String(it.big ?? it.num ?? '').length > 4 ? 'text-xs' : ''}>{it.big ?? (it.num !== undefined ? it.num.toLocaleString('fr-CA') : it.emoji ?? j + 1)}</span>
             </button>
           ))}
         </div>

@@ -6,6 +6,7 @@ import { dueWords, streak, useStore } from '../lib/store'
 import { lessonRatio, lessonStatus } from '../lib/progress'
 import { Bi, T, useT } from '../lib/i18n'
 import Icon from '../components/Icon'
+import { animalList } from '../data/vocab/animals'
 
 export default function Home() {
   const { progress, words, notes } = useStore()
@@ -93,6 +94,16 @@ export default function Home() {
         </section>
 
         <div className="space-y-6">
+          {/* Word lists */}
+          <Link to="/lists/animaux" className="flex items-center gap-4 rounded-2xl border border-fr-line bg-surface p-5 transition hover:border-fr-blue/50 hover:shadow-md">
+            <span className="grid size-12 place-items-center rounded-xl bg-fr-soft text-2xl">🐾</span>
+            <span className="min-w-0 flex-1">
+              <T k="wordLists" className="block font-display text-lg font-semibold" />
+              <span className="text-sm text-fr-mute">Les animaux · {animalList.words.length} <T k="words" /></span>
+            </span>
+            <Icon name="chevron" className="size-5 text-fr-mute" />
+          </Link>
+
           {/* Practice & mistakes */}
           <section className="rounded-2xl bg-gradient-to-br from-fr-red to-fr-blue p-5 text-white">
             <div className="flex items-center gap-3">

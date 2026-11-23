@@ -1,91 +1,90 @@
-// Table on desktop, stacked cards on phones. Columns follow Settings → "Show in lessons".
+// Vocabulary as a clean grid of equal word cards (1 column on phones, 2 on wider screens).
+// Every card has the same layout: picture · French (+ gender, plural) · how to say it · meaning · actions.
+// The memory trick stays folded behind 💡 so the page stays calm.
+import { useState } from 'react'
 import type { Entry } from '../types'
 import { useStore } from '../lib/store'
 import { T } from '../lib/i18n'
 import SpeakButton from './SpeakButton'
 import SaveWordButton from './SaveWordButton'
-import { EntryPicture, LiaisonText, MemoLine, hasPicture } from './Visual'
+import { EntryPicture, LiaisonText, WordMeta, hasPicture } from './Visual'
 
-export default function WordTable({ items, showNum = false, lessonId, liaison = false }: { items: Entry[]; showNum?: boolean; lessonId?: string; liaison?: boolean }) {
+function WordCard({ x, showNum, lessonId, liaison, pics }: { x: Entry; showNum: boolean; lessonId?: string; liaison: boolean; pics: boolean }) {
   const { prefs } = useStore()
-  const hasDev = prefs.showDev && items.some((x) => x.dev)
-  const pics = items.some(hasPicture)
-  const French = ({ x }: { x: Entry }) => (liaison ? <LiaisonText fr={x.fr} /> : <>{x.fr}</>)
+  const [trick, setTrick] = useState(false)
+  const memo = prefs.uiLang === 'np' ? x.memoNp ?? x.memo : x.memo ?? x.memoNp
+  const memoNp = prefs.uiLang === 'both' && x.memo ? x.memoNp : undefined
   return (
-    <div className="overflow-hidden rounded-2xl border border-fr-line bg-surface">
-      {liaison && (
-        <div className="border-b border-fr-line bg-fr-soft/50 px-4 py-2 text-sm text-fr-mute">
-          🔗 <T k="soundLinks" />
+    <li className="flex h-full flex-col rounded-2xl border border-fr-line bg-surface p-4 transition hover:border-fr-blue/40">
+      <div className="flex items-start gap-3">
+        {(pics || showNum) && (
+          <div className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-fr-soft/60">
+            {hasPicture(x) ? <EntryPicture e={x} size="sm" /> : <span className="font-display text-lg font-bold text-fr-mute">{x.big ?? x.num?.toLocaleString('fr-CA')}</span>}
+          </div>
+        )}
+        <div className="min-w-0 flex-1">
+          <div className="font-display text-xl font-semibold leading-tight text-fr-link">
+            {liaison ? <LiaisonText fr={x.fr} /> : x.fr}
+          </div>
+          <WordMeta e={x} className="mt-1" />
+        </div>
+        <div className="flex shrink-0 gap-1.5">
+          <SpeakButton text={x.fr} />
+          <SaveWordButton entry={x} lessonId={lessonId} />
+        </div>
+      </div>
+
+      <dl className="mt-3 space-y-0.5 text-sm">
+        {(prefs.showSay || (prefs.showDev && x.dev)) && (
+          <div className="text-fr-mute">
+            🔊 {prefs.showSay && x.say}
+            {prefs.showDev && x.dev && <span className="font-np">{prefs.showSay ? ' · ' : ''}{x.dev}</span>}
+          </div>
+        )}
+        {prefs.showEn && <div>{x.en}</div>}
+        {prefs.showNp && <div className="font-np">{x.np}</div>}
+      </dl>
+
+      {memo && (
+        <div className="mt-auto pt-3">
+          <button
+            onClick={() => setTrick((v) => !v)}
+            aria-expanded={trick}
+            className="inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-xs font-semibold text-amber-700 hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-amber-400/10"
+          >
+            💡 <T k="showTrick" /> {trick ? '▴' : '▾'}
+          </button>
+          {trick && (
+            <p className="mt-1 rounded-lg bg-amber-50 px-3 py-2 text-sm dark:bg-amber-400/10">
+              {memo}
+              {memoNp && <span className="mt-0.5 block font-np text-fr-mute">{memoNp}</span>}
+            </p>
+          )}
         </div>
       )}
-      {/* Desktop table */}
-      <table className="hidden w-full border-collapse md:table">
-        <thead>
-          <tr className="border-b-2 border-fr-line text-left text-sm text-fr-mute">
-            {showNum && <th className="p-3">#</th>}
-            {pics && <th className="p-3" />}
-            <th className="p-3"><T k="french" /></th>
-            {prefs.showSay && <th className="p-3"><T k="sayIt" /></th>}
-            {hasDev && <th className="p-3"><T k="npSound" /></th>}
-            {prefs.showEn && <th className="p-3"><T k="english" /></th>}
-            {prefs.showNp && <th className="p-3"><T k="nepali" /></th>}
-            <th className="p-3" />
-          </tr>
-        </thead>
-        <tbody>
-          {items.map((x) => (
-            <tr key={x.fr} className="border-b border-fr-line align-top last:border-0 hover:bg-fr-soft/40">
-              {showNum && <td className="p-3 pt-4 text-fr-mute">{x.num}</td>}
-              {pics && <td className="w-28 p-3 text-center"><EntryPicture e={x} size="sm" /></td>}
-              <td className="p-3">
-                <div className="font-display text-xl font-semibold text-fr-link"><French x={x} /></div>
-                <MemoLine e={x} className="mt-1 max-w-xs" />
-              </td>
-              {prefs.showSay && <td className="p-3 pt-4">{x.say}</td>}
-              {hasDev && <td className="p-3 pt-4 font-np">{x.dev}</td>}
-              {prefs.showEn && <td className="p-3 pt-4">{x.en}</td>}
-              {prefs.showNp && <td className="p-3 pt-4 font-np">{x.np}</td>}
-              <td className="p-3">
-                <div className="flex justify-end gap-2">
-                  <SpeakButton text={x.fr} />
-                  <SaveWordButton entry={x} lessonId={lessonId} />
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    </li>
+  )
+}
 
-      {/* Phone cards */}
-      <ul className="divide-y divide-fr-line md:hidden">
+export default function WordTable({ items, showNum = false, lessonId, liaison = false }: { items: Entry[]; showNum?: boolean; lessonId?: string; liaison?: boolean }) {
+  const pics = items.some(hasPicture)
+  return (
+    <div>
+      {(liaison || items.some((x) => x.g)) && (
+        <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fr-mute">
+          {liaison && <span>🔗 <T k="soundLinks" /></span>}
+          {items.some((x) => x.g) && (
+            <>
+              <span><span className="rounded bg-blue-100 px-1.5 py-0.5 font-bold text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">m.</span> <T k="masculine" /></span>
+              <span><span className="rounded bg-rose-100 px-1.5 py-0.5 font-bold text-rose-700 dark:bg-rose-500/20 dark:text-rose-300">f.</span> <T k="feminine" /></span>
+              <span>pl. = <T k="plural" /></span>
+            </>
+          )}
+        </div>
+      )}
+      <ul className="grid gap-3 md:grid-cols-2">
         {items.map((x) => (
-          <li key={x.fr} className="p-4">
-            <div className="flex items-center gap-2">
-              {pics && <div className="w-16 shrink-0 text-center"><EntryPicture e={x} size="sm" /></div>}
-              <div className="min-w-0 flex-1">
-                <div className="font-display text-xl font-semibold text-fr-link">
-                  {showNum && <span className="mr-2 text-fr-mute">{x.num}</span>}
-                  <French x={x} />
-                </div>
-                {(prefs.showSay || (prefs.showDev && x.dev)) && (
-                  <div className="text-sm text-fr-mute">
-                    {prefs.showSay && x.say}
-                    {prefs.showDev && x.dev && <span className="font-np">{prefs.showSay ? ' · ' : ''}{x.dev}</span>}
-                  </div>
-                )}
-                {(prefs.showEn || prefs.showNp) && (
-                  <div className="text-sm">
-                    {prefs.showEn && x.en}
-                    {prefs.showEn && prefs.showNp && ' · '}
-                    {prefs.showNp && <span className="font-np">{x.np}</span>}
-                  </div>
-                )}
-              </div>
-              <SpeakButton text={x.fr} />
-              <SaveWordButton entry={x} lessonId={lessonId} />
-            </div>
-            <MemoLine e={x} className="mt-2" />
-          </li>
+          <WordCard key={x.fr} x={x} showNum={showNum} lessonId={lessonId} liaison={liaison} pics={pics} />
         ))}
       </ul>
     </div>

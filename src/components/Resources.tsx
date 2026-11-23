@@ -47,7 +47,7 @@ function Connection({ r }: { r: Resource }) {
   if (p) {
     const s = r.section !== undefined ? p.lesson?.sections[r.section] : undefined
     return (
-      <Link to={`/lesson/${p.ref.id}${r.section ? `?s=${r.section}` : ''}`} className="rounded bg-fr-blue/10 px-1.5 py-0.5 font-semibold text-fr-link hover:underline">
+      <Link to={`/lesson/${p.ref.id}${r.section !== undefined ? `?s=${r.section}` : ''}`} className="rounded bg-fr-blue/10 px-1.5 py-0.5 font-semibold text-fr-link hover:underline">
         {p.level.code} · {p.ref.fr}{s && ` › ${s.title}`}
       </Link>
     )

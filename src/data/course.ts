@@ -35,9 +35,20 @@ export const course: Level[] = [
     np: 'सुरुवाती',
     units: [
       {
+        id: 'a1-nombres', fr: 'Les nombres', en: 'Numbers', np: 'संख्या',
+        lessons: [
+          { id: '01-nombres', fr: 'Les nombres de 0 à 10', en: 'Numbers 0 to 10', np: 'संख्या ० देखि १० सम्म' },
+          { id: 'a1-nombres-11-20', fr: 'Les nombres de 11 à 20', en: 'Numbers 11 to 20', np: 'संख्या ११ देखि २० सम्म' },
+          { id: 'a1-nombres-21-69', fr: 'Les nombres de 21 à 69', en: 'Numbers 21 to 69', np: 'संख्या २१ देखि ६९ सम्म' },
+          { id: 'a1-nombres-70-99', fr: 'Les nombres de 70 à 99', en: 'Numbers 70 to 99', np: 'संख्या ७० देखि ९९ सम्म' },
+          { id: 'a1-nombres-grands', fr: 'De cent à un million', en: '100 to a million', np: 'सय देखि दस लाख सम्म' },
+          { id: 'a1-ordinaux', fr: 'Premier, deuxième… : les ordinaux', en: '1st, 2nd, 3rd: ordinal numbers', np: 'पहिलो, दोस्रो… (क्रमसूचक संख्या)' },
+          { id: 'a1-nombres-vie', fr: 'Les nombres dans la vie', en: 'Numbers in real life: prices, phone, age', np: 'दैनिक जीवनमा संख्या: मूल्य, फोन, उमेर' },
+        ],
+      },
+      {
         id: 'a1-u1', fr: 'Les bases', en: 'The basics', np: 'आधारभूत कुरा',
         lessons: [
-          { id: '01-nombres', fr: 'Les nombres de 1 à 10', en: 'Numbers 1 to 10', np: 'संख्या १ देखि १० सम्म' },
           { id: 'a1-salutations', fr: 'Les salutations', en: 'Greetings', np: 'अभिवादन' },
           { id: 'a1-alphabet', fr: "L'alphabet et les sons", en: 'Alphabet and sounds', np: 'वर्णमाला र उच्चारण' },
           { id: 'a1-presenter', fr: 'Se présenter', en: 'Introducing yourself', np: 'आफ्नो परिचय दिने' },
@@ -46,10 +57,18 @@ export const course: Level[] = [
       {
         id: 'a1-u2', fr: 'Ma vie quotidienne', en: 'My everyday life', np: 'मेरो दैनिक जीवन',
         lessons: [
-          { id: 'a1-nombres-100', fr: 'Les nombres de 11 à 100', en: 'Numbers 11 to 100', np: 'संख्या ११ देखि १०० सम्म' },
           { id: 'a1-jours', fr: 'Les jours, les mois, la date', en: 'Days, months and dates', np: 'बार, महिना र मिति' },
           { id: 'a1-heure', fr: "Quelle heure est-il ?", en: 'Telling the time', np: 'समय भन्ने' },
           { id: 'a1-famille', fr: 'La famille', en: 'Family', np: 'परिवार' },
+        ],
+      },
+      {
+        id: 'a1-animaux-u', fr: 'Les animaux et la nature', en: 'Animals and nature', np: 'जनावर र प्रकृति',
+        lessons: [
+          { id: 'a1-animaux-liste', fr: 'Les animaux : la liste essentielle', en: 'Start here: essential words + how to study', np: 'यहाँबाट सुरु: आवश्यक शब्द + कसरी पढ्ने' },
+          { id: 'a1-animaux', fr: 'Les animaux', en: 'Animals: pets, garden, farm', np: 'जनावरहरू: घरपालुवा, बगैंचा, फार्म' },
+          { id: 'a1-animaux-sauvages', fr: 'Les animaux sauvages', en: 'Wild animals', np: 'जंगली जनावर' },
+          { id: 'a1-decrire-animal', fr: 'Décrire un animal', en: 'Describing an animal: colour and size', np: 'जनावरको वर्णन: रङ र आकार' },
         ],
       },
       {

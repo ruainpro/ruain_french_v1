@@ -8,8 +8,14 @@ export interface Entry {
   en: string
   np: string
   num?: number
+  /** Text shown big on the flashcard instead of the number, e.g. "1er" */
+  big?: string
   /** Picture for the word. With `num`, it is repeated (e.g. 💶 three times for "trois euros"). */
   emoji?: string
+  /** Grammatical gender of a noun: shown as a blue "m." or red "f." badge */
+  g?: 'm' | 'f'
+  /** Plural form, e.g. "les chevaux" */
+  pl?: string
   /** Memory trick in English / Nepali */
   memo?: string
   memoNp?: string
@@ -25,6 +31,30 @@ export interface Simple {
 export interface Tip {
   title: string
   text: string
+  /** Same tip in Nepali (optional) */
+  np?: string
+}
+
+/** One step of a study plan (`plan` section) */
+export interface PlanStep {
+  icon: string
+  /** e.g. "Day 1" */
+  when: string
+  title: string
+  en: string
+  np: string
+  minutes?: number
+  /** In-app link to the activity, e.g. "/lesson/a1-animaux?s=6" */
+  to?: string
+}
+
+/** One thing to sort in a `sort` section, e.g. an animal into "farm" */
+export interface SortItem {
+  fr: string
+  en: string
+  np: string
+  emoji: string
+  group: string
 }
 
 export interface DialogueLine {
@@ -58,6 +88,12 @@ export type Section = SectionBase &
     | { kind: 'dialogue'; lines: DialogueLine[] }
     | { kind: 'quiz'; questions: QuizQuestion[] }
     | { kind: 'summary'; points: string[] }
+    /** Step-by-step study plan shown as a straight timeline, plus golden rules */
+    | { kind: 'plan'; steps: PlanStep[]; rules?: { en: string; np: string }[] }
+    /** Sorting game: tap each item, then the group it belongs to */
+    | { kind: 'sort'; groups: { id: string; fr: string; en: string; np: string; emoji: string }[]; items: SortItem[] }
+    /** Interactive number lab: explore, hear and take dictation of numbers between min and max */
+    | { kind: 'explorer'; min: number; max: number }
   )
 
 export interface Lesson {
@@ -69,5 +105,9 @@ export interface Lesson {
   level: string
   minutes: number
   goals: string[]
+  /** Shown on the lesson cover: vocabulary, numbers, grammar, conversation */
+  activity?: 'vocabulary' | 'numbers' | 'grammar' | 'conversation'
+  /** Emoji collage for the lesson cover, e.g. "🐶🐱🐰" */
+  cover?: string
   sections: Section[]
 }

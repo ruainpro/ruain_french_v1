@@ -74,7 +74,11 @@ export interface QuizQuestion {
 }
 
 interface SectionBase {
+  /** Original title (may be French) */
   title: string
+  /** Title shown to learners in English / Nepali (falls back to `title`) */
+  titleEn?: string
+  titleNp?: string
   intro?: string
   simple?: Simple
 }
@@ -104,7 +108,10 @@ export interface Lesson {
   titleNp: string
   level: string
   minutes: number
+  /** "French: English" pairs */
   goals: string[]
+  /** Same goals in Nepali */
+  goalsNp?: string[]
   /** Shown on the lesson cover: vocabulary, numbers, grammar, conversation */
   activity?: 'vocabulary' | 'numbers' | 'grammar' | 'conversation'
   /** Emoji collage for the lesson cover, e.g. "🐶🐱🐰" */

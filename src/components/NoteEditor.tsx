@@ -93,7 +93,7 @@ export default function NoteEditor({ note, compact = false, onDelete }: { note: 
           >
             <option value="">{t('noLesson')}</option>
             {allLessons.filter((p) => p.lesson).map((p) => (
-              <option key={p.ref.id} value={p.ref.id}>{p.level.code} · {p.number}. {p.ref.fr}</option>
+              <option key={p.ref.id} value={p.ref.id}>{p.level.code} · {p.number}. {p.ref.en}</option>
             ))}
           </select>
         )}

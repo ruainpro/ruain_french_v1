@@ -1,19 +1,14 @@
-// App frame: top bar, course sidebar (desktop), bottom tab bar (phone), settings dialog.
+// W3Schools-style frame:
+//   dark top bar  → 3 subjects (TEF / TCF · French Course · Practice & Tools)
+//   left sidebar  → the ordered chapter list of the current subject (drawer on phones)
+//   page          → one topic per page, with ❮ Previous / Next ❯
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { dueWords, useStore, type UiLang } from '../lib/store'
-import { T, useT, type Key } from '../lib/i18n'
-import Icon, { type IconName } from './Icon'
-import CourseTree from './CourseTree'
+import { Link, Outlet, useLocation } from 'react-router-dom'
+import { useStore, type UiLang } from '../lib/store'
+import { Bi, T, useT } from '../lib/i18n'
+import { sectionFor, sections, type Section } from '../data/sections'
+import Icon from './Icon'
 import SettingsDialog from './SettingsDialog'
-
-const NAV: { to: string; icon: IconName; k: Key }[] = [
-  { to: '/', icon: 'home', k: 'home' },
-  { to: '/course', icon: 'book', k: 'course' },
-  { to: '/practice', icon: 'target', k: 'practice' },
-  { to: '/notes', icon: 'note', k: 'notebook' },
-  { to: '/words', icon: 'star', k: 'myWords' },
-]
 
 const LANGS: { v: UiLang; label: string }[] = [
   { v: 'en', label: 'EN' },
@@ -21,117 +16,167 @@ const LANGS: { v: UiLang; label: string }[] = [
   { v: 'both', label: 'EN+ने' },
 ]
 
+function Sidebar({ section, onNavigate }: { section: Section; onNavigate?: () => void }) {
+  const { pathname, search } = useLocation()
+  const isActive = (path: string) => (path.includes('?') ? pathname + search === path : pathname === path && (!search || !section.groups.some((g) => g.chapters.some((c) => c.path === pathname + search))))
+  return (
+    <nav aria-label={section.en} className="pb-10 text-[15px]">
+      <Link to={section.home} onClick={onNavigate} className="block px-4 pb-2 pt-4 font-display text-lg font-bold">
+        {section.icon} <Bi en={section.en} np={section.np} />
+      </Link>
+      {section.groups.map((g) => (
+        <div key={g.en} className="mt-3">
+          <div className="px-4 pb-1 text-xs font-bold uppercase tracking-wide text-fr-mute"><Bi en={g.en} np={g.np} /></div>
+          <ul>
+            {g.chapters.map((c) => {
+              const active = !c.soon && isActive(c.path)
+              return (
+                <li key={c.path}>
+                  {c.soon ? (
+                    <span className="flex items-center gap-2 px-4 py-1.5 text-fr-mute/70">
+                      <span className="min-w-0 flex-1 truncate"><Bi en={c.en} np={c.np} /></span>
+                      <span className="rounded bg-fr-line/70 px-1.5 text-[10px] font-semibold uppercase">soon</span>
+                    </span>
+                  ) : (
+                    <Link
+                      to={c.path}
+                      onClick={onNavigate}
+                      aria-current={active ? 'page' : undefined}
+                      className={`block truncate px-4 py-1.5 transition ${active ? 'bg-fr-blue font-semibold text-white' : 'hover:bg-fr-line/60'}`}
+                    >
+                      <Bi en={c.en} np={c.np} />
+                    </Link>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  )
+}
+
 export default function Layout() {
-  const { prefs, setPref, words } = useStore()
+  const { prefs, setPref } = useStore()
   const t = useT()
   const [settings, setSettings] = useState(false)
-  const { pathname } = useLocation()
-  const due = dueWords(words).length
+  const [menu, setMenu] = useState(false)
+  const { pathname, search } = useLocation()
+  const section = sectionFor(pathname)
 
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  // New page → back to the top (drawer links close the drawer themselves)
+  useEffect(() => window.scrollTo(0, 0), [pathname, search])
   useEffect(() => {
     document.documentElement.lang = prefs.uiLang === 'np' ? 'ne' : 'en'
   }, [prefs.uiLang])
+  useEffect(() => {
+    document.body.style.overflow = menu ? 'hidden' : ''
+  }, [menu])
+
+  const tabs = (
+    <>
+      {sections.map((s) => {
+        const active = section?.id === s.id
+        return (
+          <Link
+            key={s.id}
+            to={s.home}
+            aria-current={active ? 'page' : undefined}
+            className={`flex shrink-0 items-center gap-1.5 px-3 py-2 text-sm font-semibold transition ${active ? 'bg-fr-blue text-white' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}
+          >
+            <span aria-hidden="true">{s.icon}</span>
+            <Bi en={s.en} np={s.np} />
+          </Link>
+        )
+      })}
+    </>
+  )
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh bg-surface">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-2">Skip to content</a>
-      <header className="sticky top-0 z-30 print:hidden bg-fr-deep pt-[env(safe-area-inset-top)] text-white shadow-sm">
-        <div className="mx-auto flex h-14 max-w-[90rem] items-center gap-2 px-4">
-          <Link to="/" className="mr-auto flex items-center gap-2 font-display text-lg font-semibold">
-            <span className="flex h-5 w-7 overflow-hidden rounded-sm" aria-hidden="true">
-              <span className="flex-1 bg-[#2a4bc0]" /><span className="flex-1 bg-white" /><span className="flex-1 bg-[#e1263b]" />
-            </span>
-            <span className="hidden sm:inline">Mon cours de français</span>
-            <span className="sm:hidden">Français</span>
+
+      {/* Top bar */}
+      <header className="sticky top-0 z-30 bg-bar pt-[env(safe-area-inset-top)] text-white print:hidden">
+        <div className="flex h-14 items-center gap-1 px-2 sm:px-4">
+          {section && (
+            <button onClick={() => setMenu(true)} className="grid size-10 place-items-center rounded-lg hover:bg-white/10 lg:hidden" aria-label="Menu">
+              <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+          )}
+          <Link to="/" className="mr-2 flex shrink-0 items-center gap-2 pl-1">
+            <span className="grid size-8 place-items-center rounded-lg bg-fr-blue font-display text-xs font-bold" aria-hidden="true">FR</span>
+            <span className="font-display font-semibold"><T k="appShort" /></span>
           </Link>
-          <div className="flex rounded-lg bg-white/10 p-0.5 text-xs font-semibold" role="group" aria-label={t('interfaceLang')}>
-            {LANGS.map((l) => (
-              <button
-                key={l.v}
-                onClick={() => setPref('uiLang', l.v)}
-                aria-pressed={prefs.uiLang === l.v}
-                className={`min-h-8 rounded-md px-2 ${l.v !== 'en' ? 'font-np' : ''} ${prefs.uiLang === l.v ? 'bg-white text-fr-deep' : 'text-white/80 hover:text-white'}`}
-              >
-                {l.label}
-              </button>
-            ))}
+          <nav className="hidden items-stretch self-stretch md:flex" aria-label="Subjects">
+            <span className="flex items-stretch [&>a]:px-4">{tabs}</span>
+          </nav>
+          <div className="ml-auto flex items-center gap-1">
+            <div className="flex rounded-lg bg-white/10 p-0.5 text-xs font-semibold" role="group" aria-label={t('interfaceLang')}>
+              {LANGS.map((l) => (
+                <button
+                  key={l.v}
+                  onClick={() => setPref('uiLang', l.v)}
+                  aria-pressed={prefs.uiLang === l.v}
+                  className={`min-h-8 rounded-md px-2 ${l.v !== 'en' ? 'font-np' : ''} ${prefs.uiLang === l.v ? 'bg-white text-ink' : 'text-white/75 hover:text-white'}`}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+            <button
+              onClick={() => setPref('slow', !prefs.slow)}
+              aria-pressed={prefs.slow}
+              title={t('slowVoice')}
+              aria-label={t('slowVoice')}
+              className={`grid size-10 place-items-center rounded-lg text-lg ${prefs.slow ? 'bg-white/20' : 'hover:bg-white/10'}`}
+            >
+              🐢
+            </button>
+            <button onClick={() => setSettings(true)} aria-label={t('settings')} title={t('settings')} className="grid size-10 place-items-center rounded-lg text-white/80 hover:bg-white/10 hover:text-white">
+              <Icon name="gear" />
+            </button>
           </div>
-          <button
-            onClick={() => setPref('slow', !prefs.slow)}
-            aria-pressed={prefs.slow}
-            title={t('slowVoice')}
-            className={`flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold ${prefs.slow ? 'bg-fr-red' : 'bg-white/10 hover:bg-white/20'}`}
-          >
-            🐢 <T k="slowVoice" className="hidden md:inline" />
-          </button>
-          <button onClick={() => setSettings(true)} aria-label={t('settings')} title={t('settings')} className="grid size-10 place-items-center rounded-lg hover:bg-white/10">
-            <Icon name="gear" />
-          </button>
         </div>
+        {/* Phone: subjects on their own row */}
+        <nav className="scrollbar-none flex overflow-x-auto border-t border-white/10 md:hidden" aria-label="Subjects">{tabs}</nav>
       </header>
 
-      <div className="mx-auto flex max-w-[90rem]">
+      <div className="flex">
         {/* Desktop sidebar */}
-        <aside className="sticky top-[calc(env(safe-area-inset-top)+3.5rem)] hidden print:!hidden h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] w-72 shrink-0 flex-col border-r border-fr-line lg:flex">
-          <nav className="space-y-0.5 p-3">
-            {NAV.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                end={n.to === '/'}
-                className={({ isActive }) => `flex min-h-10 items-center gap-3 rounded-xl px-3 font-semibold ${isActive ? 'bg-fr-blue text-white' : 'text-fr-mute hover:bg-fr-soft hover:text-ink'}`}
-              >
-                <Icon name={n.icon} />
-                <T k={n.k} className="flex-1" />
-                {n.to === '/words' && due > 0 && <span className="rounded-full bg-fr-red px-2 text-xs text-white">{due}</span>}
-              </NavLink>
-            ))}
-            <NavLink
-              to="/lists"
-              className={({ isActive }) => `flex min-h-10 items-center gap-3 rounded-xl px-3 font-semibold ${isActive ? 'bg-fr-blue text-white' : 'text-fr-mute hover:bg-fr-soft hover:text-ink'}`}
-            >
-              <Icon name="list" />
-              <T k="wordLists" className="flex-1" />
-            </NavLink>
-          </nav>
-          <div className="mx-3 border-t border-fr-line" />
-          <div className="flex-1 overflow-y-auto p-3">
-            <CourseTree />
-          </div>
-        </aside>
+        {section && (
+          <aside className="sticky top-[calc(env(safe-area-inset-top)+3.5rem)] hidden h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] w-64 shrink-0 overflow-y-auto bg-fr-soft lg:block print:!hidden">
+            <Sidebar section={section} />
+          </aside>
+        )}
 
-        <div id="main" className="min-w-0 flex-1 pb-[calc(env(safe-area-inset-bottom)+5rem)] lg:pb-0">
+        <div id="main" className="min-w-0 flex-1">
           <Outlet />
-          <footer className="px-4 py-8 text-center text-xs text-fr-mute print:hidden">
-            <T k="voiceHelp" stack />
+          <footer className="border-t border-fr-line px-4 py-8 text-center text-xs text-fr-mute print:hidden">
+            <p><T k="voiceHelp" stack /></p>
+            <p className="mt-3">
+              <Link to="/exam" className="hover:underline">TEF / TCF</Link> · <Link to="/learn" className="hover:underline"><T k="course" /></Link> ·{' '}
+              <Link to="/tools" className="hover:underline"><Bi en="Practice & Tools" np="अभ्यास र उपकरण" /></Link>
+            </p>
           </footer>
         </div>
       </div>
 
-      {/* Phone bottom tabs */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 print:hidden border-t border-fr-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Main">
-        <div className="grid grid-cols-5">
-          {NAV.map((n) => (
-            <NavLink
-              key={n.to}
-              to={n.to}
-              end={n.to === '/'}
-              className={({ isActive }) => `relative flex min-h-16 flex-col items-center justify-center gap-0.5 px-0.5 text-[10.5px] font-semibold leading-tight ${isActive ? 'text-fr-link' : 'text-fr-mute'}`}
-            >
-              {({ isActive }) => (
-                <>
-                  <span className={`grid h-7 w-11 place-items-center rounded-full ${isActive ? 'bg-fr-soft' : ''}`}>
-                    <Icon name={n.icon} filled={isActive && n.icon === 'star'} />
-                  </span>
-                  <T k={n.k} stack className="text-center" />
-                  {n.to === '/words' && due > 0 && <span className="absolute right-[18%] top-1.5 rounded-full bg-fr-red px-1.5 text-[10px] text-white">{due}</span>}
-                </>
-              )}
-            </NavLink>
-          ))}
+      {/* Phone drawer */}
+      {section && menu && (
+        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true">
+          <button className="absolute inset-0 bg-black/40" onClick={() => setMenu(false)} aria-label={t('close')} />
+          <aside className="animate-slide-up absolute inset-y-0 left-0 w-[85%] max-w-xs overflow-y-auto bg-fr-soft pt-[env(safe-area-inset-top)] shadow-2xl">
+            <div className="flex justify-end p-2">
+              <button onClick={() => setMenu(false)} className="grid size-10 place-items-center rounded-lg hover:bg-fr-line" aria-label={t('close')}>
+                <Icon name="close" />
+              </button>
+            </div>
+            <Sidebar section={section} onNavigate={() => setMenu(false)} />
+          </aside>
         </div>
-      </nav>
+      )}
 
       <SettingsDialog open={settings} onClose={() => setSettings(false)} />
     </div>

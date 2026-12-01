@@ -63,7 +63,7 @@ export default function SortGame({ groups, items, onFinish }: { groups: Group[];
             <span>✗ {wrong.length}</span>
           </div>
           <div className="mb-4 h-2 overflow-hidden rounded-full bg-fr-soft">
-            <div className="h-full rounded-full bg-fr-red transition-all" style={{ width: `${(i / order.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-fr-blue transition-all" style={{ width: `${(i / order.length) * 100}%` }} />
           </div>
           <div key={item.fr} className="animate-pop">
             <div className="text-7xl sm:text-8xl" aria-hidden="true">{item.emoji}</div>
@@ -79,7 +79,7 @@ export default function SortGame({ groups, items, onFinish }: { groups: Group[];
           <div className="text-6xl">{wrong.length === 0 ? '🏆' : '🎉'}</div>
           <div className="mt-2 font-display text-4xl font-bold">{score}/{items.length}</div>
           <p className="mt-1 text-fr-mute"><T k={wrong.length === 0 ? 'perfect' : 'quizGood'} stack /></p>
-          <button onClick={restart} className="mt-4 min-h-11 rounded-xl bg-fr-red px-5 font-semibold text-white"><T k="tryAgain" /></button>
+          <button onClick={restart} className="mt-4 min-h-11 rounded-xl bg-fr-blue px-5 font-semibold text-white"><T k="tryAgain" /></button>
         </div>
       )}
 

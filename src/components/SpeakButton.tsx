@@ -10,7 +10,7 @@ export default function SpeakButton({ text, label = false }: { text: string; lab
     return (
       <button
         onClick={() => speak(text, prefs.slow)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-fr-red px-4 font-semibold text-white active:scale-95"
+        className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-fr-blue px-4 font-semibold text-white active:scale-95"
       >
         <Icon name="play" className="size-4" /> <T k="listen" />
       </button>
@@ -21,7 +21,7 @@ export default function SpeakButton({ text, label = false }: { text: string; lab
       onClick={() => speak(text, prefs.slow)}
       aria-label={`${t('listen')}: ${text}`}
       title={t('listen')}
-      className="grid size-11 shrink-0 place-items-center rounded-full bg-fr-soft text-fr-red transition hover:brightness-95 active:scale-95"
+      className="grid size-11 shrink-0 place-items-center rounded-full bg-fr-soft text-fr-link transition hover:brightness-95 active:scale-95"
     >
       <Icon name="sound" />
     </button>

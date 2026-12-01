@@ -14,10 +14,16 @@ const lesson: Lesson = {
     'Former les ordinaux avec -ième: make 2nd, 3rd, 10th… with -ième',
     'Dire les dates et les étages: say dates and building floors',
   ],
+  goalsNp: [
+    '-ième ले दोस्रो, तेस्रो, दसौं… बनाउनुहोस्',
+    'मिति र तल्ला भन्नुहोस्',
+  ],
   sections: [
     {
       kind: 'cards',
       title: 'Les ordinaux',
+      titleEn: '1st, 2nd, 3rd…',
+      titleNp: 'पहिलो, दोस्रो, तेस्रो…',
       intro: 'Number + -ième. Only "first" is special.',
       simple: {
         emoji: '🥇',
@@ -42,6 +48,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: "L'orthographe : petits changements",
+      titleEn: 'Small spelling changes',
+      titleNp: 'हिज्जेमा साना परिवर्तन',
       intro: 'Spelling changes · हिज्जेमा साना परिवर्तन',
       formula: ['[nombre] + ième'],
       rule: 'Drop a final e (quatre → quatrième), add u after q (cinquième), f becomes v (neuvième). Written short: 1er/1re, 2e, 3e.',
@@ -56,6 +64,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Dates, étages et classement',
+      titleEn: 'Dates, floors and rankings',
+      titleNp: 'मिति, तल्ला र स्थान',
       intro: 'Where you use them · कहाँ प्रयोग हुन्छ',
       simple: {
         emoji: '📅',

@@ -14,10 +14,16 @@ const lesson: Lesson = {
     "Apprendre à compter de zéro à dix: learn to count from zero to ten",
     "Dire combien d'euros on a sur soi: say how many euros you have on you",
   ],
+  goalsNp: [
+    'शून्य देखि दस सम्म गन्न सिक्नुहोस्',
+    'आफूसँग कति पैसा छ भन्न सिक्नुहोस्',
+  ],
   sections: [
     {
       kind: 'cards',
       title: 'Les nombres de zéro à dix',
+      titleEn: 'Numbers 0 to 10',
+      titleNp: 'संख्या ० देखि १०',
       intro: 'Tap ▶ to hear each number. Repeat it out loud 3 times.',
       simple: {
         emoji: '🖐️',
@@ -58,6 +64,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Combien as-tu de … ?',
+      titleEn: 'Asking "How many?"',
+      titleNp: '"कति?" भनेर सोध्ने',
       intro: '"How many … do you have?" · तिमीसँग कति … छ?',
       simple: {
         emoji: '🧱',
@@ -79,6 +87,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Liaison: joining sounds',
+      titleEn: 'Joining sounds (liaison)',
+      titleNp: 'आवाज जोड्ने (liaison)',
       intro: '"Euros" starts with a vowel, so the number links to it. The x and s become a z sound.',
       liaison: true,
       simple: {

@@ -33,7 +33,7 @@ export default function NotesPanel({ lesson, section, tab, setTab, onClose }: { 
   return (
     <aside
       aria-label={t('studyPanel')}
-      className="fixed inset-0 z-40 flex flex-col bg-fr-bg animate-slide-up lg:sticky lg:top-[calc(env(safe-area-inset-top)+7rem)] lg:z-0 lg:h-[calc(100dvh-8rem)] lg:rounded-2xl lg:border lg:border-fr-line lg:bg-surface lg:animate-none"
+      className="animate-slide-up flex h-full flex-col bg-surface shadow-2xl"
     >
       <div className="flex items-center gap-2 border-b border-fr-line px-3 pb-2 pt-[calc(env(safe-area-inset-top)+0.5rem)] lg:pt-2">
         {open && tab === 'notes' ? (

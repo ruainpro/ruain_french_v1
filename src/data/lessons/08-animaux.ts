@@ -15,10 +15,17 @@ const lesson: Lesson = {
     'Apprendre à classifier les animaux en différents groupes: sort animals into groups',
     "Comprendre pourquoi : le / la, l', -aux: understand WHY French works like this",
   ],
+  goalsNp: [
+    'विभिन्न जनावरको नाम सिक्नुहोस्',
+    'जनावरलाई समूहमा छुट्याउनुहोस्',
+    "फ्रेन्च किन यस्तो छ बुझ्नुहोस्: le / la, l', -aux",
+  ],
   sections: [
     {
       kind: 'cards',
       title: 'Les animaux',
+      titleEn: 'Animal groups',
+      titleNp: 'जनावरका समूह',
       intro: 'The big groups first. Tap ▶ and repeat each word with its little word (un / une).',
       simple: {
         emoji: '🗂️',
@@ -38,6 +45,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Animaux domestiques',
+      titleEn: 'Pets',
+      titleNp: 'घरपालुवा जनावर',
       intro: 'Pets · घरपालुवा जनावर',
       simple: {
         emoji: '🏠',
@@ -59,6 +68,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Animaux du jardin',
+      titleEn: 'Garden animals',
+      titleNp: 'बगैंचाका जनावर',
       intro: 'Garden animals · बगैंचाका जनावर',
       simple: {
         emoji: '🌻',
@@ -80,6 +91,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Animaux de la ferme',
+      titleEn: 'Farm animals',
+      titleNp: 'फार्मका जनावर',
       intro: 'Farm animals · फार्मका जनावर',
       simple: {
         emoji: '🚜',
@@ -102,6 +115,8 @@ const lesson: Lesson = {
     {
       kind: 'tips',
       title: 'Pourquoi ? Why is French like this?',
+      titleEn: 'Why is French like this?',
+      titleNp: 'फ्रेन्च किन यस्तो छ?',
       simple: {
         emoji: '🤔',
         en: 'French can look strange, but there are simple reasons. Read these 8 "why" cards once. They explain most of the surprises in this lesson.',
@@ -153,6 +168,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Les cris des animaux',
+      titleEn: 'Animal sounds',
+      titleNp: 'जनावरका आवाज',
       intro: 'What animals "say" in French · फ्रेन्चमा जनावरको आवाज',
       simple: {
         emoji: '📢',
@@ -173,6 +190,8 @@ const lesson: Lesson = {
     {
       kind: 'sort',
       title: 'Classe les animaux',
+      titleEn: 'Sort the animals (game)',
+      titleNp: 'जनावर छुट्याउनुहोस् (खेल)',
       intro: 'Tap an animal, then the group where it lives.',
       simple: {
         emoji: '🧺',

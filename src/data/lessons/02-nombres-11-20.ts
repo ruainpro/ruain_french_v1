@@ -14,10 +14,16 @@ const lesson: Lesson = {
     'Compter de onze à vingt: count from 11 to 20',
     "Dire son âge avec avoir: say your age (J'ai vingt ans)",
   ],
+  goalsNp: [
+    '११ देखि २० सम्म गन्नुहोस्',
+    "avoir प्रयोग गरेर उमेर भन्नुहोस् (J'ai vingt ans)",
+  ],
   sections: [
     {
       kind: 'cards',
       title: 'Les nombres de onze à vingt',
+      titleEn: 'Numbers 11 to 20',
+      titleNp: 'संख्या ११ देखि २०',
       intro: 'Tap ▶ for each number. 11–16 are new words; 17–19 are "ten + number".',
       simple: {
         emoji: '🔟',
@@ -40,6 +46,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Le truc : dix + …',
+      titleEn: 'The trick: ten + number',
+      titleNp: 'तरिका: दस + संख्या',
       intro: 'The trick for 17, 18, 19',
       simple: {
         emoji: '➕',
@@ -57,6 +65,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: "Quel âge as-tu ?",
+      titleEn: 'Saying your age',
+      titleNp: 'उमेर भन्ने',
       intro: 'Saying your age · उमेर भन्ने',
       liaison: true,
       simple: {

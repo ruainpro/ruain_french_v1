@@ -5,33 +5,64 @@
 
 /* Colours and fonts used everywhere. Change them here to restyle the whole site. */
 @theme {
-  --color-fr-blue: #1f3fa8;   /* brand background (hero, primary buttons) */
-  --color-fr-deep: #142c7a;   /* header */
-  --color-fr-red: #e1263b;    /* accent */
-  --color-fr-link: #1f3fa8;   /* blue text */
-  --color-fr-bg: #f3f5fb;     /* page background */
+  /* ── Design tokens ─────────────────────────────────────────────
+     One primary blue for actions, neutral greys for structure,
+     and three meaning colours: green = done/correct, red = wrong, amber = tips. */
+  --color-fr-blue: #2f4fd6;   /* primary: buttons, active tabs, links on dark */
+  --color-fr-deep: #1f3797;   /* primary hover / strong */
+  --color-fr-red: #d6334a;    /* wrong answers, alerts, counters only */
+  --color-fr-link: #2a47c4;   /* blue text */
+  --color-fr-bg: #f5f6fa;     /* page background */
   --color-surface: #ffffff;   /* cards */
-  --color-ink: #0f172a;       /* main text */
-  --color-fr-soft: #e6ecfa;   /* soft buttons, chips */
-  --color-fr-line: #dde3f1;   /* borders */
-  --color-fr-mute: #57607a;   /* secondary text */
+  --color-ink: #111827;       /* main text */
+  --color-fr-soft: #eef1f8;   /* soft fills: secondary buttons, chips */
+  --color-fr-line: #e2e6ef;   /* borders */
+  --color-fr-mute: #5d6577;   /* secondary text */
+  --color-bar: #1f2533;       /* top bar (dark in both themes) */
   --font-display: "Outfit", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-np: "Noto Sans Devanagari", "Inter", sans-serif;
 }
 
 .dark {
-  --color-fr-blue: #2a4bc0;
-  --color-fr-deep: #0e1530;
-  --color-fr-red: #ff4d5e;
-  --color-fr-link: #9fb4ff;
-  --color-fr-bg: #0b1020;
-  --color-surface: #131a2e;
-  --color-ink: #e6eaf5;
-  --color-fr-soft: #1d2645;
-  --color-fr-line: #29345a;
-  --color-fr-mute: #9aa4c0;
+  --color-fr-blue: #4f6ff0;
+  --color-fr-deep: #3b5ae0;
+  --color-fr-red: #f0566b;
+  --color-fr-link: #a5b8ff;
+  --color-fr-bg: #0c111d;
+  --color-surface: #141b2b;
+  --color-ink: #e8ecf5;
+  --color-fr-soft: #1c2539;
+  --color-fr-line: #29334b;
+  --color-fr-mute: #98a2b8;
+  --color-bar: #080c16;
   color-scheme: dark;
+}
+
+/* ── Reusable building blocks (use these instead of long class lists) ── */
+@utility page {
+  @apply mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-8;
+}
+@utility card {
+  @apply rounded-2xl border border-fr-line bg-surface;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 font-semibold transition active:scale-[0.98] disabled:opacity-40;
+}
+@utility btn-primary {
+  @apply bg-fr-blue text-white hover:bg-fr-deep;
+}
+@utility btn-secondary {
+  @apply bg-fr-soft text-ink hover:brightness-95;
+}
+@utility btn-ghost {
+  @apply text-fr-link hover:bg-fr-soft;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-wide text-fr-mute;
 }
 
 body {

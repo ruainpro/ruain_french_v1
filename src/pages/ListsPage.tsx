@@ -6,13 +6,16 @@ import { getList, vocabLists } from '../data/vocab'
 import type { VocabWord } from '../data/vocab/animals'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
+import { devFor } from '../lib/devanagari'
 import { normalize } from '../lib/progress'
-import { Bi, T, useT, type Key } from '../lib/i18n'
+import { T, useT, type Key } from '../lib/i18n'
 import type { Mode, Pool } from '../lib/practice'
 import PracticeSession, { PracticeOverlay } from '../components/PracticeSession'
 import SpeakButton from '../components/SpeakButton'
 import SaveWordButton from '../components/SaveWordButton'
 import Icon from '../components/Icon'
+import { Bilingual, FrenchTag } from '../components/PageHeader'
+import { BT, DevGuide, DocPage, DocTitle, H2, Note, P, PrevNext } from '../components/Doc'
 
 const STARS = ['', '⭐', '⭐⭐', '⭐⭐⭐']
 const PRIORITY: { p: 0 | 1 | 2 | 3; k: Key }[] = [
@@ -59,36 +62,65 @@ function KnowButton({ fr, small = false }: { fr: string; small?: boolean }) {
 
 function ListIndex() {
   const { progress } = useStore()
+  const total = vocabLists.reduce((a, l) => a + l.words.length, 0)
+  const must = vocabLists.reduce((a, l) => a + l.words.filter((w) => w.p === 1).length, 0)
+  const known = vocabLists.reduce((a, l) => a + l.words.filter((w) => (progress.known ?? []).includes(w.fr)).length, 0)
   return (
-    <main className="mx-auto max-w-5xl px-4 py-6 sm:py-8">
-      <h1 className="font-display text-3xl font-bold sm:text-4xl"><T k="wordLists" /></h1>
-      <p className="mt-1 text-fr-mute"><T k="wordListsSub" stack /></p>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-        {vocabLists.map((l) => {
-          const known = l.words.filter((w) => (progress.known ?? []).includes(w.fr)).length
-          return (
-            <li key={l.id}>
-              <Link to={`/lists/${l.id}`} className="flex items-center gap-4 rounded-2xl border border-fr-line bg-surface p-5 transition hover:border-fr-blue/50 hover:shadow-md">
-                <span className="grid size-16 place-items-center rounded-2xl bg-fr-soft text-4xl">{l.emoji}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-display text-xl font-semibold">{l.fr}</span>
-                  <Bi en={l.en} np={l.np} stack className="text-sm text-fr-mute" />
-                  <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-fr-soft">
-                    <span className="block h-full rounded-full bg-green-600" style={{ width: `${(known / l.words.length) * 100}%` }} />
-                  </span>
-                  <span className="mt-1 block text-xs text-fr-mute">{known}/{l.words.length} <T k="known" /></span>
-                </span>
-                <Icon name="chevron" className="size-5 text-fr-mute" />
-              </Link>
-            </li>
-          )
-        })}
-        <li className="flex items-center gap-4 rounded-2xl border border-dashed border-fr-line p-5 text-fr-mute">
-          <span className="grid size-16 place-items-center rounded-2xl bg-fr-soft text-4xl opacity-60">🍎</span>
-          <span>La nourriture · Food<span className="block text-xs"><T k="comingSoon" /></span></span>
-        </li>
-      </ul>
-    </main>
+    <DocPage>
+      <DocTitle
+        title={{ en: 'French Vocabulary', np: 'फ्रेन्च शब्द भण्डार' }}
+        lead={{ en: `${total} essential words in ${vocabLists.length} themed lists, chosen for daily life in Canada and TEF / TCF topics. Every word has audio, pronunciation, English and Nepali.`, np: `क्यानडाको दैनिक जीवन र TEF / TCF विषयका लागि छानिएका ${total} आवश्यक शब्द, ${vocabLists.length} विषयगत सूचीमा। हरेक शब्दको आवाज, उच्चारण, अंग्रेजी र नेपाली छ।` }}
+      />
+      <PrevNext />
+      <div className="my-4 grid grid-cols-3 gap-3 text-center">
+        <div className="rounded-lg bg-fr-soft p-3"><div className="font-display text-2xl font-bold">{total}</div><div className="text-xs text-fr-mute"><T k="words" /></div></div>
+        <div className="rounded-lg bg-fr-soft p-3"><div className="font-display text-2xl font-bold">{must}</div><div className="text-xs text-fr-mute">⭐ <T k="mustKnow" /></div></div>
+        <div className="rounded-lg bg-fr-soft p-3"><div className="font-display text-2xl font-bold text-green-700 dark:text-green-400">{known}</div><div className="text-xs text-fr-mute">✓ <T k="known" /></div></div>
+      </div>
+      <ListCards />
+
+      <DevGuide />
+      <H2 t={{ en: 'How to learn vocabulary fast', np: 'छिटो शब्द सिक्ने तरिका' }} />
+      <P t={{ en: 'The 1,000–2,000 most common words cover most of what you hear in everyday conversation. With 15–20 new words a day you can learn about 1,500 words in 3 months.', np: 'सबैभन्दा धेरै प्रयोग हुने १,०००–२,००० शब्दले दैनिक कुराकानीको धेरैजसो भाग समेट्छन्। दिनको १५–२० नयाँ शब्द सिके ३ महिनामा करिब १,५०० शब्द सिकिन्छ।' }} />
+      <ol className="my-3 list-decimal space-y-2 pl-6 text-[16px] leading-7 marker:font-bold marker:text-fr-blue">
+        {[
+          { en: 'Start with ⭐ Must know words in each list, then ⭐⭐, then ⭐⭐⭐.', np: 'हरेक सूचीमा पहिले ⭐ अनिवार्य, अनि ⭐⭐, अनि ⭐⭐⭐ शब्द।' },
+          { en: 'Learn nouns WITH le / la (blue = masculine, red = feminine). Never learn a noun alone.', np: 'नाम le / la सहित सिक्नुहोस् (नीलो = पुलिङ्ग, रातो = स्त्रीलिङ्ग)। नाम एक्लै कहिल्यै नसिक्नुहोस्।' },
+          { en: 'Picture → sound → say it 3 times out loud → only then look at the translation.', np: 'चित्र → आवाज → ३ पटक ठूलो स्वरमा → अनि मात्र अनुवाद।' },
+          { en: 'Use each new word in one true sentence about your life.', np: 'हरेक नयाँ शब्दलाई आफ्नो जीवनको एउटा साँचो वाक्यमा प्रयोग गर्नुहोस्।' },
+          { en: 'Flashcards the same day, then review with ☆ My words: it shows what to repeat each day (spaced repetition).', np: 'सोही दिन फ्ल्यासकार्ड, अनि ☆ मेरा शब्दमा दोहोर्याउनुहोस्: हरेक दिन के दोहोर्याउने देखाउँछ।' },
+          { en: 'Tick ✓ "I know this" only when you can say the word from the picture without looking.', np: 'चित्र हेरेर नहेरी भन्न सक्दा मात्र ✓ "मलाई आउँछ" लगाउनुहोस्।' },
+          { en: 'Learn useful chunks, not only single words: "j’ai mal à…", "il fait froid", "à mon avis".', np: 'एक्लो शब्द मात्र होइन, काम लाग्ने वाक्यांश सिक्नुहोस्: "j’ai mal à…", "il fait froid", "à mon avis"।' },
+        ].map((x) => <li key={x.en}><BT t={x} /></li>)}
+      </ol>
+      <Note tone="tip"><BT t={{ en: 'Put sticky notes with French words on things at home (la porte, la fenêtre, le frigo). You will see them 20 times a day.', np: 'घरका सामानमा फ्रेन्च शब्द लेखेको स्टिकी नोट टाँस्नुहोस् (la porte, la fenêtre)। दिनमा २० पटक देख्नुहुन्छ।' }} /></Note>
+    </DocPage>
+  )
+}
+
+/** All word lists as a clean table (used on /lists and in Words › Word lists). */
+export function ListCards() {
+  const { progress } = useStore()
+  return (
+    <div className="my-4 overflow-hidden rounded-lg border border-fr-line">
+      {vocabLists.map((l, i) => {
+        const known = l.words.filter((w) => (progress.known ?? []).includes(w.fr)).length
+        return (
+          <Link key={l.id} to={`/lists/${l.id}`} className={`flex items-center gap-4 border-t border-fr-line px-4 py-3 transition first:border-0 hover:bg-fr-soft/60 ${i % 2 ? 'bg-fr-soft/30' : ''}`}>
+            <span className="text-3xl" aria-hidden="true">{l.emoji}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold"><Bilingual en={l.en} np={l.np} /></span>
+              <span className="text-xs text-fr-mute">FR: {l.fr} · {l.words.length} <T k="words" /> · ⭐ {l.words.filter((w) => w.p === 1).length}</span>
+            </span>
+            <span className="hidden w-28 sm:block">
+              <span className="block h-1.5 overflow-hidden rounded-full bg-fr-soft"><span className="block h-full rounded-full bg-green-600" style={{ width: `${(known / l.words.length) * 100}%` }} /></span>
+              <span className="mt-0.5 block text-right text-xs text-fr-mute">{known}/{l.words.length}</span>
+            </span>
+            <Icon name="chevron" className="size-5 text-fr-mute" />
+          </Link>
+        )
+      })}
+    </div>
   )
 }
 
@@ -146,7 +178,8 @@ export default function ListsPage() {
   const pool: Pool = { items: filtered.map((w) => ({ ...w, lessonId: list.planLesson ?? '', section: 1 })), quiz: [] }
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+    <main className="page max-w-6xl">
+      <PrevNext />
       <nav className="mb-3 flex items-center gap-1 text-sm text-fr-mute print:hidden" aria-label="Breadcrumb">
         <Link to="/lists" className="hover:text-fr-link"><T k="wordLists" /></Link>
         <Icon name="chevron" className="size-3.5" />
@@ -154,12 +187,12 @@ export default function ListsPage() {
       </nav>
 
       {/* Header */}
-      <section className="rounded-3xl border border-fr-line bg-surface p-5 sm:p-7">
+      <section className="card p-5 sm:p-7">
         <div className="flex flex-wrap items-center gap-4">
           <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-fr-soft text-4xl print:hidden">{list.emoji}</span>
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-3xl font-bold sm:text-4xl">{list.fr}</h1>
-            <Bi en={list.en} np={list.np} stack className="text-fr-mute" />
+            <h1 className="font-display text-2xl font-bold sm:text-3xl"><Bilingual en={list.en} np={list.np} /></h1>
+            <FrenchTag text={list.fr} className="mt-2" />
           </div>
           <div className="grid grid-cols-3 gap-3 text-center">
             <div><div className="font-display text-2xl font-bold">{list.words.length}</div><div className="text-xs text-fr-mute"><T k="words" /></div></div>
@@ -171,7 +204,7 @@ export default function ListsPage() {
           <div className="h-full rounded-full bg-green-600 transition-all" style={{ width: `${(knownCount / list.words.length) * 100}%` }} />
         </div>
         <div className="mt-5 flex flex-wrap gap-2 print:hidden">
-          <button onClick={playAll} className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 font-semibold text-white ${playing ? 'bg-fr-deep' : 'bg-fr-red'}`}>
+          <button onClick={playAll} className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 font-semibold text-white ${playing ? 'bg-fr-deep' : 'bg-fr-blue'}`}>
             {playing ? <>■ <T k="stop" /></> : <><Icon name="play" className="size-4" /> <T k="listenAll" /></>}
           </button>
           {PRACTICE.map((m) => (
@@ -197,7 +230,7 @@ export default function ListsPage() {
           ))}
         </ol>
         {list.planLesson && (
-          <Link to={`/lesson/${list.planLesson}?s=0`} className="mb-2 inline-block text-sm font-semibold text-fr-link hover:underline"><T k="fullPlan" /> ›</Link>
+          <Link to={`/lesson/${list.planLesson}#s-0`} className="mb-2 inline-block text-sm font-semibold text-fr-link hover:underline"><T k="fullPlan" /> ›</Link>
         )}
       </details>
 
@@ -251,8 +284,8 @@ export default function ListsPage() {
                 <header className="mb-3 flex items-end gap-3 border-b border-fr-line pb-2">
                   <span className="text-3xl" aria-hidden="true">{c.emoji}</span>
                   <div className="min-w-0 flex-1">
-                    <h2 className="font-display text-xl font-semibold">{c.fr}</h2>
-                    <Bi en={c.en} np={c.np} stack className="text-sm text-fr-mute" />
+                    <h2 className="font-display text-xl font-semibold"><Bilingual en={c.en} np={c.np} /></h2>
+                    <span className="text-xs text-fr-mute">FR: {c.fr}</span>
                   </div>
                   <span className="text-sm font-semibold text-fr-mute">✓ {catKnown}/{catTotal}</span>
                 </header>
@@ -266,14 +299,22 @@ export default function ListsPage() {
                       >
                         <span className="absolute left-2 top-2 text-[10px]" title={STARS[w.p]}>{STARS[w.p]}</span>
                         {known.has(w.fr) && <span className="absolute right-2 top-2 grid size-5 place-items-center rounded-full bg-green-600 text-white"><Icon name="check" className="size-3" /></span>}
-                        <button onClick={() => speak(w.fr, prefs.slow)} className="mx-auto mt-3 text-5xl leading-none transition active:scale-90 sm:text-6xl" aria-label={`${t('listen')}: ${w.fr}`}>
-                          {w.emoji}
-                        </button>
-                        <FrenchWord w={w} className="mt-3 text-lg leading-tight" />
-                        <span className="text-xs text-fr-mute">{w.say}</span>
+                        {w.emoji && (
+                          <button onClick={() => speak(w.fr, prefs.slow)} className="mx-auto mt-3 text-5xl leading-none transition active:scale-90 sm:text-6xl" aria-label={`${t('listen')}: ${w.fr}`}>
+                            {w.emoji}
+                          </button>
+                        )}
+                        <FrenchWord w={w} className={`${w.emoji ? 'mt-3' : 'mt-5'} text-lg leading-tight`} />
+                        <span className="text-xs text-fr-mute">{prefs.showSay && w.say}</span>
+                        {prefs.showDev && <span className="font-np text-xs text-fr-mute">{devFor(w)}</span>}
                         <span className="mt-1.5 text-sm">{prefs.showEn && w.en}</span>
                         {prefs.showNp && <span className="font-np text-sm text-fr-mute">{w.np}</span>}
                         {w.pl && <span className="mt-1 text-[11px] text-fr-mute">pl. {w.pl}</span>}
+                        {(w.memo || w.memoNp) && (
+                          <span className="mt-2 rounded-md bg-amber-50 px-2 py-1 text-left text-[12px] leading-snug dark:bg-amber-400/10">
+                            💡 {prefs.uiLang === 'np' ? w.memoNp ?? w.memo : w.memo ?? w.memoNp}
+                          </span>
+                        )}
                         <span className="mt-auto flex justify-center gap-1.5 pt-3 print:hidden">
                           <SpeakButton text={w.fr} />
                           <KnowButton fr={w.fr} />
@@ -290,8 +331,9 @@ export default function ListsPage() {
                         <span className="min-w-0">
                           <FrenchWord w={w} className="text-lg" />
                           <span className="ml-1.5 text-[10px]">{STARS[w.p]}</span>
-                          <span className="block truncate text-xs text-fr-mute">{w.say}{w.pl && <> · pl. {w.pl}</>}</span>
+                          <span className="block truncate text-xs text-fr-mute">{prefs.showSay && w.say}{prefs.showDev && <span className="font-np"> · {devFor(w)}</span>}{w.pl && <> · pl. {w.pl}</>}</span>
                           <span className="block truncate text-sm sm:hidden">{w.en} · <span className="font-np">{w.np}</span></span>
+                          {w.memo && <span className="block text-xs text-fr-mute">💡 {prefs.uiLang === 'np' ? w.memoNp ?? w.memo : w.memo}</span>}
                         </span>
                         <span className="hidden truncate text-sm sm:block">{w.en}</span>
                         <span className="hidden truncate font-np text-sm sm:block">{w.np}</span>
@@ -314,6 +356,7 @@ export default function ListsPage() {
           <PracticeSession pool={pool} mode={practice} count={practice === 'flash' || practice === 'match' ? 0 : Math.min(filtered.length, 15)} title={<>{list.emoji} {list.fr}</>} onExit={() => setPractice(null)} />
         </PracticeOverlay>
       )}
+      <PrevNext />
     </main>
   )
 }

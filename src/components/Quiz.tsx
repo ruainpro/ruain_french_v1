@@ -7,7 +7,7 @@ import SpeakButton from './SpeakButton'
 const shuffle = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((x) => x[1])
 
 export default function Quiz({ lessonId, questions, onFinish }: { lessonId: string; questions: QuizQuestion[]; onFinish?: () => void }) {
-  const { progress, saveScore } = useStore()
+  const { progress, saveScore, recordSkill } = useStore()
   const [round, setRound] = useState(0)
   const [qi, setQi] = useState(0)
   const [score, setScore] = useState(0)
@@ -34,7 +34,7 @@ export default function Quiz({ lessonId, questions, onFinish }: { lessonId: stri
         <div className="font-display text-7xl font-bold text-fr-link">{score}/{qs.length}</div>
         <p className="mt-2 text-lg"><T k={msg} stack /></p>
         <p className="mt-1 text-sm text-fr-mute"><T k="bestScore" />: {Math.max(progress.best[lessonId] ?? 0, score)}/{qs.length}</p>
-        <button onClick={restart} className="mt-4 min-h-11 rounded-xl bg-fr-red px-5 font-semibold text-white"><T k="tryAgain" /></button>
+        <button onClick={restart} className="mt-4 min-h-11 rounded-xl bg-fr-blue px-5 font-semibold text-white"><T k="tryAgain" /></button>
       </div>
     )
   }
@@ -43,6 +43,7 @@ export default function Quiz({ lessonId, questions, onFinish }: { lessonId: stri
   const choose = (o: string) => {
     if (picked) return
     setPicked(o)
+    recordSkill(q.listen ? 'listening' : 'reading', o === q.answer)
     if (o === q.answer) setScore((s) => s + 1)
   }
   const next = () => {
@@ -61,7 +62,7 @@ export default function Quiz({ lessonId, questions, onFinish }: { lessonId: stri
         <span><T k="score" />: {score}</span>
       </div>
       <div className="mb-5 h-2 overflow-hidden rounded-full bg-fr-soft">
-        <div className="h-full bg-fr-red transition-all" style={{ width: `${(qi / qs.length) * 100}%` }} />
+        <div className="h-full bg-fr-blue transition-all" style={{ width: `${(qi / qs.length) * 100}%` }} />
       </div>
       <div className="mb-4 font-display text-2xl font-semibold">{q.question}</div>
       {q.listen && <div className="mb-4"><SpeakButton text={q.listen} label /></div>}

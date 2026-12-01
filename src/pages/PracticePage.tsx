@@ -8,6 +8,8 @@ import { Bi, T } from '../lib/i18n'
 import { MODES, buildPool, generate, scopeKey, type Mode, type Scope, type ScopeKind } from '../lib/practice'
 import PracticeSession from '../components/PracticeSession'
 import Icon from '../components/Icon'
+import PageHeader from '../components/PageHeader'
+import { sectionTitle } from '../lib/titles'
 
 function Chip({ active, onClick, children, disabled = false }: { active: boolean; onClick: () => void; children: ReactNode; disabled?: boolean }) {
   return (
@@ -70,8 +72,8 @@ export default function PracticePage() {
     const parts: ReactNode[] = []
     if (level) parts.push(level.code)
     if (unit) parts.push(<Bi key="u" en={unit.en} np={unit.np} />)
-    if (path) parts.push(path.ref.fr)
-    if (scope.kind === 'section' && path?.lesson && scope.section !== undefined) parts.push(path.lesson.sections[scope.section]?.title)
+    if (path) parts.push(<Bi key="l" en={path.ref.en} np={path.ref.np} />)
+    if (scope.kind === 'section' && path?.lesson && scope.section !== undefined) parts.push(path.lesson.sections[scope.section] ? sectionTitle(path.lesson.sections[scope.section]).en : '')
     return parts.map((p, i) => <span key={i}>{i > 0 && ' › '}{p}</span>)
   })()
 
@@ -90,14 +92,11 @@ export default function PracticePage() {
     )
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
-      <div>
-        <h1 className="font-display text-3xl font-bold sm:text-4xl"><T k="practice" /></h1>
-        <p className="mt-1 max-w-2xl text-fr-mute"><T k="practiceSub" stack /></p>
-      </div>
+    <main className="page space-y-6">
+      <PageHeader title="practice" sub="practiceSub" />
 
       {/* 1. WHAT */}
-      <section className="space-y-3 rounded-3xl border border-fr-line bg-surface p-4 sm:p-6">
+      <section className="card space-y-3 p-4 sm:p-6">
         <h2 className="font-display text-lg font-semibold"><T k="whatToPractise" /></h2>
         <Row label="★">
           <Chip active={scope.kind === 'all'} onClick={() => setScope({ kind: 'all' })}>🌍 <T k="everything" /></Chip>
@@ -132,7 +131,7 @@ export default function PracticePage() {
             <Chip active={scope.kind === 'unit'} onClick={() => setScope({ kind: 'unit', id: unit.id })}><T k="wholeUnit" /></Chip>
             {readyLessons((p) => p.unit.id === unit.id).map((p) => (
               <Chip key={p.ref.id} active={path?.ref.id === p.ref.id} onClick={() => setScope({ kind: 'lesson', id: p.ref.id })}>
-                {p.number}. {p.ref.fr}
+                {p.number}. <Bi en={p.ref.en} np={p.ref.np} />
               </Chip>
             ))}
           </Row>
@@ -143,14 +142,14 @@ export default function PracticePage() {
             {path.lesson.sections.map((s, i) =>
               s.kind === 'cards' || s.kind === 'table' || s.kind === 'dialogue' || s.kind === 'quiz' ? (
                 <Chip key={i} active={scope.kind === 'section' && scope.section === i} onClick={() => setScope({ kind: 'section', id: path.ref.id, section: i })}>
-                  {i + 1}. {s.title}
+                  {i + 1}. <Bi en={sectionTitle(s).en} np={sectionTitle(s).np} />
                 </Chip>
               ) : null,
             )}
           </Row>
         )}
         <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-fr-soft/60 px-4 py-3 text-sm">
-          <Icon name="target" className="size-4 text-fr-red" />
+          <Icon name="target" className="size-4 text-fr-link" />
           <span className="font-semibold">{scopeLabel}</span>
           <span className="ml-auto text-fr-mute">{pool.items.length} <T k="itemsAvailable" />{pool.quiz.length > 0 && <> · {pool.quiz.length} quiz</>}</span>
         </div>
@@ -161,7 +160,7 @@ export default function PracticePage() {
       ) : (
         <>
           {/* 2. HOW */}
-          <section className="rounded-3xl border border-fr-line bg-surface p-4 sm:p-6">
+          <section className="card p-4 sm:p-6">
             <h2 className="mb-3 font-display text-lg font-semibold"><T k="howToPractise" /></h2>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {MODES.map((m) => {
@@ -186,7 +185,7 @@ export default function PracticePage() {
           </section>
 
           {/* 3. HOW MANY + START */}
-          <section className="flex flex-wrap items-center gap-4 rounded-3xl border border-fr-line bg-surface p-4 sm:p-6">
+          <section className="card flex flex-wrap items-center gap-4 p-4 sm:p-6">
             <div className="min-w-0 flex-1">
               <h2 className="mb-2 font-display text-lg font-semibold"><T k="howMany" /></h2>
               <div className="flex flex-wrap gap-2">
@@ -196,7 +195,7 @@ export default function PracticePage() {
               </div>
               {mode === 'mock' && <p className="mt-2 text-sm text-fr-mute">⏱️ 30 s × <T k="question" /> · <T k="bySkill" /></p>}
             </div>
-            <button onClick={() => setRunning(true)} className="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-fr-red px-8 text-lg font-bold text-white shadow-lg shadow-fr-red/30 transition hover:-translate-y-0.5">
+            <button onClick={() => setRunning(true)} className="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-fr-blue px-8 text-lg font-bold text-white shadow-lg shadow-fr-blue/25 transition hover:-translate-y-0.5">
               <Icon name="play" className="size-5" /> <T k="start" />
             </button>
           </section>

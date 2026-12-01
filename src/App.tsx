@@ -1,29 +1,44 @@
-
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { StoreProvider } from './lib/store'
 import Layout from './components/Layout'
 import Home from './pages/Home'
-import CoursePage from './pages/CoursePage'
+import ExamPage from './pages/ExamPage'
+import LearnHome from './pages/LearnHome'
+import SyllabusPage from './pages/SyllabusPage'
 import LessonPage from './pages/LessonPage'
-import NotebookPage from './pages/NotebookPage'
-import WordsPage from './pages/WordsPage'
+import ToolsPage from './pages/ToolsPage'
+import ProgressPage from './pages/ProgressPage'
 import PracticePage from './pages/PracticePage'
+import WordsPage from './pages/WordsPage'
 import ListsPage from './pages/ListsPage'
+import NotebookPage from './pages/NotebookPage'
 
+// Three subjects, like a tutorial site:
+//   /exam/*  TEF / TCF        /learn, /lesson/*  French Course        /tools, /practice, /words, /lists, /notes  Practice & Tools
 export default function App() {
   return (
     <StoreProvider>
+      {/* basename = the `base` in vite.config.ts, so links work under /ruain_french_v1/ on GitHub Pages */}
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
-            <Route path="/course" element={<CoursePage />} />
+            <Route path="/exam" element={<ExamPage />} />
+            <Route path="/exam/:page" element={<ExamPage />} />
+            <Route path="/learn" element={<LearnHome />} />
+            <Route path="/learn/syllabus" element={<SyllabusPage />} />
             <Route path="/lesson/:id" element={<LessonPage />} />
-            <Route path="/notes" element={<NotebookPage />} />
-            <Route path="/words" element={<WordsPage />} />
+            <Route path="/tools" element={<ToolsPage />} />
+            <Route path="/tools/routine" element={<ToolsPage />} />
+            <Route path="/tools/progress" element={<ProgressPage />} />
             <Route path="/practice" element={<PracticePage />} />
+            <Route path="/words" element={<WordsPage />} />
             <Route path="/lists" element={<ListsPage />} />
             <Route path="/lists/:id" element={<ListsPage />} />
+            <Route path="/notes" element={<NotebookPage />} />
+            {/* old addresses */}
+            <Route path="/course" element={<Navigate to="/learn" replace />} />
+            <Route path="/syllabus" element={<Navigate to="/learn/syllabus" replace />} />
             <Route path="*" element={<Home />} />
           </Route>
         </Routes>

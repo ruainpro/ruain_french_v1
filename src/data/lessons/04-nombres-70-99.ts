@@ -14,10 +14,16 @@ const lesson: Lesson = {
     'Comprendre la logique de 70, 80 et 90: understand the maths inside 70, 80 and 90',
     'Entendre la différence entre 70 et 90 à l\'examen: hear 70s vs 90s in the TEF/TCF',
   ],
+  goalsNp: [
+    '७०, ८० र ९० भित्रको हिसाब बुझ्नुहोस्',
+    'TEF/TCF मा ७० र ९० को फरक सुन्नुहोस्',
+  ],
   sections: [
     {
       kind: 'cards',
       title: 'De soixante-dix à quatre-vingt-dix-neuf',
+      titleEn: 'Numbers 70 to 99',
+      titleNp: 'संख्या ७० देखि ९९',
       intro: 'Listen carefully: the end of the number tells you the answer.',
       simple: {
         emoji: '🧮',
@@ -40,6 +46,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Les maths cachées',
+      titleEn: 'The hidden maths',
+      titleNp: 'लुकेको हिसाब',
       intro: 'The hidden maths · लुकेको हिसाब',
       simple: {
         emoji: '🧠',

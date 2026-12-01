@@ -14,10 +14,16 @@ const lesson: Lesson = {
     'Les dizaines: learn the tens (20, 30, 40, 50, 60)',
     'Construire 21 à 69 avec une seule règle: build every number from 21 to 69 with one rule',
   ],
+  goalsNp: [
+    'दहाइ सिक्नुहोस् (२०, ३०, ४०, ५०, ६०)',
+    'एउटै नियमले २१ देखि ६९ सम्मका सबै संख्या बनाउनुहोस्',
+  ],
   sections: [
     {
       kind: 'cards',
       title: 'Les dizaines',
+      titleEn: 'The tens: 20, 30 … 60',
+      titleNp: 'दहाइ: २०, ३० … ६०',
       intro: 'Learn these five words and you can say 45 numbers.',
       simple: {
         emoji: '🧮',
@@ -35,6 +41,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'La règle : dizaine + unité',
+      titleEn: 'One rule: tens + units',
+      titleNp: 'एउटै नियम: दहाइ + एकाइ',
       intro: 'One rule for 21–69 · २१–६९ का लागि एउटै नियम',
       simple: {
         emoji: '🧱',

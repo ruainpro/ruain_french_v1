@@ -21,10 +21,17 @@ const lesson: Lesson = {
     'Connaître les 20 animaux essentiels: know the 20 must-know animals for A1',
     'Découvrir les animaux du Canada: discover the animals of Canada',
   ],
+  goalsNp: [
+    'शब्द कसरी सिक्ने र सम्झिराख्ने थाहा पाउनुहोस्',
+    'A1 का २० अनिवार्य जनावर चिन्नुहोस्',
+    'क्यानडाका जनावर चिन्नुहोस्',
+  ],
   sections: [
     {
       kind: 'plan',
       title: 'Comment étudier · How to study',
+      titleEn: 'How to study',
+      titleNp: 'कसरी पढ्ने',
       intro: 'A 5-day plan, 10–15 minutes a day. Follow it in order.',
       simple: {
         emoji: '🗺️',
@@ -36,13 +43,13 @@ const lesson: Lesson = {
           icon: '👀', when: 'Day 1', minutes: 10, title: 'Look, listen, repeat',
           en: 'Read the ⭐ must-know list below. For each animal: look at the picture, tap ▶, and say it out loud 3 times WITH le or la. Don\'t write yet.',
           np: 'तलको ⭐ अनिवार्य सूची पढ्नुहोस्। हरेक जनावरको चित्र हेर्नुहोस्, ▶ थिच्नुहोस्, र le वा la सहित ३ पटक ठूलो स्वरमा भन्नुहोस्। अहिले नलेख्नुहोस्।',
-          to: '/lesson/a1-animaux-liste?s=1',
+          to: '/lesson/a1-animaux-liste#s-1',
         },
         {
           icon: '🧺', when: 'Day 1', minutes: 5, title: 'Put them in boxes',
           en: 'Play the sorting game (home, garden, farm). Your brain remembers words better when they live in a group.',
           np: 'वर्गीकरण खेल खेल्नुहोस् (घर, बगैंचा, फार्म)। शब्द समूहमा हुँदा दिमागले राम्रोसँग सम्झन्छ।',
-          to: '/lesson/a1-animaux?s=6',
+          to: '/lesson/a1-animaux#s-6',
         },
         {
           icon: '🃏', when: 'Day 2', minutes: 10, title: 'Flashcards',
@@ -86,18 +93,24 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: `⭐ Les ${must.length} animaux à connaître`,
+      titleEn: `⭐ ${must.length} must-know animals`,
+      titleNp: `⭐ ${must.length} अनिवार्य जनावर`,
       intro: 'Must know for A1 and TEF/TCF. Learn these first. Full list with filters: Word lists › Animals.',
       items: must,
     },
     {
       kind: 'table',
       title: `⭐⭐ ${useful.length} animaux utiles`,
+      titleEn: `⭐⭐ ${useful.length} useful animals`,
+      titleNp: `⭐⭐ ${useful.length} उपयोगी जनावर`,
       intro: 'Useful next: wild animals, sea animals and small creatures.',
       items: useful,
     },
     {
       kind: 'table',
       title: '🇨🇦 Les animaux du Canada',
+      titleEn: '🇨🇦 Animals of Canada',
+      titleNp: '🇨🇦 क्यानडाका जनावर',
       intro: 'Animals you will hear about in Canada, even on the coins! · क्यानडाका जनावर',
       simple: {
         emoji: '🍁',

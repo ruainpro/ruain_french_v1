@@ -14,10 +14,16 @@ const lesson: Lesson = {
     'Dire les centaines, les milliers et les millions: say hundreds, thousands and millions',
     'Lire les prix, les années et les décimales: read prices, years and decimals the French way',
   ],
+  goalsNp: [
+    'सय, हजार र दस लाख भन्नुहोस्',
+    'मूल्य, वर्ष र दशमलव फ्रेन्च तरिकाले पढ्नुहोस्',
+  ],
   sections: [
     {
       kind: 'cards',
       title: 'Les grands nombres',
+      titleEn: 'Big numbers',
+      titleNp: 'ठूला संख्या',
       intro: 'Big numbers are built from small ones you already know.',
       simple: {
         emoji: '🏗️',
@@ -40,6 +46,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Les règles du s',
+      titleEn: 'When to add s',
+      titleNp: 's कहिले थप्ने',
       intro: 'When to add s · s कहिले थप्ने',
       simple: {
         emoji: '🔤',
@@ -60,6 +68,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Écrire les nombres à la française',
+      titleEn: 'Writing numbers the French way',
+      titleNp: 'फ्रेन्च तरिकाले संख्या लेख्ने',
       intro: 'Comma for decimals, space for thousands · दशमलवमा अल्पविराम, हजारमा खाली ठाउँ',
       simple: {
         emoji: '✍️',

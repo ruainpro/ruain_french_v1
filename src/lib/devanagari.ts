@@ -1,0 +1,246 @@
+// French pronunciation in Nepali letters (Devanagari), for learners who read Nepali.
+//
+// Two sources, one renderer:
+//   sayToDev("bon-zhoor")  → बोँजूर   (from the English-letter guide used in the data: reliable)
+//   frToDev("Bonjour")     → बोँजूर   (from French spelling rules: approximate, used for sentences)
+//   devFor(entry)          → hand-written `dev` if present, else from `say`, else from the French.
+//
+// Conventions: nasal vowels get chandrabindu (ँ); v → भ (as Nepali speakers say it); z / zh (the "s" in
+// "measure") → ज; the French u (ü) → यु. Always confirm with the 🔊 audio.
+
+type Vowel = 'a' | 'e' | 'i' | 'o' | 'u' | 'uh' | 'ü'
+type Tok = { t: 'C'; c: string } | { t: 'V'; v: Vowel; nasal?: boolean } | { t: 'S'; s: string }
+
+const CONS: Record<string, string> = {
+  b: 'ब', d: 'द', f: 'फ', g: 'ग', k: 'क', l: 'ल', m: 'म', n: 'न', p: 'प', r: 'र', s: 'स', t: 'त',
+  v: 'भ', w: 'व', y: 'य', z: 'ज', zh: 'ज', sh: 'श',
+}
+// [independent letter, vowel sign]
+const VOW: Record<Vowel, [string, string]> = {
+  a: ['आ', 'ा'], e: ['ए', 'े'], i: ['ई', 'ी'], o: ['ओ', 'ो'], u: ['ऊ', 'ू'], uh: ['उ', 'ु'], ü: ['यु', '्यु'],
+}
+const VIRAMA = '्'
+const NASAL = 'ँ'
+
+function render(toks: Tok[]): string {
+  let out = ''
+  let cluster: string[] = []
+  const flush = () => {
+    if (cluster.length) out += cluster.map((c) => CONS[c] ?? '').join(VIRAMA)
+    cluster = []
+  }
+  for (const tk of toks) {
+    if (tk.t === 'C') cluster.push(tk.c)
+    else if (tk.t === 'S') {
+      flush()
+      out += tk.s
+    } else {
+      const [ind, sign] = VOW[tk.v]
+      if (cluster.length) {
+        const base = cluster.map((c) => CONS[c] ?? '').join(VIRAMA)
+        cluster = []
+        if (tk.v === 'uh' && tk.nasal) out += base + NASAL
+        else out += base + sign + (tk.nasal ? NASAL : '')
+      } else {
+        out += tk.v === 'uh' && tk.nasal ? 'अँ' : ind + (tk.nasal ? NASAL : '')
+      }
+    }
+  }
+  flush()
+  return out.replace(/\s+/g, ' ').trim()
+}
+
+const isLetter = (ch: string | undefined) => !!ch && /[a-zü]/.test(ch)
+const isVowelCh = (ch: string | undefined) => !!ch && /[aeiouüy]/.test(ch)
+
+/* ───────── From the English-letter guide ("say") ───────── */
+
+const SAY_VOWELS: [string, Vowel][] = [
+  ['oo', 'u'], ['ee', 'i'], ['ay', 'e'], ['eh', 'e'], ['ai', 'e'], ['oh', 'o'], ['ah', 'a'], ['uh', 'uh'],
+  ['ü', 'ü'], ['a', 'a'], ['e', 'e'], ['i', 'i'], ['o', 'o'], ['u', 'uh'],
+]
+
+function sayParse(say: string): Tok[] {
+  const s = say
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ') // "(through the nose)" notes
+    .replace(/["“”]/g, '')
+  const toks: Tok[] = []
+  let i = 0
+  while (i < s.length) {
+    const ch = s[i]
+    if (ch === '-') { i++; continue } // syllable mark only
+    if (!isLetter(ch)) { toks.push({ t: 'S', s: ch === '/' ? ' / ' : /[\s,.!?…]/.test(ch) ? (ch === ' ' ? ' ' : ch) : ch }); i++; continue }
+    const vm = SAY_VOWELS.find(([p]) => s.startsWith(p, i))
+    // "y" before a vowel is a consonant
+    if (vm && !(ch === 'y')) {
+      i += vm[0].length
+      let nasal = false
+      // a / o (+ h) followed by n or m that closes the syllable → nasal vowel ("bon", "kom-byan", "son")
+      // "uhn" on its own = the nasal French "un"
+      if (vm[1] === 'uh' && s[i] === 'n' && !isLetter(s[i - 3]) && !isLetter(s[i + 1])) {
+        nasal = true
+        i++
+      } else if ((vm[1] === 'a' || vm[1] === 'o') && (s[i] === 'n' || s[i] === 'm')) {
+        const after = s[i + 1]
+        const closes = after === undefined || after === '-' || after === ' ' || after === '/' || after === ',' || after === '.' || after === '?' || after === '!' || after === '…'
+        const beforeCons = isLetter(after) && !isVowelCh(after) && after !== 'n' && after !== 'm' && after !== 'y'
+        if (s[i] === 'n' ? closes || beforeCons : (after === '-' && isLetter(s[i + 2]) && !isVowelCh(s[i + 2])) || beforeCons) {
+          nasal = true
+          i++
+        }
+      }
+      toks.push({ t: 'V', v: vm[1], nasal })
+      continue
+    }
+    if (s.startsWith('zh', i)) { toks.push({ t: 'C', c: 'zh' }); i += 2; continue }
+    if (s.startsWith('sh', i)) { toks.push({ t: 'C', c: 'sh' }); i += 2; continue }
+    if (ch === 'x') { toks.push({ t: 'C', c: 'k' }, { t: 'C', c: 's' }); i++; continue }
+    if (ch === 'c' || ch === 'q') { toks.push({ t: 'C', c: 'k' }); i++; continue }
+    if (ch === 'j') { toks.push({ t: 'C', c: 'zh' }); i++; continue }
+    if (ch === 'h') { i++; continue }
+    // double letters ("nn" = a real n after a vowel) → one consonant
+    if (s[i + 1] === ch && CONS[ch]) { toks.push({ t: 'C', c: ch }); i += 2; continue }
+    if (CONS[ch]) toks.push({ t: 'C', c: ch })
+    i++
+  }
+  return toks
+}
+
+export const sayToDev = (say: string) => render(sayParse(say))
+
+/* ───────── From French spelling (approximate) ───────── */
+
+const WORDS: Record<string, string> = {
+  // irregular or very common words, written in the "say" scheme
+  est: 'eh', et: 'ay', les: 'lay', des: 'day', mes: 'may', tes: 'tay', ses: 'say', ces: 'say',
+  je: 'zhuh', le: 'luh', de: 'duh', ne: 'nuh', me: 'muh', te: 'tuh', se: 'suh', que: 'kuh', ce: 'suh',
+  un: 'uhn', une: 'ün', six: 'sees', dix: 'dees', huit: 'weet', sept: 'set', neuf: 'nuhf', cinq: 'sank', vingt: 'van',
+  cent: 'son', oui: 'wee', femme: 'fam', fils: 'fees', ville: 'veel', mille: 'meel', plus: 'plü', août: 'oot',
+  monsieur: 'muh-syuh', eux: 'uh', deux: 'duh', mars: 'mars', hier: 'yair', mer: 'mair', cher: 'shair', chère: 'shair',
+  fier: 'fyair', hiver: 'ee-vair', sur: 'sür', tu: 'tü', du: 'dü', vu: 'vü', ou: 'oo', où: 'oo', quoi: 'kwa', qui: 'kee',
+  aux: 'oh', au: 'oh', eau: 'oh', très: 'treh', mais: 'meh', fait: 'feh', ans: 'on', en: 'on', bien: 'byan', rien: 'ryan',
+  chien: 'shyan', tiens: 'tyan', combien: 'kom-byan', moins: 'mwan', loin: 'lwan', juin: 'zhwan',
+  rupesh: 'roo-pesh', marie: 'ma-ree', sophie: 'so-fee', momo: 'mo-mo',
+  soixante: 'swa-sont', dixième: 'dee-zyem', sixième: 'see-zyem', second: 'suh-gon', examen: 'eg-za-man', exemple: 'eg-zonpl',
+}
+
+const VOWEL_LETTERS = 'aeiouyàâäéèêëîïôöûüùœ'
+const isV = (ch: string | undefined) => !!ch && VOWEL_LETTERS.includes(ch)
+const isC = (ch: string | undefined) => !!ch && /[a-zç]/.test(ch) && !isV(ch)
+
+function frWord(w: string): Tok[] {
+  if (WORDS[w]) return sayTokens(WORDS[w])
+  const out: Tok[] = []
+  const C = (c: string) => out.push({ t: 'C', c })
+  const V = (v: Vowel, nasal = false) => out.push({ t: 'V', v, nasal })
+  const n = w.length
+  // nasal if the n / m is followed by a consonant (not n / m) or ends the word
+  const nasalAt = (j: number) => (w[j] === 'n' || w[j] === 'm') && (j + 1 >= n || (isC(w[j + 1]) && w[j + 1] !== 'n' && w[j + 1] !== 'm' && w[j + 1] !== 'h'))
+  const silentEnd = (j: number) => j === n - 1 || (j === n - 2 && (w[n - 1] === 's' || w[n - 1] === 't')) || (j === n - 3 && w.endsWith('es'))
+  let i = 0
+  while (i < n) {
+    const r = w.slice(i)
+    const at = (p: string) => r.startsWith(p)
+    // vowels
+    // "-il / -ill" after a vowel sounds like y: travail, soleil, écureuil, grenouille
+    if (at('aill') || (at('ail') && i === n - 3)) { V('a'); C('y'); i += at('aill') ? 4 : 3; continue }
+    if (at('eill') || (at('eil') && i === n - 3)) { V('e'); C('y'); i += at('eill') ? 4 : 3; continue }
+    if (at('euill') || (at('euil') && i === n - 4)) { V('uh'); C('y'); i += at('euill') ? 5 : 4; continue }
+    if (at('ouill') || (at('ouil') && i === n - 4)) { V('u'); C('y'); i += at('ouill') ? 5 : 4; continue }
+    if (at('eau')) { V('o'); i += 3; continue }
+    if (at('au')) { V('o'); i += 2; continue }
+    if (at('oin') && nasalAt(i + 2)) { C('w'); V('a', true); i += 3; continue }
+    if (at('oi') || at('oî')) { C('w'); V('a'); i += 2; continue }
+    if (at('ou') || at('où') || at('oû')) { V('u'); i += 2; continue }
+    if (at('ui') && i > 0 && isC(w[i - 1])) { C('w'); V('i'); i += 2; continue }
+    if ((at('ain') || at('aim') || at('ein')) && nasalAt(i + 2)) { V('a', true); i += 3; continue }
+    if (at('ai') || at('aî') || at('ei')) { V('e'); i += 2; continue }
+    if (at('ien') && nasalAt(i + 2)) { C('y'); V('a', true); i += 3; continue }
+    if (at('eu') || at('œu')) { V('uh'); i += 2; continue }
+    if (at('œ')) { V('uh'); i += 1; continue }
+    if ((at('an') || at('am') || at('en') || at('em')) && nasalAt(i + 1)) { V('o', true); i += 2; continue }
+    if ((at('on') || at('om')) && nasalAt(i + 1)) { V('o', true); i += 2; continue }
+    if ((at('un') || at('um')) && nasalAt(i + 1)) { V('uh', true); i += 2; continue }
+    if ((at('in') || at('im') || at('yn') || at('ym')) && nasalAt(i + 1)) { V('a', true); i += 2; continue }
+    if (at('é')) { V('e'); i++; continue }
+    if (at('è') || at('ê') || at('ë')) { V('e'); i++; continue }
+    if (at('er') && i === n - 2) { V('e'); i += 2; continue }
+    if ((at('ez') || at('et')) && i === n - 2) { V('e'); i += 2; continue }
+    if (w[i] === 'e') {
+      if (i === n - 1 || (i === n - 2 && w[n - 1] === 's' && n > 3)) { i++; continue } // silent final e / plural -es
+      const n1 = w[i + 1], n2 = w[i + 2]
+      if (n1 === 'x' || (isC(n1) && isC(n2) && !(n1 + n2).match(/^(ch|ph|th|gn|qu|bl|br|cl|cr|dr|fl|fr|gl|gr|pl|pr|tr|vr)$/)) || (isC(n1) && n2 === undefined)) V('e')
+      else V('uh')
+      i++
+      continue
+    }
+    if ('aàâä'.includes(w[i])) { V('a'); i++; continue }
+    // i before another vowel glides to y: pied, vieux, oublier, premier
+    if (w[i] === 'i' && i > 0 && isV(w[i + 1]) && !at('ill') && !(w[i + 1] === 'e' && (i + 2 === n || (w[i + 2] === 's' && i + 3 === n)))) { C('y'); i++; continue }
+    if ('iîï'.includes(w[i])) {
+      if (at('ill') && i > 0 && isC(w[i - 1]) && !w.startsWith('vill') && !w.startsWith('mill')) { V('i'); C('y'); i += 3; continue }
+      V('i'); i++; continue
+    }
+    if ('oôö'.includes(w[i])) { V('o'); i++; continue }
+    if ('uûüù'.includes(w[i])) { V('ü'); i++; continue }
+    if (w[i] === 'y') { if (isV(w[i + 1])) C('y'); else V('i'); i++; continue }
+    // consonants
+    if (at('ch')) { C('sh'); i += 2; continue }
+    if (at('ph')) { C('f'); i += 2; continue }
+    if (at('th')) { C('t'); i += 2; continue }
+    if (at('gn')) { C('n'); C('y'); i += 2; continue }
+    if (at('qu')) { C('k'); i += 2; continue }
+    if (at('gu') && isV(w[i + 2])) { C('g'); i += 2; continue }
+    const ch = w[i]
+    const next = w[i + 1]
+    if (ch === 'h') { i++; continue }
+    if (ch === 'ç') { C('s'); i++; continue }
+    if (ch === 'c') { if (next && 'eiyéèê'.includes(next)) C('s'); else if (!(i === n - 1 && n > 4 && w.endsWith('nc'))) C('k'); i += next === 'c' ? 2 : 1; continue }
+    if (ch === 'g') { if (next && 'eiyéèê'.includes(next)) C('zh'); else if (!silentEnd(i)) C('g'); i += next === 'g' ? 2 : 1; continue }
+    if (ch === 'j') { C('zh'); i++; continue }
+    if (ch === 'x') { if (i !== n - 1) { C('k'); C('s') } i++; continue }
+    if (ch === 's') {
+      if (next === 's') { C('s'); i += 2; continue }
+      if (i === n - 1) { i++; continue }
+      C(isV(w[i - 1]) && isV(next) ? 'z' : 's'); i++; continue
+    }
+    if ('dptz'.includes(ch) && silentEnd(i) && !(ch === 't' && next === 'e')) { i++; continue }
+    if (CONS[ch]) { C(ch); i += next === ch ? 2 : 1; continue }
+    i++
+  }
+  return out
+}
+
+const sayTokens = (say: string): Tok[] => sayParse(say)
+
+const ELIDED: Record<string, string[]> = { l: ['l'], d: ['d'], j: ['zh'], m: ['m'], t: ['t'], s: ['s'], n: ['n'], c: ['s'], qu: ['k'], lorsqu: ['l', 'o', 'r', 's', 'k'], jusqu: ['zh', 'ü', 's', 'k'] }
+
+export function frToDev(fr: string): string {
+  const text = fr.toLowerCase().replace(/’/g, "'").replace(/est-ce/g, 'esse').replace(/-/g, ' ')
+  const toks: Tok[] = []
+  for (const part of text.split(/(\s+|[,.!?;:…«»"()/])/)) {
+    if (!part) continue
+    if (/^\s+$/.test(part)) toks.push({ t: 'S', s: ' ' })
+    else if (/^[,.!?;:…«»"()/]$/.test(part)) toks.push({ t: 'S', s: /[,.!?;:]/.test(part) ? part : '' })
+    else {
+      // l'hiver, j'ai, s'il, qu'est… → the elided word joins the next one
+      const pieces = part.split("'")
+      const last = pieces.pop() ?? ''
+      for (const p of pieces) {
+        const e = ELIDED[p]
+        if (e) for (const c of e) toks.push(c.length === 1 && 'aeiouü'.includes(c) ? { t: 'V', v: c === 'ü' ? 'ü' : (c as Vowel) } : { t: 'C', c })
+        else toks.push(...frWord(p))
+      }
+      toks.push(...frWord(last))
+    }
+  }
+  return render(toks)
+}
+
+/** Best Nepali-letter pronunciation for a word entry. */
+export function devFor(e: { dev?: string; say?: string; fr: string }): string {
+  if (e.dev) return e.dev
+  if (e.say) return sayToDev(e.say)
+  return frToDev(e.fr)
+}

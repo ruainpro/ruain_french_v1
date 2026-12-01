@@ -7,13 +7,14 @@ import { normalize } from '../lib/progress'
 import { T, useT } from '../lib/i18n'
 import NoteEditor from '../components/NoteEditor'
 import Icon from '../components/Icon'
+import PageHeader from '../components/PageHeader'
 import LibraryView from './LibraryView'
 
 function toMarkdown(notes: Note[]) {
   return notes
     .map((n) => {
       const p = n.lessonId ? findPath(n.lessonId) : undefined
-      const meta = [p && `${p.level.code} · ${p.ref.fr}`, n.tags.length && n.tags.map((x) => `#${x}`).join(' '), new Date(n.updatedAt).toLocaleDateString()]
+      const meta = [p && `${p.level.code} · ${p.ref.en} (${p.ref.fr})`, n.tags.length && n.tags.map((x) => `#${x}`).join(' '), new Date(n.updatedAt).toLocaleDateString()]
         .filter(Boolean)
         .join(' · ')
       return `# ${n.title || 'Untitled'}\n_${meta}_\n\n${n.body}\n`
@@ -47,9 +48,9 @@ export default function NotebookPage() {
   const create = () => select(addNote({ tags: tag ? [tag] : [] }).id)
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+    <main className="page max-w-6xl">
+      <PageHeader title="notebook" sub="notesSub" />
       <div className="mb-5 flex flex-wrap items-center gap-3">
-        <h1 className="font-display text-3xl font-bold sm:text-4xl"><T k="notebook" /></h1>
         <div role="tablist" className="mr-auto flex rounded-xl bg-fr-soft p-1">
           {(['notes', 'library'] as const).map((v) => (
             <button
@@ -145,7 +146,7 @@ export default function NotebookPage() {
                 <button onClick={() => select(null)} className="font-semibold text-fr-link md:hidden">‹ <T k="back" /></button>
                 {selected.lessonId && findPath(selected.lessonId)?.lesson && (
                   <Link
-                    to={`/lesson/${selected.lessonId}${selected.section !== undefined ? `?s=${selected.section}` : ''}`}
+                    to={`/lesson/${selected.lessonId}${selected.section !== undefined ? `#s-${selected.section}` : ''}`}
                     className="ml-auto inline-flex items-center gap-1 rounded-full bg-fr-soft px-3 py-1 font-semibold text-fr-link hover:underline"
                   >
                     📖 {findPath(selected.lessonId)?.ref.fr} ›

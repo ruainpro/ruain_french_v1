@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
+import { devFor } from '../lib/devanagari'
 import { T, useT, type Key } from '../lib/i18n'
 import { checkSpelling, generate, shuffle, skillOf, type Item, type Mode, type Pool, type Q, type Skill } from '../lib/practice'
 import { EntryPicture, MemoLine, hasPicture } from './Visual'
@@ -114,7 +115,7 @@ function Flashcards({ items, title, onExit, onComplete }: { items: Item[]; title
           {flipped ? (
             <div className="mt-5 w-full space-y-1 border-t border-fr-line pt-5">
               {reverse && <div className="font-display text-3xl font-bold text-fr-link">{card.fr}</div>}
-              {card.say && <div className="text-fr-mute">{card.say}{card.dev && <span className="font-np"> · {card.dev}</span>}</div>}
+              <div className="text-fr-mute">{card.say}<span className="font-np">{card.say ? ' · ' : ''}{devFor(card)}</span></div>
               {!reverse && <Meaning it={card} className="block text-xl font-semibold" />}
               <MemoLine e={card} className="mx-auto mt-3 inline-block" />
             </div>
@@ -231,7 +232,7 @@ interface Answer {
 const SKILL_LABEL: Record<Skill, Key> = { listening: 'skillListening', reading: 'skillReading', writing: 'skillWriting', grammar: 'skillGrammar' }
 
 function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { pool: Pool; mode: Mode; count: number; timed: boolean; title: ReactNode; onExit: () => void; onComplete: (pct: number) => void }) {
-  const { prefs, recordAnswer } = useStore()
+  const { prefs, recordAnswer, recordSkill } = useStore()
   const t = useT()
   const [seed, setSeed] = useState(0)
   const qs = useMemo(() => (seed >= 0 ? generate(pool, mode, count) : []), [pool, mode, count, seed])
@@ -296,6 +297,7 @@ function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { p
   const answered = picked !== null || spellResult !== null
   const commit = (given: string, correct: boolean) => {
     if (q.item) recordAnswer(q.item.fr, correct)
+    recordSkill(skillOf(q), correct)
     setAnswers((a) => [...a, { q, correct, given }])
   }
   const choose = (key: string) => {
@@ -461,7 +463,7 @@ function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { p
             })()}
             {it && (
               <div className="mt-1 text-sm text-fr-mute">
-                {it.fr} {it.say && <>· {it.say}</>} · <Meaning it={it} className="inline" />
+                {it.fr} {it.say && <>· {it.say}</>} · <span className="font-np">{devFor(it)}</span> · <Meaning it={it} className="inline" />
               </div>
             )}
             {it && <MemoLine e={it} className="mt-2" />}
@@ -479,7 +481,7 @@ function ListenButtons({ text }: { text: string }) {
   const { prefs } = useStore()
   return (
     <div className="flex justify-center gap-3">
-      <button onClick={() => speak(text, prefs.slow)} className="grid size-20 place-items-center rounded-full bg-fr-red text-white shadow-lg shadow-fr-red/30 active:scale-95" aria-label="Play">
+      <button onClick={() => speak(text, prefs.slow)} className="grid size-20 place-items-center rounded-full bg-fr-blue text-white shadow-lg shadow-fr-blue/25 active:scale-95" aria-label="Play">
         <Icon name="sound" className="size-9" />
       </button>
       <button onClick={() => speak(text, true)} className="grid size-14 place-items-center self-center rounded-full bg-fr-soft text-2xl active:scale-95" aria-label="Play slowly" title="Slow">
@@ -546,7 +548,7 @@ function Results({ answers, total, timeUp, onExit, onAgain }: { answers: Answer[
         )}
 
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button onClick={onAgain} className="min-h-11 rounded-xl bg-fr-red px-5 font-semibold text-white">↺ <T k="practiseAgain" /></button>
+          <button onClick={onAgain} className="min-h-11 rounded-xl bg-fr-blue px-5 font-semibold text-white">↺ <T k="practiseAgain" /></button>
           <button onClick={onExit} className="min-h-11 rounded-xl bg-fr-soft px-5 font-semibold"><T k="close" /></button>
         </div>
       </div>

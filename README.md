@@ -34,6 +34,8 @@ To reset the environment, delete `node_modules/` and run the setup again.
 - **Notes:** a 📝 panel in every lesson (linked to the section you're on) plus a full **Notebook**, with search, tags, level filter, pin, templates, French accent bar (é è ç …), simple Markdown, and export to `.md`.
 - **My words:** tap ☆ on any word to save it, then review it with spaced-repetition flashcards. The **Dictionary** tab searches every word in every lesson (accents optional: `francais` finds `français`).
 - **Progress:** sections tick off with "Done · next", lesson rings and level bars fill up, daily streak, best quiz score.
+- **TEF / TCF exam guide** (`/exam`, tabs at `/exam/compare`, `/exam/tcf`, `/exam/tef`, `/exam/scores`, `/exam/skills`, `/exam/phrases`, `/exam/test-day`): why French helps PR, the two tests side by side, every part and task, TCF → NCLC table, CRS bonus, strategies and common mistakes per skill, a phrase bank with audio, test-day checklist and FAQ. Content lives in `src/data/exam.ts`.
+- **Syllabus** (`/syllabus`): the full plan from zero to NCLC 7 in 4 stages (A1, A2, B1, B2) with months and hours, can-do goals, grammar, vocabulary themes, skills practice, exam focus and a checkpoint. Every item can be ticked, and items link to lessons where they exist. Content lives in `src/data/syllabus.ts`.
 - **Numbers unit (A1 › Unit 1):** 7 lessons from 0 to a million: 0–10, 11–20, 21–69, 70–99, 100 → 1 000 000, ordinals (1er, 2e…), and real life (prices, phone numbers, age, years, time), ending with a unit test.
 - **Number lab** (section `kind: 'explorer'` with `min`/`max`): type any number to see its French spelling, hear it, and see how it is built (77 = soixante + dix-sept). It has Dictation (hear → type digits, TEF/TCF style), Read aloud, and Belgium/Switzerland variants. The spelling engine is `src/lib/frenchNumbers.ts`.
 - **Lesson cover page:** every lesson opens on an overview (Learn | Practice tabs, study time, level, activity type, Start / Continue, Share link) with its numbered outline. Each lesson has its own link: `…/lesson/<id>` (for example `/lesson/a1-animaux`). `?s=2` opens section 3 directly.
@@ -49,6 +51,25 @@ To reset the environment, delete `node_modules/` and run the setup again.
 - **My mistakes:** every wrong answer is remembered and leaves the list after two right answers in a row.
 - **Links & references:** attach your own videos, articles, podcasts, PDFs or exercises to the whole course, a level, a lesson or a single section. They show in the lesson's 🔗 panel, under the section, and in *Notebook → Library* (with a built-in YouTube player and a list of trusted free resources).
 - **Dark mode**, and **Backup / Restore** (Settings) to move your notes and progress to another device. All data stays in the browser (`localStorage`).
+
+## Site structure (tutorial style)
+
+The site works like a classic programming-tutorial website: **3 subjects in the top bar**, an **ordered chapter list in the left sidebar** (a ☰ drawer on phones), and **one topic per page** with **❮ Previous / Next ❯** at the top and bottom.
+
+| Subject | Address | What it contains |
+|---|---|---|
+| 🍁 **TEF / TCF** | `/exam/*` | Short chapters: Home, Why French for PR, TCF format, TEF format, TEF vs TCF, Scores & NCLC, CRS points, Listening, Reading, Writing, Speaking, Phrase bank, Test day, FAQ |
+| 📘 **French Course** | `/learn`, `/learn/syllabus`, `/lesson/<id>` | French Home, the Syllabus (zero → NCLC 7), then every lesson in order, grouped by level and unit. Planned lessons show as "soon". |
+| 🧰 **Practice & Tools** | `/tools/*`, `/practice`, `/words`, `/lists`, `/notes` | How to use this site, Daily routine, My progress, Practice hub, Mock exam, Mistakes, My words, Word lists, Dictionary, Notes & links |
+
+- **Vocabulary bank** (French Course › Vocabulary, `/lists/<id>`): 13 themed lists, 432 words (survival basics, family, time, food, home & city, work, health, weather, animals, 45 verbs, describing & feelings, linking words, Canada & paperwork). Each word has gender, plural, pronunciation, English, Nepali, audio, ⭐ priority and memory tips. Lists live in `src/data/vocab/themes.ts` (one row per word); the dictionary includes them all.
+- **Nepali-letter pronunciation (🗣)** for all French on the site (`src/lib/devanagari.ts`): words use their hand-written `dev` if present, else are converted from the English-letter `say` guide (`sayToDev`); sentences, dialogues, phrases and numbers are converted from French spelling rules (`frToDev`). Shown in word tables, vocabulary cards, the dictionary, flashcards, examples, dialogues, the phrase bank, the Number lab and syllabus examples. Toggle: ⚙️ Settings → "Pronunciation (Nepali letters)". A reading guide (`DevGuide`) explains ँ, यु, उ, र, भ, ज.
+- **3-month TEF / TCF plan** (`/exam/3-months`): honest expectations for each starting level, a daily 2½–3 h schedule, a 12-week phase plan, a weekly checklist, shadowing, an error log, common exam topics and 10 tutor tips.
+- The sidebar order (and so "Next ❯") is defined in **`src/data/sections.ts`**. French Course chapters are generated from `course.ts`.
+- **Page pattern** (`src/components/Doc.tsx`): title (English, Nepali, plus a French tag with 🔊) → short explanation → grey **Example** boxes → **Note / Tip / Careful** boxes → **Try it Yourself »** → Exercise → Key points → Next ❯.
+- **Lesson pages** read top to bottom. "On this page" links to each section (`#s-2`). Vocabulary uses `VocabTable`; "Try it Yourself »" (`TrySection`) opens flashcards, a quiz and spelling for that section.
+- **Language:** instructions are in English and Nepali (EN, ने or EN+ने in the top bar). French appears only as learning content, always with audio and a translation.
+- **Colours:** a dark top bar, a light-grey sidebar, white pages, one blue for actions and the active chapter; green = done, red = wrong / careful, amber = tips.
 
 ## 4. Project structure
 

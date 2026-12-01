@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
+import { frToDev } from '../lib/devanagari'
 import { T, useT, type Key } from '../lib/i18n'
 import { explain, formatFr, hints, toFrench, type Variant } from '../lib/frenchNumbers'
 import { EntryPicture } from './Visual'
@@ -182,8 +183,9 @@ export default function NumberExplorer({ min, max }: { min: number; max: number 
             <div className="min-w-0 flex-1">
               <div className="font-mono text-sm text-fr-mute">{formatFr(n)}</div>
               <div key={words} className="animate-pop break-words font-display text-3xl font-bold text-fr-link sm:text-4xl">{words}</div>
+              {prefs.showDev && <div className="mt-1 font-np text-lg text-fr-mute">🗣 {frToDev(words)}</div>}
             </div>
-            <button onClick={() => say(n)} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-fr-red px-4 font-semibold text-white">
+            <button onClick={() => say(n)} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-fr-blue px-4 font-semibold text-white">
               <Icon name="play" className="size-4" /> <T k="listen" />
             </button>
           </div>
@@ -203,7 +205,7 @@ export default function NumberExplorer({ min, max }: { min: number; max: number 
         >
           <p className="text-fr-mute"><T k="typeDigits" stack /></p>
           <div className="flex justify-center gap-3">
-            <button type="button" onClick={() => say(target)} className="grid size-20 place-items-center rounded-full bg-fr-red text-white shadow-lg shadow-fr-red/30 active:scale-95" aria-label={t('listen')}>
+            <button type="button" onClick={() => say(target)} className="grid size-20 place-items-center rounded-full bg-fr-blue text-white shadow-lg shadow-fr-blue/25 active:scale-95" aria-label={t('listen')}>
               <Icon name="sound" className="size-9" />
             </button>
             <button type="button" onClick={() => speak(toFrench(target, variant), true)} className="grid size-14 place-items-center self-center rounded-full bg-fr-soft text-2xl" aria-label="Slow">🐢</button>
@@ -224,6 +226,7 @@ export default function NumberExplorer({ min, max }: { min: number; max: number 
                 {result ? <>✅ <T k="correct" /></> : <>❌ <T k="theAnswerIs" />: {formatFr(target)}</>}
               </p>
               <div className="font-display text-2xl font-bold text-fr-link">{toFrench(target, variant)}</div>
+              {prefs.showDev && <div className="font-np text-fr-mute">🗣 {frToDev(toFrench(target, variant))}</div>}
               <Blocks n={target} v={variant} />
             </div>
           )}
@@ -245,8 +248,11 @@ export default function NumberExplorer({ min, max }: { min: number; max: number 
           ) : (
             <div className="animate-slide-up space-y-3 text-left">
               <div className="flex items-center gap-3 rounded-2xl bg-fr-soft/60 p-4">
-                <div className="min-w-0 flex-1 font-display text-2xl font-bold text-fr-link">{toFrench(target, variant)}</div>
-                <button onClick={() => say(target)} className="grid size-11 place-items-center rounded-full bg-surface text-fr-red" aria-label={t('listen')}>
+                <div className="min-w-0 flex-1">
+                  <div className="font-display text-2xl font-bold text-fr-link">{toFrench(target, variant)}</div>
+                  {prefs.showDev && <div className="font-np text-fr-mute">🗣 {frToDev(toFrench(target, variant))}</div>}
+                </div>
+                <button onClick={() => say(target)} className="grid size-11 place-items-center rounded-full bg-surface text-fr-link" aria-label={t('listen')}>
                   <Icon name="sound" />
                 </button>
               </div>

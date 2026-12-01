@@ -47,13 +47,13 @@ function Connection({ r }: { r: Resource }) {
   if (p) {
     const s = r.section !== undefined ? p.lesson?.sections[r.section] : undefined
     return (
-      <Link to={`/lesson/${p.ref.id}${r.section !== undefined ? `?s=${r.section}` : ''}`} className="rounded bg-fr-blue/10 px-1.5 py-0.5 font-semibold text-fr-link hover:underline">
-        {p.level.code} · {p.ref.fr}{s && ` › ${s.title}`}
+      <Link to={`/lesson/${p.ref.id}${r.section !== undefined ? `#s-${r.section}` : ''}`} className="rounded bg-fr-blue/10 px-1.5 py-0.5 font-semibold text-fr-link hover:underline">
+        {p.level.code} · {p.ref.en}{s && ` › ${s.titleEn ?? s.title}`}
       </Link>
     )
   }
   const lv = course.find((l) => l.id === r.levelId)
-  if (lv) return <Link to={`/course?level=${lv.id}`} className="rounded bg-fr-blue/10 px-1.5 py-0.5 font-semibold text-fr-link hover:underline">{lv.code}</Link>
+  if (lv) return <Link to="/learn/syllabus" className="rounded bg-fr-blue/10 px-1.5 py-0.5 font-semibold text-fr-link hover:underline">{lv.code}</Link>
   return null
 }
 
@@ -147,9 +147,9 @@ export function ResourceForm({ initial, defaults = {}, onDone }: { initial?: Res
             <optgroup key={lv.id} label={`${lv.code} · ${lv.en}`}>
               <option value={`level:${lv.id}`}>{lv.code} · {t('wholeLevel')}</option>
               {allLessons.filter((p) => p.level.id === lv.id && p.lesson).flatMap((p) => [
-                <option key={p.ref.id} value={`lesson:${p.ref.id}`}>{p.number}. {p.ref.fr}</option>,
+                <option key={p.ref.id} value={`lesson:${p.ref.id}`}>{p.number}. {p.ref.en}</option>,
                 ...p.lesson!.sections.map((s, i) => (
-                  <option key={`${p.ref.id}:${i}`} value={`section:${p.ref.id}:${i}`}>{'   '}› {i + 1}. {s.title}</option>
+                  <option key={`${p.ref.id}:${i}`} value={`section:${p.ref.id}:${i}`}>{'   '}› {i + 1}. {s.titleEn ?? s.title}</option>
                 )),
               ])}
             </optgroup>
@@ -187,7 +187,7 @@ export function ResourceCard({ r, compact = false }: { r: Resource; compact?: bo
         {yt && !compact ? (
           <button onClick={() => setWatch((w) => !w)} className="relative h-20 w-32 shrink-0 overflow-hidden rounded-xl bg-black" aria-label={`${t('open')}: ${r.title}`}>
             <img src={`https://i.ytimg.com/vi/${yt}/mqdefault.jpg`} alt="" loading="lazy" referrerPolicy="no-referrer" className="size-full object-cover opacity-90" />
-            <span className="absolute inset-0 grid place-items-center"><span className="grid size-9 place-items-center rounded-full bg-fr-red text-white"><Icon name="play" className="size-4" /></span></span>
+            <span className="absolute inset-0 grid place-items-center"><span className="grid size-9 place-items-center rounded-full bg-fr-blue text-white"><Icon name="play" className="size-4" /></span></span>
           </button>
         ) : (
           <span className={`grid shrink-0 place-items-center rounded-xl bg-fr-soft ${compact ? 'size-10 text-xl' : 'size-14 text-2xl'}`} aria-hidden="true">{kindIcon(r.kind)}</span>
@@ -255,7 +255,7 @@ export function SuggestedResources() {
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-fr-soft text-xl" aria-hidden="true">{kindIcon(s.kind)}</span>
               <div className="min-w-0 flex-1">
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-fr-link hover:underline">{s.title}</a>
-                <div className="text-xs font-semibold text-fr-red">{s.levels}</div>
+                <div className="text-xs font-semibold text-fr-link">{s.levels}</div>
                 <p className="mt-0.5 text-sm text-fr-mute">
                   {prefs.uiLang !== 'np' && s.en}
                   {prefs.uiLang === 'both' && <br />}

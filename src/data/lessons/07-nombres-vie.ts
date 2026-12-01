@@ -14,10 +14,16 @@ const lesson: Lesson = {
     'Demander et dire un prix: ask for and say a price',
     'Donner un numéro de téléphone, son âge, une année et une heure: give a phone number, age, year and time',
   ],
+  goalsNp: [
+    'मूल्य सोध्नुहोस् र भन्नुहोस्',
+    'फोन नम्बर, उमेर, वर्ष र समय भन्नुहोस्',
+  ],
   sections: [
     {
       kind: 'table',
       title: 'Les prix',
+      titleEn: 'Prices',
+      titleNp: 'मूल्य',
       intro: 'Prices · मूल्य',
       simple: {
         emoji: '🛒',
@@ -38,6 +44,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Le numéro de téléphone',
+      titleEn: 'Phone numbers',
+      titleNp: 'फोन नम्बर',
       intro: 'Phone numbers · फोन नम्बर',
       simple: {
         emoji: '📞',
@@ -56,6 +64,8 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: "L'âge, l'année et l'heure",
+      titleEn: 'Age, year and time',
+      titleNp: 'उमेर, वर्ष र समय',
       intro: 'Age, year and time · उमेर, वर्ष र समय',
       liaison: true,
       simple: {

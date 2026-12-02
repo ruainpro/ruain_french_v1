@@ -3,9 +3,8 @@
 import { useEffect, useState } from 'react'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
-import { frToDev } from '../lib/devanagari'
 import { T, useT, type Key } from '../lib/i18n'
-import { explain, formatFr, hints, toFrench, type Variant } from '../lib/frenchNumbers'
+import { explain, formatFr, hints, numberDev, numberSay, soundHints, toFrench, type Variant } from '../lib/frenchNumbers'
 import { EntryPicture } from './Visual'
 import Icon from './Icon'
 
@@ -25,7 +24,7 @@ const randomIn = (min: number, max: number) => {
   return n
 }
 
-function Blocks({ n, v }: { n: number; v: Variant }) {
+export function Blocks({ n, v }: { n: number; v: Variant }) {
   const blocks = explain(n, v)
   return (
     <div>
@@ -51,9 +50,9 @@ function Blocks({ n, v }: { n: number; v: Variant }) {
   )
 }
 
-function Hints({ n, v }: { n: number; v: Variant }) {
+export function Hints({ n, v, sound = false }: { n: number; v: Variant; sound?: boolean }) {
   const { prefs } = useStore()
-  const list = hints(n, v)
+  const list = [...hints(n, v), ...(sound ? soundHints(n, v).map((h) => ({ en: `🗣 ${h.en}`, np: `🗣 ${h.np}` })) : [])]
   if (!list.length) return null
   return (
     <ul className="space-y-1.5">
@@ -183,14 +182,19 @@ export default function NumberExplorer({ min, max }: { min: number; max: number 
             <div className="min-w-0 flex-1">
               <div className="font-mono text-sm text-fr-mute">{formatFr(n)}</div>
               <div key={words} className="animate-pop break-words font-display text-3xl font-bold text-fr-link sm:text-4xl">{words}</div>
-              {prefs.showDev && <div className="mt-1 font-np text-lg text-fr-mute">🗣 {frToDev(words)}</div>}
+              {(prefs.showSay || prefs.showDev) && (
+                <div className="mt-1 text-lg text-fr-mute">
+                  🗣 {prefs.showSay && numberSay(n, variant)}
+                  {prefs.showDev && <span className="font-np">{prefs.showSay ? ' · ' : ''}{numberDev(n, variant)}</span>}
+                </div>
+              )}
             </div>
             <button onClick={() => say(n)} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-fr-blue px-4 font-semibold text-white">
               <Icon name="play" className="size-4" /> <T k="listen" />
             </button>
           </div>
           <Blocks n={n} v={variant} />
-          <Hints n={n} v={variant} />
+          <Hints n={n} v={variant} sound />
         </div>
       )}
 
@@ -226,7 +230,7 @@ export default function NumberExplorer({ min, max }: { min: number; max: number 
                 {result ? <>✅ <T k="correct" /></> : <>❌ <T k="theAnswerIs" />: {formatFr(target)}</>}
               </p>
               <div className="font-display text-2xl font-bold text-fr-link">{toFrench(target, variant)}</div>
-              {prefs.showDev && <div className="font-np text-fr-mute">🗣 {frToDev(toFrench(target, variant))}</div>}
+              {prefs.showDev && <div className="font-np text-fr-mute">🗣 {numberDev(target, variant)}</div>}
               <Blocks n={target} v={variant} />
             </div>
           )}
@@ -250,7 +254,7 @@ export default function NumberExplorer({ min, max }: { min: number; max: number 
               <div className="flex items-center gap-3 rounded-2xl bg-fr-soft/60 p-4">
                 <div className="min-w-0 flex-1">
                   <div className="font-display text-2xl font-bold text-fr-link">{toFrench(target, variant)}</div>
-                  {prefs.showDev && <div className="font-np text-fr-mute">🗣 {frToDev(toFrench(target, variant))}</div>}
+                  {prefs.showDev && <div className="font-np text-fr-mute">🗣 {numberDev(target, variant)}</div>}
                 </div>
                 <button onClick={() => say(target)} className="grid size-11 place-items-center rounded-full bg-surface text-fr-link" aria-label={t('listen')}>
                   <Icon name="sound" />

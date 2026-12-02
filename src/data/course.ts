@@ -37,6 +37,7 @@ export const course: Level[] = [
       {
         id: 'a1-nombres', fr: 'Les nombres', en: 'Numbers', np: 'संख्या',
         lessons: [
+          { id: 'a1-nombres-systeme', fr: 'Le système des nombres', en: 'How French numbers work (start here)', np: 'फ्रेन्च संख्या कसरी बन्छन् (यहाँबाट सुरु)' },
           { id: '01-nombres', fr: 'Les nombres de 0 à 10', en: 'Numbers 0 to 10', np: 'संख्या ० देखि १० सम्म' },
           { id: 'a1-nombres-11-20', fr: 'Les nombres de 11 à 20', en: 'Numbers 11 to 20', np: 'संख्या ११ देखि २० सम्म' },
           { id: 'a1-nombres-21-69', fr: 'Les nombres de 21 à 69', en: 'Numbers 21 to 69', np: 'संख्या २१ देखि ६९ सम्म' },

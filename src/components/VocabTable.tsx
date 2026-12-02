@@ -3,7 +3,7 @@
 import type { Entry } from '../types'
 import { useStore } from '../lib/store'
 import { T } from '../lib/i18n'
-import { devFor } from '../lib/devanagari'
+import { entryDev, explain, spellsNumber } from '../lib/frenchNumbers'
 import SpeakButton from './SpeakButton'
 import SaveWordButton from './SaveWordButton'
 import { EntryPicture, LiaisonText, WordMeta, hasPicture } from './Visual'
@@ -16,6 +16,19 @@ export default function VocabTable({ items, lessonId, liaison = false }: { items
   const memo = (x: Entry) => {
     const m = prefs.uiLang === 'np' ? x.memoNp ?? x.memo : x.memo ?? x.memoNp
     return m ? <div className="mt-1 text-xs text-fr-mute">💡 {m}</div> : null
+  }
+  // Numbers: the Nepali sound comes from how the number is built (vingt-deux = भाँत्दु), so it is always consistent.
+  const isNum = (x: Entry) => x.num !== undefined && spellsNumber(x.fr, x.num)
+  const devOf = entryDev
+  const built = (x: Entry) => {
+    if (!isNum(x) || x.num! < 17) return null
+    const b = explain(x.num!)
+    if (b.length < 2) return null
+    return (
+      <div className="mt-1 text-xs text-fr-mute">
+        🧱 {b.map((p, i) => <span key={i}>{i > 0 && ' + '}<b className="font-semibold text-ink">{p.text}</b> <span className="font-mono">({p.math.replace(/^\+ /, '')})</span></span>)}
+      </div>
+    )
   }
   const pic = (x: Entry) =>
     x.big ? <span className="font-display text-lg font-bold text-fr-mute">{x.big}</span> : hasPicture(x) ? <EntryPicture e={x} size="sm" /> : null
@@ -54,10 +67,11 @@ export default function VocabTable({ items, lessonId, liaison = false }: { items
               <td className="px-3 py-2.5">
                 <div className="font-semibold text-fr-link">{fr(x)}</div>
                 <WordMeta e={x} className="mt-1" />
+                {built(x)}
                 {memo(x)}
               </td>
               {prefs.showSay && <td className="px-3 py-2.5 text-fr-mute">{x.say}</td>}
-              {dev && <td className="px-3 py-2.5 font-np text-fr-mute">{devFor(x)}</td>}
+              {dev && <td className="px-3 py-2.5 font-np text-fr-mute">{devOf(x)}</td>}
               {prefs.showEn && <td className="px-3 py-2.5">{x.en}</td>}
               {prefs.showNp && <td className="px-3 py-2.5 font-np">{x.np}</td>}
               <td className="px-2 py-1.5">
@@ -82,7 +96,7 @@ export default function VocabTable({ items, lessonId, liaison = false }: { items
               {(prefs.showSay || dev) && (
                 <div className="mt-0.5 text-sm text-fr-mute">
                   {prefs.showSay && x.say}
-                  {dev && <span className="font-np">{prefs.showSay ? ' · ' : ''}{devFor(x)}</span>}
+                  {dev && <span className="font-np">{prefs.showSay ? ' · ' : ''}{devOf(x)}</span>}
                 </div>
               )}
               <div className="text-sm">
@@ -90,6 +104,7 @@ export default function VocabTable({ items, lessonId, liaison = false }: { items
                 {prefs.showEn && prefs.showNp && ' · '}
                 {prefs.showNp && <span className="font-np">{x.np}</span>}
               </div>
+              {built(x)}
               {memo(x)}
             </div>
             <div className="flex shrink-0 flex-col gap-1.5">

@@ -2,6 +2,8 @@
 // Spelling follows the traditional rules taught for TEF/TCF (hyphens only below 100, "et" with 1).
 // Variant: 'fr' = France & Canada, 'be' = Belgium (septante, nonante), 'ch' = Switzerland (septante, huitante, nonante).
 
+import { devFor, sayToDev } from './devanagari'
+
 export type Variant = 'fr' | 'be' | 'ch'
 
 const UNITS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf']
@@ -131,3 +133,85 @@ export function hints(n: number, v: Variant = 'fr'): Hint[] {
   if (v !== 'fr' && r >= 70) out.push({ en: 'Belgium and Switzerland use septante / nonante (Switzerland also huitante). France and Canada do not.', np: 'बेल्जियम र स्विट्जरल्याण्डमा septante / nonante। फ्रान्स र क्यानडामा होइन।' })
   return out
 }
+
+/* ───────── How each number really SOUNDS ─────────
+   Built from the structure of the number (not from spelling), because French numbers
+   don't sound like they are written: vingt-deux = "vant-duh" but quatre-vingt-deux = "ka-truh-van-duh". */
+
+const U_SAY = ['zay-roh', 'uhn', 'duh', 'trwa', 'katr', 'sank', 'sees', 'set', 'weet', 'nuhf', 'dees', 'onz', 'dooz', 'trez', 'ka-torz', 'kanz', 'sez', 'dee-set', 'dee-zweet', 'deez-nuhf']
+const T_SAY = ['', 'dees', 'van', 'tront', 'ka-ront', 'san-kont', 'swa-sont', 'sep-tont', 'wee-tont', 'no-nont']
+/** tens before a unit: the final t is heard (vant-duh, tront-sank) */
+const T_JOIN = ['', '', 'vant', 'tront', 'ka-ront', 'san-kont', 'swa-sont', 'sep-tont', 'wee-tont', 'no-nont']
+/** tens + "et un": the t links to et (van-tay-uhn) */
+const T_ET = ['', '', 'van-tay', 'tron-tay', 'ka-ron-tay', 'san-kon-tay', 'swa-son-tay', 'sep-ton-tay', 'wee-ton-tay', 'no-non-tay']
+
+function say100(n: number, v: Variant): string {
+  if (n < 20) return U_SAY[n]
+  const t = Math.floor(n / 10)
+  const u = n % 10
+  const regular = t <= 6 || v === 'ch' || (v === 'be' && t !== 8)
+  if (regular) return u === 0 ? T_SAY[t] : u === 1 ? `${T_ET[t]}-uhn` : `${T_JOIN[t]}-${U_SAY[u]}`
+  if (t === 7) return n === 71 ? 'swa-son-tay-onz' : `swa-sont-${U_SAY[n - 60]}`
+  return n === 80 ? 'ka-truh-van' : `ka-truh-van-${U_SAY[n - 80]}`
+}
+/** six, huit, dix lose their last sound before cent / mille / millions (six cents = see son) */
+const shorten = (s: string) => s.replace(/sees$/, 'see').replace(/weet$/, 'wee').replace(/dees$/, 'dee')
+
+function say1000(n: number, v: Variant): string {
+  if (n < 100) return say100(n, v)
+  const h = Math.floor(n / 100)
+  const r = n % 100
+  const head = h === 1 ? 'son' : `${shorten(U_SAY[h])} son`
+  return r ? `${head} ${say100(r, v)}` : head
+}
+
+/** English-letter pronunciation of a number: 97 → "ka-truh-van-dee-set" */
+export function numberSay(n: number, v: Variant = 'fr'): string {
+  n = Math.floor(Math.max(0, n))
+  if (n === 0) return U_SAY[0]
+  const parts: string[] = []
+  const m = Math.floor(n / 1e6)
+  const k = Math.floor((n % 1e6) / 1000)
+  const r = n % 1000
+  if (m) parts.push(m === 1 ? 'uhn mee-lyohn' : `${shorten(say1000(m, v))} mee-lyohn`)
+  if (k) parts.push(k === 1 ? 'meel' : `${shorten(say1000(k, v))} meel`)
+  if (r) parts.push(say1000(r, v))
+  return parts.join(' ')
+}
+
+/** Sound rules that apply to this number. */
+export function soundHints(n: number, v: Variant = 'fr'): Hint[] {
+  const r = n % 100
+  const u = n % 10
+  const out: Hint[] = []
+  if (r === 21 || (r > 30 && r < 70 && u === 1)) out.push({ en: '“et un”: the t before “et” is heard: vingt‿et‿un = van-tay-uhn.', np: '"et un": et अगाडिको t सुनिन्छ: vingt et un = भाँते अँ।' })
+  if (r >= 22 && r <= 29) out.push({ en: 'In 22–29 you hear the t of vingt: vant-duh, vant-sank.', np: '२२–२९ मा vingt को t सुनिन्छ: भाँत दु, भाँत साँक।' })
+  if (r === 20 || r === 80) out.push({ en: 'vingt alone: g and t are silent → “van”.', np: 'एक्लो vingt: g र t बोलिँदैन → "भाँ"।' })
+  if (v === 'fr' && r > 80) out.push({ en: 'In 81–99 the t of vingt is silent: ka-truh-van-uhn, ka-truh-van-dees.', np: '८१–९९ मा vingt को t बोलिँदैन: कात्रु भाँ अँ, कात्रु भाँ दीस।' })
+  if ((r >= 17 && r <= 19) || (v === 'fr' && ((r >= 77 && r <= 79) || r >= 97))) out.push({ en: 'dix-sept = dee-SET, dix-huit = dee-ZWEET, dix-neuf = deez-NUHF (the x sounds like z).', np: 'dix-sept = दी-सेत, dix-huit = दी-ज्वीत, dix-neuf = दीज-नफ (x को आवाज z)।' })
+  if (/^(6|8)\d\d$|^(6|8|10)\d\d\d$/.test(String(n))) out.push({ en: 'Before cent / mille, six, huit, dix lose their last sound: six cents = see son.', np: 'cent / mille अगाडि six, huit, dix को अन्तिम आवाज हराउँछ: six cents = सी सोँ।' })
+  if (u === 7 && r !== 17) out.push({ en: 'sept: the p is always silent → “set”.', np: 'sept: p कहिल्यै बोलिँदैन → "सेत"।' })
+  if (n === 5 || u === 5) out.push({ en: 'cinq: say the final q like k → “sank”.', np: 'cinq: अन्तिम q लाई k जस्तै → "साँक"।' })
+  return out
+}
+
+/** Nepali-letter pronunciation of a number, built from how it SOUNDS: 22 → भाँत्दु */
+export const numberDev = (n: number, v: Variant = 'fr') => sayToDev(numberSay(n, v))
+
+/** The 5 building rules of 0–99 (France & Canada). Used by the 0–99 map. */
+export type NumGroup = 'base' | 'teen' | 'tens' | 'seventy' | 'eighty'
+export function numGroup(n: number): NumGroup {
+  if (n <= 16) return 'base'
+  if (n < 20) return 'teen'
+  if (n < 70) return 'tens'
+  if (n < 80) return 'seventy'
+  return 'eighty'
+}
+
+/** Does this French text spell exactly this number? (then the structure-based sound is safe to use) */
+export const spellsNumber = (fr: string, n: number) =>
+  fr.trim().toLowerCase().replace(/\s+/g, ' ') === toFrench(n)
+
+/** Nepali-letter sound for any word entry; numbers use the structure-based sound. */
+export const entryDev = (e: { fr: string; num?: number; dev?: string; say?: string }) =>
+  e.num !== undefined && spellsNumber(e.fr, e.num) ? numberDev(e.num) : devFor(e)

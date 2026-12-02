@@ -7,7 +7,7 @@ import type { Entry, Simple } from '../types'
 import { useStore } from '../lib/store'
 import { T } from '../lib/i18n'
 
-export const hasPicture = (e: Pick<Entry, 'num' | 'emoji'>) => !!e.emoji || (e.num !== undefined && e.num <= 100)
+export const hasPicture = (e: Pick<Entry, 'num' | 'emoji'>) => !!e.emoji || (e.num !== undefined && e.num < 100)
 
 /** Dots in rows of five. 7 = one full row + two. */
 export function TenFrame({ n, size = 'md' }: { n: number; size?: 'sm' | 'md' | 'lg' }) {
@@ -72,7 +72,7 @@ export function EntryPicture({ e, size = 'md' }: { e: Pick<Entry, 'num' | 'emoji
     return <span className={`${text} leading-none`} role="img" aria-label={e.fr}>{e.emoji}</span>
   }
   if (e.num !== undefined && e.num <= 20) return <TenFrame n={e.num} size={size} />
-  if (e.num !== undefined && e.num <= 100) return <BaseTen n={e.num} size={size} />
+  if (e.num !== undefined && e.num < 100) return <BaseTen n={e.num} size={size} />
   return null
 }
 

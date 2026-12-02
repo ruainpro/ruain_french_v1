@@ -98,6 +98,8 @@ export type Section = SectionBase &
     | { kind: 'sort'; groups: { id: string; fr: string; en: string; np: string; emoji: string }[]; items: SortItem[] }
     /** Interactive number lab: explore, hear and take dictation of numbers between min and max */
     | { kind: 'explorer'; min: number; max: number }
+    /** The 0–99 map: every number coloured by the rule that builds it */
+    | { kind: 'numchart' }
   )
 
 export interface Lesson {

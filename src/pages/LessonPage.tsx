@@ -17,6 +17,7 @@ import NotesPanel, { type PanelTab } from '../components/NotesPanel'
 import { ResourceCard } from '../components/Resources'
 import { FormulaBlocks } from '../components/Visual'
 import NumberExplorer from '../components/NumberExplorer'
+import NumberChart from '../components/NumberChart'
 import SortGame from '../components/SortGame'
 import StudyPlan from '../components/StudyPlan'
 import Icon from '../components/Icon'
@@ -75,6 +76,8 @@ function SectionBody({ s, i, lesson, onDone }: { s: Section; i: number; lesson: 
       return <div className="my-4"><SortGame groups={s.groups} items={s.items} onFinish={onDone} /></div>
     case 'explorer':
       return <div className="my-4"><NumberExplorer min={s.min} max={s.max} /></div>
+    case 'numchart':
+      return <NumberChart />
     case 'quiz':
       return <div className="my-4"><Quiz lessonId={lesson.id} questions={s.questions} onFinish={onDone} /></div>
     case 'summary':

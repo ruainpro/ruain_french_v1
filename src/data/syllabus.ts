@@ -49,7 +49,7 @@ export const stages: Stage[] = [
     goal: { en: 'Understand and use everyday expressions, introduce yourself, and handle numbers, dates and prices.', np: 'दैनिक अभिव्यक्ति बुझ्ने र प्रयोग गर्ने, आफ्नो परिचय दिने, र संख्या, मिति र मूल्य सम्हाल्ने।' },
     canDo: [
       { id: 'a1-c1', en: 'Introduce yourself: name, age, country, job, family.', np: 'आफ्नो परिचय: नाम, उमेर, देश, काम, परिवार।', fr: "Je m'appelle Rupesh. J'ai 30 ans. Je viens du Népal." },
-      { id: 'a1-c2', en: 'Understand and say numbers, prices, dates, times and phone numbers.', np: 'संख्या, मूल्य, मिति, समय र फोन नम्बर बुझ्ने र भन्ने।', lesson: '01-nombres' },
+      { id: 'a1-c2', en: 'Understand and say numbers, prices, dates, times and phone numbers.', np: 'संख्या, मूल्य, मिति, समय र फोन नम्बर बुझ्ने र भन्ने।', lesson: 'a1-nombres-systeme' },
       { id: 'a1-c3', en: 'Ask and answer simple questions about daily life.', np: 'दैनिक जीवनबारे सजिला प्रश्न सोध्ने र जवाफ दिने।' },
       { id: 'a1-c4', en: 'Read short notices, signs and ads.', np: 'छोटा सूचना, चिन्ह र विज्ञापन पढ्ने।' },
       { id: 'a1-c5', en: 'Write a short message of 30–50 words.', np: '३०–५० शब्दको छोटो सन्देश लेख्ने।' },
@@ -68,7 +68,7 @@ export const stages: Stage[] = [
     ],
     vocab: [
       { id: 'a1-v1', en: 'Greetings and politeness', np: 'अभिवादन र शिष्टता', fr: "Bonjour, merci, s'il vous plaît" },
-      { id: 'a1-v2', en: 'Numbers 0 to 1 000 000, prices, phone numbers', np: 'संख्या ० देखि १० लाख, मूल्य, फोन नम्बर', lesson: '01-nombres' },
+      { id: 'a1-v2', en: 'Numbers 0 to 1 000 000, prices, phone numbers', np: 'संख्या ० देखि १० लाख, मूल्य, फोन नम्बर', lesson: 'a1-nombres-systeme' },
       { id: 'a1-v3', en: 'Days, months, dates and time', np: 'बार, महिना, मिति र समय' },
       { id: 'a1-v4', en: 'Personal information: name, address, nationality, job', np: 'व्यक्तिगत विवरण: नाम, ठेगाना, राष्ट्रियता, काम' },
       { id: 'a1-v5', en: 'Family and people', np: 'परिवार र मानिस' },

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
-import { devFor } from '../lib/devanagari'
+import { entryDev } from '../lib/frenchNumbers'
 import { T, useT, type Key } from '../lib/i18n'
 import { checkSpelling, generate, shuffle, skillOf, type Item, type Mode, type Pool, type Q, type Skill } from '../lib/practice'
 import { EntryPicture, MemoLine, hasPicture } from './Visual'
@@ -115,7 +115,7 @@ function Flashcards({ items, title, onExit, onComplete }: { items: Item[]; title
           {flipped ? (
             <div className="mt-5 w-full space-y-1 border-t border-fr-line pt-5">
               {reverse && <div className="font-display text-3xl font-bold text-fr-link">{card.fr}</div>}
-              <div className="text-fr-mute">{card.say}<span className="font-np">{card.say ? ' · ' : ''}{devFor(card)}</span></div>
+              <div className="text-fr-mute">{card.say}<span className="font-np">{card.say ? ' · ' : ''}{entryDev(card)}</span></div>
               {!reverse && <Meaning it={card} className="block text-xl font-semibold" />}
               <MemoLine e={card} className="mx-auto mt-3 inline-block" />
             </div>
@@ -463,7 +463,7 @@ function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { p
             })()}
             {it && (
               <div className="mt-1 text-sm text-fr-mute">
-                {it.fr} {it.say && <>· {it.say}</>} · <span className="font-np">{devFor(it)}</span> · <Meaning it={it} className="inline" />
+                {it.fr} {it.say && <>· {it.say}</>} · <span className="font-np">{entryDev(it)}</span> · <Meaning it={it} className="inline" />
               </div>
             )}
             {it && <MemoLine e={it} className="mt-2" />}

@@ -80,6 +80,7 @@ const frenchSection: Section = {
       en: 'Get started', np: 'सुरु गर्नुहोस्',
       chapters: [
         { path: '/learn', en: 'French Home', np: 'फ्रेन्च गृहपृष्ठ' },
+        { path: '/learn/fast-track', en: 'Fast track: NCLC 5 → NCLC 7', np: 'छिटो बाटो: NCLC 5 → NCLC 7' },
         { path: '/learn/syllabus', en: 'Syllabus: zero to NCLC 7', np: 'पाठ्यक्रम: शून्यदेखि NCLC 7' },
       ],
     },

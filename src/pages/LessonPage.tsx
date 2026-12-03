@@ -9,7 +9,8 @@ import { lessonRatio } from '../lib/progress'
 import { speakAll } from '../lib/speech'
 import { lessonGoals, sectionTitle } from '../lib/titles'
 import { Bi, T } from '../lib/i18n'
-import { BT, DocPage, DocTitle, Example, ExLine, FrTag, H2, Note, PrevNext } from '../components/Doc'
+import { BT, DocPage, DocTitle, Example, ExLine, FrTag, H2, LT, Note, PrevNext } from '../components/Doc'
+import { npOf } from '../data/np'
 import VocabTable from '../components/VocabTable'
 import TrySection from '../components/TrySection'
 import Quiz from '../components/Quiz'
@@ -38,7 +39,7 @@ function SectionBody({ s, i, lesson, onDone }: { s: Section; i: number; lesson: 
         <>
           {s.formula && <Example title={<Bi en="Pattern" np="ढाँचा" />}><FormulaBlocks formula={s.formula} /></Example>}
           <VocabTable items={s.items} lessonId={lesson.id} liaison={s.liaison} />
-          {s.rule && <Note label={<T k="rule" />}>{s.rule}</Note>}
+          {s.rule && <Note label={<T k="rule" />}><LT en={s.rule} /></Note>}
           <TrySection lessonId={lesson.id} section={i} title={title} />
         </>
       )
@@ -47,10 +48,9 @@ function SectionBody({ s, i, lesson, onDone }: { s: Section; i: number; lesson: 
         <dl className="my-4 divide-y divide-fr-line rounded-lg border border-fr-line">
           {s.items.map((t) => (
             <div key={t.title} className="px-4 py-3">
-              <dt className="font-semibold text-fr-link">{t.title}</dt>
+              <dt className="font-semibold text-fr-link"><LT en={t.title} inline /></dt>
               <dd className="mt-0.5 text-[15px] leading-7">
-                {(prefs.uiLang !== 'np' || !t.np) && t.text}
-                {t.np && prefs.uiLang !== 'en' && <span className={`block font-np ${prefs.uiLang === 'both' ? 'mt-1 text-fr-mute' : ''}`}>{t.np}</span>}
+                <LT en={t.text} np={t.np ?? npOf(t.text)} />
               </dd>
             </div>
           ))}
@@ -83,7 +83,7 @@ function SectionBody({ s, i, lesson, onDone }: { s: Section; i: number; lesson: 
     case 'summary':
       return (
         <Note tone="done" label={<T k="keyPoints" />}>
-          <ul className="list-disc space-y-1 pl-5">{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          <ul className="list-disc space-y-1.5 pl-5">{s.points.map((p) => <li key={p}><LT en={p} /></li>)}</ul>
         </Note>
       )
   }
@@ -186,7 +186,7 @@ export default function LessonPage() {
           <section key={s.title} aria-labelledby={`s-${i}`}>
             <H2 id={`s-${i}`} t={s.kind === 'quiz' ? { en: `Exercise: ${t.en}`, np: `अभ्यास: ${t.np}` } : t} />
             {t.fr && <FrTag text={t.fr} />}
-            {s.intro && <p className="my-3 text-[16px] leading-7">{s.intro}</p>}
+            {s.intro && <p className="my-3 text-[16px] leading-7"><LT en={s.intro} /></p>}
             {s.simple && (
               <Note label={<>{s.simple.emoji ?? '🧠'} <T k="inSimpleWords" /></>}>
                 <BT t={s.simple} />

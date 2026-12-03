@@ -142,7 +142,7 @@ export const stages: Stage[] = [
   },
   {
     id: 'b1', code: 'B1', nclc: 'NCLC 5–6', levelId: 'b1', months: 'Months 7–11', hours: '≈ 350–400 h total',
-    title: { en: 'Independent: opinions, stories and work', np: 'आत्मनिर्भर: विचार, कथा र काम' },
+    title: { en: 'TARGET 1 · NCLC 5: opinions, stories and work', np: 'लक्ष्य १ · NCLC 5: विचार, कथा र काम' },
     goal: { en: 'Give and explain your opinion, tell stories, and handle most situations at work and in daily life. This is the level for most CEC TEER 2–3 needs (NCLC 5).', np: 'आफ्नो विचार दिने र कारण बुझाउने, कथा भन्ने, र काम तथा दैनिक जीवनका धेरै अवस्था सम्हाल्ने। CEC TEER 2–3 का लागि (NCLC 5) यही स्तर।' },
     canDo: [
       { id: 'b1-c1', en: 'Give your opinion and support it with 2–3 reasons.', np: 'आफ्नो विचार दिनुहोस् र २–३ कारणले पुष्टि गर्नुहोस्।' },
@@ -190,7 +190,7 @@ export const stages: Stage[] = [
   },
   {
     id: 'b2', code: 'B2', nclc: 'NCLC 7+', levelId: 'b2', months: 'Months 12–16', hours: '≈ 550–650 h total',
-    title: { en: 'Exam ready: argue, persuade, NCLC 7', np: 'परीक्षाका लागि तयार: तर्क, मनाउने, NCLC 7' },
+    title: { en: 'TARGET 2 · NCLC 7: argue, persuade, exam ready', np: 'लक्ष्य २ · NCLC 7: तर्क, मनाउने, परीक्षाका लागि तयार' },
     goal: { en: 'Argue clearly, understand complex speech and texts, and pass every part of TEF / TCF Canada at NCLC 7 or higher.', np: 'स्पष्ट तर्क गर्ने, जटिल बोली र लेख बुझ्ने, र TEF / TCF Canada का सबै भागमा NCLC 7 वा माथि ल्याउने।' },
     canDo: [
       { id: 'b2-c1', en: 'Argue for and against, and persuade someone to change their mind.', np: 'पक्ष र विपक्षमा तर्क गर्ने, र कसैलाई मन बदल्न मनाउने।' },

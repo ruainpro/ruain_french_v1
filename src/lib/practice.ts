@@ -25,9 +25,9 @@ export interface Scope {
   section?: number
 }
 
-export type Mode = 'flash' | 'quiz' | 'listen' | 'picture' | 'spell' | 'match' | 'build' | 'mock'
-export type QType = 'meaning' | 'french' | 'listen' | 'picture' | 'spell' | 'build' | 'given'
-export type Skill = 'listening' | 'reading' | 'writing' | 'grammar'
+export type Mode = 'flash' | 'quiz' | 'listen' | 'picture' | 'spell' | 'speak' | 'match' | 'build' | 'mock'
+export type QType = 'meaning' | 'french' | 'listen' | 'picture' | 'spell' | 'speak' | 'build' | 'given'
+export type Skill = 'listening' | 'reading' | 'writing' | 'speaking' | 'grammar'
 
 export interface Opt {
   key: string
@@ -48,6 +48,7 @@ export const MODES: { id: Mode; icon: string; k: Key; help: Key }[] = [
   { id: 'listen', icon: '🎧', k: 'modeListen', help: 'modeListenHelp' },
   { id: 'picture', icon: '🖼️', k: 'modePicture', help: 'modePictureHelp' },
   { id: 'spell', icon: '⌨️', k: 'modeSpell', help: 'modeSpellHelp' },
+  { id: 'speak', icon: '🎤', k: 'modeSpeak', help: 'modeSpeakHelp' },
   { id: 'match', icon: '🧩', k: 'modeMatch', help: 'modeMatchHelp' },
   { id: 'build', icon: '🧱', k: 'modeBuild', help: 'modeBuildHelp' },
   { id: 'mock', icon: '⏱️', k: 'modeMock', help: 'modeMockHelp' },
@@ -60,12 +61,13 @@ const TYPES: Record<Mode, QType[]> = {
   listen: ['listen', 'given'],
   picture: ['picture'],
   spell: ['spell'],
+  speak: ['speak'],
   build: ['build'],
   mock: ['listen', 'meaning', 'spell', 'french', 'build', 'picture', 'given'],
 }
 
 export const skillOf = (q: Q): Skill =>
-  q.type === 'listen' || (q.type === 'given' && q.given?.listen) ? 'listening' : q.type === 'spell' ? 'writing' : q.type === 'build' ? 'grammar' : 'reading'
+  q.type === 'listen' || (q.type === 'given' && q.given?.listen) ? 'listening' : q.type === 'spell' ? 'writing' : q.type === 'speak' ? 'speaking' : q.type === 'build' ? 'grammar' : 'reading'
 
 export const shuffle = <T,>(a: readonly T[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((x) => x[1])
 
@@ -129,6 +131,7 @@ function eligible(t: QType, it: Item) {
   // Ordinals (with a `big` label like "2e") share pictures with cardinals, so they are not used for picture questions.
   if (t === 'picture') return !it.sentence && !it.big && hasPicture(it) && tokenize(it.fr).length <= 4
   if (t === 'spell') return it.fr.length <= 32
+  if (t === 'speak') return it.fr.length <= 48
   if (t === 'build') return tokenize(it.fr).length >= 3
   if (t === 'given') return false
   return true
@@ -157,7 +160,7 @@ type Unit = { item: Item } | { given: QuizQuestion }
 function makeQ(u: Unit, t: QType, poolItems: Item[]): Q {
   if ('given' in u) return { type: 'given', given: u.given, answer: u.given.answer, options: shuffle(u.given.options).map((key) => ({ key })) }
   const it = u.item
-  if (t === 'spell') return { type: t, item: it, answer: it.fr }
+  if (t === 'spell' || t === 'speak') return { type: t, item: it, answer: it.fr }
   if (t === 'build') {
     const tokens = tokenize(it.fr)
     let mixed = shuffle(tokens)

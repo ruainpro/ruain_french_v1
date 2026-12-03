@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import ExamPage from './pages/ExamPage'
 import LearnHome from './pages/LearnHome'
 import SyllabusPage from './pages/SyllabusPage'
+import FastTrackPage from './pages/FastTrackPage'
 import LessonPage from './pages/LessonPage'
 import ToolsPage from './pages/ToolsPage'
 import ProgressPage from './pages/ProgressPage'
@@ -27,6 +28,7 @@ export default function App() {
             <Route path="/exam/:page" element={<ExamPage />} />
             <Route path="/learn" element={<LearnHome />} />
             <Route path="/learn/syllabus" element={<SyllabusPage />} />
+            <Route path="/learn/fast-track" element={<FastTrackPage />} />
             <Route path="/lesson/:id" element={<LessonPage />} />
             <Route path="/tools" element={<ToolsPage />} />
             <Route path="/tools/routine" element={<ToolsPage />} />

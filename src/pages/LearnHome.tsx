@@ -30,6 +30,10 @@ export default function LearnHome() {
         )}
       </div>
       <PrevNext />
+      <Note tone="tip" label={<Bi en="New here? Start with the plan" np="नयाँ हुनुहुन्छ? योजनाबाट सुरु गर्नुहोस्" />}>
+        <BT t={{ en: 'Your targets are NCLC 5 first, then NCLC 7. See what to learn first and the shortcuts for each level.', np: 'तपाईंको लक्ष्य पहिले NCLC 5, अनि NCLC 7। पहिले के सिक्ने र हरेक स्तरका छोटो बाटो हेर्नुहोस्।' }} />{' '}
+        <Link to="/learn/fast-track" className="font-semibold text-fr-link hover:underline">⚡ <Bi en="Fast track: NCLC 5 → 7" np="छिटो बाटो: NCLC 5 → 7" /> ›</Link>
+      </Note>
 
       <Example title={<Bi en="Your first French sentences" np="तपाईंका पहिला फ्रेन्च वाक्य" />}>
         <ExLine fr="Bonjour ! Je m'appelle Rupesh." t={{ en: 'Hello! My name is Rupesh.', np: 'नमस्ते! मेरो नाम रुपेश हो।' }} />

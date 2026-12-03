@@ -163,7 +163,7 @@ const dict = {
   inSimpleWords: ['In simple words', 'सजिलो भाषामा'],
   memoryTrick: ['Memory trick', 'सम्झने तरिका'],
   buildingBlocks: ['Sentence building blocks', 'वाक्य बनाउने ब्लक'],
-  soundLinks: ['Sound links: the red letter joins the next word', 'आवाज जोड: रातो अक्षर अर्को शब्दसँग जोडिन्छ'],
+  soundLinks: ['Sound links: the red letter jumps to the next word; the small letter above is the sound it makes (z, t, n, v)', 'आवाज जोड: रातो अक्षर अर्को शब्दमा जान्छ; माथिको सानो अक्षरले त्यसको आवाज देखाउँछ (z = ज, t = त, n = न, v = भ)'],
 
   // Memorise
   memorise: ['Memorise this section', 'यो खण्ड कण्ठ गर्नुहोस्'],
@@ -205,6 +205,9 @@ const dict = {
   modePicture: ['Picture quiz', 'चित्र क्विज'],
   modePictureHelp: ['See the picture, choose the French', 'चित्र हेरेर फ्रेन्च छान्नुहोस्'],
   modeSpell: ['Spelling', 'हिज्जे'],
+  modeSpeak: ['Speak', 'बोल्ने'],
+  modeSpeakHelp: ['Say the French into the mic: get a pronunciation score (Chrome / Edge / Android).', 'माइकमा फ्रेन्च बोल्नुहोस्: उच्चारणको अंक पाउनुहोस् (Chrome / Edge / Android)।'],
+  sayThis: ['Say this in French', 'यो फ्रेन्चमा भन्नुहोस्'],
   modeSpellHelp: ['Type the French. Accents count!', 'फ्रेन्च टाइप गर्नुहोस्। एक्सेन्ट पनि!'],
   modeMatch: ['Match pairs', 'जोडा मिलाउनुहोस्'],
   modeMatchHelp: ['Connect French with its meaning', 'फ्रेन्चलाई अर्थसँग जोड्नुहोस्'],

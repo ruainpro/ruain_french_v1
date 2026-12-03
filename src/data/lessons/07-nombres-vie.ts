@@ -75,12 +75,12 @@ const lesson: Lesson = {
       },
       rule: 'Age: avoir + number + ans. Year: en + year. Time: Il est + number + heure(s) (24-hour clock in official settings).',
       items: [
-        { fr: "J'ai trente-deux ans.", num: 32, say: 'zhay tront-duh-zahn', en: "I'm thirty-two.", np: 'म बत्तीस वर्षको भएँ।' },
+        { fr: "J'ai trente-deux ans.", num: 32, say: 'zhay tront-duh zahn', en: "I'm thirty-two.", np: 'म बत्तीस वर्षको भएँ।' },
         { fr: 'Je suis né en deux mille.', emoji: '👶', say: 'zhuh swee nay on duh meel', en: 'I was born in 2000. (woman: née)', np: 'म सन् २००० मा जन्मिएँ।' },
         { fr: 'en mille neuf cent quatre-vingt-quinze', emoji: '📆', say: 'on meel nuhf son ka-truh-van-kanz', en: 'in 1995', np: 'सन् १९९५ मा' },
-        { fr: 'Il est huit heures.', emoji: '🕗', say: 'ee-lay wee-tuhr', en: "It's eight o'clock.", np: 'आठ बज्यो।' },
-        { fr: 'à quinze heures trente', emoji: '🕞', say: 'ah kan-zuhr tront', en: 'at 3:30 pm (15:30)', np: 'दिउँसो ३:३० मा' },
-        { fr: 'à dix-sept heures', emoji: '🕔', say: 'ah dee-se-tuhr', en: 'at 5 pm (17:00)', np: 'साँझ ५ बजे' },
+        { fr: 'Il est huit heures.', emoji: '🕗', say: 'ee lay wee tuhr', en: "It's eight o'clock.", np: 'आठ बज्यो।' },
+        { fr: 'à quinze heures trente', emoji: '🕞', say: 'ah kan zuhr tront', en: 'at 3:30 pm (15:30)', np: 'दिउँसो ३:३० मा' },
+        { fr: 'à dix-sept heures', emoji: '🕔', say: 'ah dee-se tuhr', en: 'at 5 pm (17:00)', np: 'साँझ ५ बजे' },
       ],
     },
     {

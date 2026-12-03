@@ -6,6 +6,7 @@ import { neighboursOf } from '../data/sections'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
 import { frToDev } from '../lib/devanagari'
+import { npOf } from '../data/np'
 import { Bi, T, type Key } from '../lib/i18n'
 import Icon from './Icon'
 
@@ -25,6 +26,17 @@ export function BT({ t, className = '' }: { t: Text; className?: string }) {
       <span className="mt-0.5 block font-np text-[0.92em] text-fr-mute">{t.np}</span>
     </span>
   )
+}
+
+/** Lesson text written in English: shows its Nepali translation (from data/np.ts) when one exists.
+ *  `inline` keeps both languages on one line (for buttons and short labels). */
+export function LT({ en, np, inline = false, className = '' }: { en: string; np?: string; inline?: boolean; className?: string }) {
+  const { prefs } = useStore()
+  const n = np ?? npOf(en)
+  if (!n || prefs.uiLang === 'en') return <span className={className}>{en}</span>
+  if (prefs.uiLang === 'np') return <span className={`font-np ${className}`}>{n}</span>
+  if (inline) return <span className={className}>{en} <span className="font-np text-[0.85em] font-normal text-fr-mute">· {n}</span></span>
+  return <BT t={{ en, np: n }} className={className} />
 }
 
 export function DocPage({ children }: { children: ReactNode }) {
@@ -136,7 +148,7 @@ export function ExLine({ fr, t }: { fr: string; t: Text }) {
       <div className="min-w-0">
         <div className="font-semibold text-fr-link">{fr}</div>
         {prefs.showDev && <div className="font-np text-sm text-fr-mute">🗣 {frToDev(fr)}</div>}
-        <div className="text-sm"><BT t={t} /></div>
+        {t.en && <div className="text-sm"><BT t={t} /></div>}
       </div>
     </div>
   )

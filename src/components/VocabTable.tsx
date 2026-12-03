@@ -5,6 +5,7 @@ import { useStore } from '../lib/store'
 import { T } from '../lib/i18n'
 import { entryDev, explain, spellsNumber } from '../lib/frenchNumbers'
 import SpeakButton from './SpeakButton'
+import SayCheck from './SayCheck'
 import SaveWordButton from './SaveWordButton'
 import { EntryPicture, LiaisonText, WordMeta, hasPicture } from './Visual'
 
@@ -77,6 +78,7 @@ export default function VocabTable({ items, lessonId, liaison = false }: { items
               <td className="px-2 py-1.5">
                 <div className="flex justify-end gap-1.5">
                   <SpeakButton text={x.fr} />
+                  <SayCheck text={x.fr} />
                   <SaveWordButton entry={x} lessonId={lessonId} />
                 </div>
               </td>
@@ -109,6 +111,7 @@ export default function VocabTable({ items, lessonId, liaison = false }: { items
             </div>
             <div className="flex shrink-0 flex-col gap-1.5">
               <SpeakButton text={x.fr} />
+              <SayCheck text={x.fr} />
               <SaveWordButton entry={x} lessonId={lessonId} />
             </div>
           </li>

@@ -1,9 +1,11 @@
 // One practice session: flashcards, matching game, or a question run (quiz / listening / spelling / builder / mock exam).
+import { LT } from './Doc'
+import { BigSayCheck } from './SayCheck'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
 import { entryDev } from '../lib/frenchNumbers'
-import { T, useT, type Key } from '../lib/i18n'
+import { Bi, T, useT, type Key } from '../lib/i18n'
 import { checkSpelling, generate, shuffle, skillOf, type Item, type Mode, type Pool, type Q, type Skill } from '../lib/practice'
 import { EntryPicture, MemoLine, hasPicture } from './Visual'
 import SpeakButton from './SpeakButton'
@@ -229,7 +231,7 @@ interface Answer {
   given: string
 }
 
-const SKILL_LABEL: Record<Skill, Key> = { listening: 'skillListening', reading: 'skillReading', writing: 'skillWriting', grammar: 'skillGrammar' }
+const SKILL_LABEL: Record<Skill, Key> = { listening: 'skillListening', reading: 'skillReading', writing: 'skillWriting', speaking: 'skillSpeaking', grammar: 'skillGrammar' }
 
 function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { pool: Pool; mode: Mode; count: number; timed: boolean; title: ReactNode; onExit: () => void; onComplete: (pct: number) => void }) {
   const { prefs, recordAnswer, recordSkill } = useStore()
@@ -339,8 +341,9 @@ function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { p
     listen: { k: 'chooseHeard', body: it && <ListenButtons text={it.fr} /> },
     picture: { k: 'choosePicture', body: it && <EntryPicture e={it} size="lg" /> },
     spell: { k: 'chooseFrench', body: it && <>{hasPicture(it) && !it.sentence && <div className="mb-3"><EntryPicture e={it} size="md" /></div>}<Meaning it={it} className="block text-2xl font-semibold" /></> },
+    speak: { k: 'sayThis', body: it && <><Meaning it={it} className="block text-xl font-semibold" /><div className="mt-3 font-display text-3xl font-bold text-fr-link">{it.fr}</div>{(prefs.showSay || prefs.showDev) && <div className="mt-1 text-fr-mute">{prefs.showSay && it.say}{prefs.showDev && <span className="font-np">{prefs.showSay && it.say ? ' · ' : ''}{entryDev(it)}</span>}</div>}<div className="mt-3 flex justify-center"><SpeakButton text={it.fr} /></div></> },
     build: { k: 'buildSentence', body: it && <Meaning it={it} className="block text-xl font-semibold" /> },
-    given: { k: 'question', body: q.given && <><div className="font-display text-2xl font-semibold">{q.given.question}</div>{q.given.listen && <div className="mt-4"><ListenButtons text={q.given.listen} /></div>}</> },
+    given: { k: 'question', body: q.given && <><div className="font-display text-2xl font-semibold"><LT en={q.given.question} /></div>{q.given.listen && <div className="mt-4"><ListenButtons text={q.given.listen} /></div>}</> },
   }
   const p = prompt[q.type]
 
@@ -373,10 +376,22 @@ function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { p
               const state = !answered ? 'border-fr-line hover:border-fr-blue/50' : o.key === q.answer ? 'border-green-600 bg-green-50 dark:bg-green-500/15' : o.key === picked ? 'border-fr-red bg-red-50 dark:bg-red-500/15' : 'border-fr-line opacity-50'
               return (
                 <button key={o.key} onClick={() => choose(o.key)} className={`min-h-14 rounded-xl border-2 bg-surface px-3 py-2 text-lg font-semibold ${state}`}>
-                  {q.type === 'meaning' && o.item ? <Meaning it={o.item} className="text-base" /> : o.key}
+                  {q.type === 'meaning' && o.item ? <Meaning it={o.item} className="text-base" /> : q.given ? <LT en={o.key} /> : o.key}
                 </button>
               )
             })}
+          </div>
+        )}
+
+        {/* Speaking */}
+        {q.type === 'speak' && (
+          <div className="space-y-3">
+            <BigSayCheck key={i} text={q.answer} disabled={answered} onResult={(r) => { setPicked(r.heard || '…'); commit(r.heard, r.grade !== 'retry') }} />
+            {!answered && (
+              <div className="text-center">
+                <button onClick={() => { setPicked(''); commit('', false) }} className="text-sm font-semibold text-fr-mute hover:underline"><Bi en="Skip (no microphone)" np="छाड्नुहोस् (माइक छैन)" /></button>
+              </div>
+            )}
           </div>
         )}
 
@@ -511,7 +526,7 @@ function Results({ answers, total, timeUp, onExit, onAgain }: { answers: Answer[
   const score = answers.filter((a) => a.correct).length
   const pct = Math.round((score / total) * 100)
   const wrong = answers.filter((a) => !a.correct)
-  const skills = (['listening', 'reading', 'writing', 'grammar'] as Skill[])
+  const skills = (['listening', 'reading', 'writing', 'speaking', 'grammar'] as Skill[])
     .map((s) => {
       const of = answers.filter((a) => skillOf(a.q) === s)
       return { s, n: of.length, ok: of.filter((a) => a.correct).length }
@@ -581,7 +596,7 @@ function Results({ answers, total, timeUp, onExit, onAgain }: { answers: Answer[
                     </>
                   ) : (
                     <>
-                      <div className="text-sm text-fr-mute">{a.q.given?.question}</div>
+                      <div className="text-sm text-fr-mute">{a.q.given && <LT en={a.q.given.question} inline />}</div>
                       <div className="font-display text-lg font-semibold text-fr-link">{a.q.answer}</div>
                     </>
                   )}

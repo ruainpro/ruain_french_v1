@@ -71,6 +71,10 @@ export default function SyllabusPage() {
         lead={{ en: 'The complete study plan in 4 stages. Each stage lists what you will be able to do, the grammar and vocabulary to learn, the exam tasks to train, and a checkpoint. Tick items as you master them.', np: '४ चरणको पूरा अध्ययन योजना। हरेक चरणमा के गर्न सक्नुहुनेछ, सिक्ने व्याकरण र शब्द, अभ्यास गर्ने परीक्षाका काम, र जाँच छन्। सिकेपछि चिनो लगाउनुहोस्।' }}
       />
       <PrevNext />
+      <Note tone="tip" label={<Bi en="Two targets" np="दुई लक्ष्य" />}>
+        <BT t={{ en: 'Aim for NCLC 5 first (end of stage 3), then NCLC 7 (stage 4). The Fast track chapter shows what to learn first and the tricks for each level.', np: 'पहिले NCLC 5 (चरण ३ को अन्त्य), अनि NCLC 7 (चरण ४)। छिटो बाटो अध्यायले पहिले के सिक्ने र हरेक स्तरका जुक्ति देखाउँछ।' }} />{' '}
+        <Link to="/learn/fast-track" className="font-semibold text-fr-link hover:underline">⚡ <Bi en="Fast track" np="छिटो बाटो" /> ›</Link>
+      </Note>
 
       <div className="my-4 overflow-x-auto rounded-lg border border-fr-line">
         <table className="w-full min-w-[30rem] text-left text-[15px]">

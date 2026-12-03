@@ -163,10 +163,15 @@ export default function ProgressPage() {
               <SkillBar k="skillListening" icon="🎧" ok={sk.listening?.ok ?? 0} total={sk.listening?.total ?? 0} />
               <SkillBar k="skillReading" icon="📖" ok={sk.reading?.ok ?? 0} total={sk.reading?.total ?? 0} />
               <SkillBar k="skillWriting" icon="✍️" ok={writing.ok} total={writing.total} />
-              <li className="text-sm">
-                <span className="font-semibold">🗣️ <T k="skillSpeaking" /></span>
-                <p className="mt-0.5 text-xs text-fr-mute"><T k="speakingHint" /></p>
-              </li>
+              {sk.speaking?.total ? (
+                <SkillBar k="skillSpeaking" icon="🗣️" ok={sk.speaking.ok} total={sk.speaking.total} />
+              ) : (
+                <li className="text-sm">
+                  <span className="font-semibold">🗣️ <T k="skillSpeaking" /></span>
+                  <p className="mt-0.5 text-xs text-fr-mute"><T k="speakingHint" /></p>
+                  <Link to="/practice?scope=all&mode=speak" className="mt-1 inline-block text-xs font-semibold text-fr-link hover:underline">🎤 <T k="modeSpeak" /> ›</Link>
+                </li>
+              )}
             </ul>
             <Link to="/practice?scope=all&mode=mock" className="btn btn-secondary mt-4 w-full">⏱️ <T k="modeMock" /></Link>
           </section>

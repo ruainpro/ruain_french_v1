@@ -52,6 +52,7 @@ export const course: Level[] = [
         lessons: [
           { id: 'a1-salutations', fr: 'Les salutations', en: 'Greetings', np: 'अभिवादन' },
           { id: 'a1-alphabet', fr: "L'alphabet et les sons", en: 'Alphabet and sounds', np: 'वर्णमाला र उच्चारण' },
+          { id: 'a1-liaison', fr: 'La liaison', en: 'Linking sounds (liaison)', np: 'आवाज जोड्ने (liaison)' },
           { id: 'a1-presenter', fr: 'Se présenter', en: 'Introducing yourself', np: 'आफ्नो परिचय दिने' },
         ],
       },

@@ -216,25 +216,54 @@ const sayTokens = (say: string): Tok[] => sayParse(say)
 
 const ELIDED: Record<string, string[]> = { l: ['l'], d: ['d'], j: ['zh'], m: ['m'], t: ['t'], s: ['s'], n: ['n'], c: ['s'], qu: ['k'], lorsqu: ['l', 'o', 'r', 's', 'k'], jusqu: ['zh', 'ü', 's', 'k'] }
 
+// Liaison: a silent last letter joins the next word when it starts with a vowel sound (les‿amis = ले जामी).
+// Only after words where French always links (articles, pronouns, numbers, a few short words), so nouns never get false links.
+const LINK_AFTER = new Set('les des ces mes tes ses nos vos leurs aux un aucun mon ton son nous vous ils elles on en dans chez sans sous très plus tout quand est deux trois six dix huit vingt cent petit grand gros bon premier dernier neuf'.split(' '))
+const NO_LINK_BEFORE = /^(huit|onze|onzième|héros|haricots?|hibou|hache|haut|hollande|hockey|hamster|handicap|huitième)$/
+const LINK_SOUND: Record<string, string> = { s: 'z', x: 'z', z: 'z', t: 't', d: 't', n: 'n', f: 'v' }
+const startsWithVowelSound = (w: string) => /^[aeiouyhàâéèêëîïôûùüœ]/.test(w) && !NO_LINK_BEFORE.test(w)
+
+function linkConsonant(word: string, next: string): string | null {
+  if (!LINK_AFTER.has(word) || !startsWithVowelSound(next)) return null
+  if (word === 'neuf') return /^(ans|heures?)$/.test(next) ? 'v' : null
+  return LINK_SOUND[word.slice(-1)] ?? null
+}
+
 export function frToDev(fr: string): string {
   const text = fr.toLowerCase().replace(/’/g, "'").replace(/est-ce/g, 'esse').replace(/-/g, ' ')
+  const parts = text.split(/(\s+|[,.!?;:…«»"()/])/).filter((x) => x !== '')
   const toks: Tok[] = []
-  for (const part of text.split(/(\s+|[,.!?;:…«»"()/])/)) {
-    if (!part) continue
-    if (/^\s+$/.test(part)) toks.push({ t: 'S', s: ' ' })
-    else if (/^[,.!?;:…«»"()/]$/.test(part)) toks.push({ t: 'S', s: /[,.!?;:]/.test(part) ? part : '' })
-    else {
-      // l'hiver, j'ai, s'il, qu'est… → the elided word joins the next one
-      const pieces = part.split("'")
-      const last = pieces.pop() ?? ''
-      for (const p of pieces) {
-        const e = ELIDED[p]
-        if (e) for (const c of e) toks.push(c.length === 1 && 'aeiouü'.includes(c) ? { t: 'V', v: c === 'ü' ? 'ü' : (c as Vowel) } : { t: 'C', c })
-        else toks.push(...frWord(p))
-      }
-      toks.push(...frWord(last))
+  let pending: string | null = null
+  parts.forEach((part, idx) => {
+    if (/^\s+$/.test(part)) return void toks.push({ t: 'S', s: ' ' })
+    if (/^[,.!?;:…«»"()/]$/.test(part)) {
+      pending = null
+      return void toks.push({ t: 'S', s: /[,.!?;:]/.test(part) ? part : '' })
     }
-  }
+    // l'hiver, j'ai, s'il, qu'est… → the elided word joins the next one
+    const pieces = part.split("'")
+    const last = pieces.pop() ?? ''
+    if (pending) {
+      toks.push({ t: 'C', c: pending })
+      pending = null
+    }
+    for (const p of pieces) {
+      const e = ELIDED[p]
+      if (e) for (const c of e) toks.push(c.length === 1 && 'aeiouü'.includes(c) ? { t: 'V', v: c === 'ü' ? 'ü' : (c as Vowel) } : { t: 'C', c })
+      else toks.push(...frWord(p))
+    }
+    const wt = frWord(last)
+    // Link to the next word? (only across a single space)
+    const next = /^\s+$/.test(parts[idx + 1] ?? '') ? parts[idx + 2] : undefined
+    const nextWord = next?.split("'")[0]
+    const link = nextWord ? linkConsonant(last, nextWord) : null
+    if (link) {
+      // six, dix, huit, neuf say their last letter alone; before a vowel it moves to the next word (six‿ans = सी जोँ, neuf‿ans = नु भोँ)
+      if (/^(six|dix|huit|neuf)$/.test(last) && wt[wt.length - 1]?.t === 'C') wt.pop()
+      pending = link
+    }
+    toks.push(...wt)
+  })
   return render(toks)
 }
 

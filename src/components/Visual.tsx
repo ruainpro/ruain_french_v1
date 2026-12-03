@@ -112,23 +112,39 @@ export function FormulaBlocks({ formula }: { formula: string[] }) {
 }
 
 const VOWEL = /^[aeiouyhàâéèêëîïôûùüœ]/i
+/** Words that start with a vowel or h but never take a link (h aspiré, huit, onze) */
+const NO_LINK_BEFORE = /^(huit|onze|onzième|héros|haricots?|hibou|hache|haut|hollande|hockey|huitième)\b/i
+const SOUND: Record<string, string> = { s: 'z', x: 'z', z: 'z', t: 't', d: 't', n: 'n', p: 'p', f: 'v' }
 
-/** Draw liaison: "deux euros" → deu[x]‿euros with the linking letter in red. */
+/** Which sound the last letter of `w` makes when it links to `next` (null = no link). */
+export function linkSound(w: string, next?: string): string | null {
+  if (!next || /[.,;:!?)]$/.test(w)) return null
+  const clean = next.replace(/^[«"(]/, '')
+  if (!VOWEL.test(clean) || NO_LINK_BEFORE.test(clean)) return null
+  if (/^et$/i.test(w.replace(/^.*'/, ''))) return null // "et" never links forward
+  const last = w.slice(-1).toLowerCase()
+  if (last === 'f') return /^neuf$/i.test(w) && /^(ans|heures?)\b/i.test(clean) ? 'v' : null
+  return SOUND[last] ?? null
+}
+
+/** Draw liaison: "deux euros" → deu[x]‿ᶻeuros: the linking letter in red, the arc, and the sound it makes. */
 export function LiaisonText({ fr }: { fr: string }) {
   const words = fr.split(' ')
   return (
-    <span>
+    <span className={fr.length <= 26 ? 'whitespace-nowrap' : undefined}>
       {words.map((w, i) => {
-        const next = words[i + 1]
-        const links = next && VOWEL.test(next) && /[sxtdnzfp]$/i.test(w)
-        if (!links) return <span key={i}>{w}{i < words.length - 1 ? ' ' : ''}</span>
+        const sound = linkSound(w, words[i + 1])
+        if (!sound) return <span key={i}>{w}{i < words.length - 1 ? ' ' : ''}</span>
         return (
           <span key={i}>
             {w.slice(0, -1)}
             <span className="text-fr-red">{w.slice(-1)}</span>
-            <svg viewBox="0 0 20 10" className="mx-px inline-block h-[0.45em] w-[0.9em] translate-y-[0.3em] text-fr-red" aria-hidden="true">
-              <path d="M1 1 Q10 12 19 1" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
+            <span className="relative mx-px inline-block w-[0.9em]" title={`sounds like ${sound}`}>
+              <span className="absolute -top-[0.55em] left-1/2 -translate-x-1/2 text-[0.6em] font-bold leading-none text-fr-red">{sound}</span>
+              <svg viewBox="0 0 20 10" className="inline-block h-[0.45em] w-[0.9em] translate-y-[0.3em] text-fr-red" aria-hidden="true">
+                <path d="M1 1 Q10 12 19 1" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              </svg>
+            </span>
           </span>
         )
       })}

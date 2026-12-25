@@ -1,15 +1,67 @@
 // Practice hub: pick WHAT (everything › level › unit › lesson › section, saved words or mistakes),
 // HOW (flashcards, quiz, listening, picture, spelling, match, builder, mock exam) and HOW MANY.
 import { useMemo, useState, type ReactNode } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { allLessons, course, findPath } from '../data/course'
-import { useStore } from '../lib/store'
+import { dueWords, useStore } from '../lib/store'
 import { Bi, T } from '../lib/i18n'
 import { MODES, buildPool, generate, scopeKey, type Mode, type Scope, type ScopeKind } from '../lib/practice'
 import PracticeSession from '../components/PracticeSession'
 import Icon from '../components/Icon'
 import PageHeader from '../components/PageHeader'
 import { sectionTitle } from '../lib/titles'
+import { nclcLabel } from '../data/examBank'
+import { SKILL_META } from '../data/exam'
+
+const SKILL_MODE: Record<string, { mode: Mode; icon: string; en: string; np: string }> = {
+  listening: { mode: 'listen', icon: '🎧', en: 'Listening', np: 'सुनाइ' },
+  reading: { mode: 'quiz', icon: '📖', en: 'Reading & vocabulary', np: 'पढाइ र शब्द' },
+  writing: { mode: 'spell', icon: '✍️', en: 'Spelling', np: 'हिज्जे' },
+  grammar: { mode: 'build', icon: '🧱', en: 'Sentence building', np: 'वाक्य निर्माण' },
+  speaking: { mode: 'speak', icon: '🗣️', en: 'Speaking', np: 'बोलाइ' },
+}
+
+/** Up to 3 one-tap suggestions from the learner's own data. */
+function Coach({ onRun }: { onRun: (scope: Scope, mode: Mode, count: number) => void }) {
+  const { progress, words } = useStore()
+  const mistakes = Object.keys(progress.mistakes ?? {}).length
+  const due = dueWords(words).length
+  const sk = progress.skills ?? {}
+  const rated = Object.entries(sk).filter(([k, v]) => v.total >= 5 && SKILL_MODE[k]).map(([k, v]) => ({ k, pct: Math.round((v.ok / v.total) * 100) }))
+  const weak = rated.sort((a, b) => a.pct - b.pct)[0]
+  const mocks = progress.mocks ?? []
+  const lastBySkill = new Map(mocks.map((m) => [m.skill, m]))
+  const weakMock = [...lastBySkill.values()].sort((a, b) => a.nclc - b.nclc)[0]
+
+  const cards: { icon: string; title: ReactNode; sub: ReactNode; act: (() => void) | string }[] = []
+  if (mistakes) cards.push({ icon: '❗', title: <Bi en={`Fix ${mistakes} mistakes`} np={`${mistakes} गल्ती सुधार्नुहोस्`} />, sub: <Bi en="Each leaves the list after 2 right answers" np="२ पटक सही भएपछि सूचीबाट हट्छ" />, act: () => onRun({ kind: 'mistakes' }, 'quiz', Math.min(mistakes, 20)) })
+  if (due) cards.push({ icon: '⭐', title: <Bi en={`Review ${due} words due today`} np={`आज ${due} शब्द दोहोर्याउनुहोस्`} />, sub: <Bi en="Spaced repetition: 5 minutes" np="अन्तराल दोहोर्याइ: ५ मिनेट" />, act: '/words' })
+  if (weak) {
+    const m = SKILL_MODE[weak.k]
+    cards.push({ icon: m.icon, title: <Bi en={`Boost your weakest: ${m.en} (${weak.pct}%)`} np={`कमजोर सीप: ${m.np} (${weak.pct}%)`} />, sub: <Bi en="10 targeted questions from the whole course" np="पूरै कोर्सबाट १० लक्षित प्रश्न" />, act: () => onRun({ kind: 'all' }, m.mode, 10) })
+  }
+  if (weakMock && cards.length < 3) cards.push({ icon: '🏁', title: <Bi en={`Exam simulator: ${SKILL_META[weakMock.skill].en} is NCLC ${nclcLabel(weakMock.nclc)}`} np={`सिमुलेटर: ${SKILL_META[weakMock.skill].np} NCLC ${nclcLabel(weakMock.nclc)}`} />, sub: <Bi en="Train the skill that decides your bonus" np="बोनस तय गर्ने सीप अभ्यास" />, act: `/practice/exam?skill=${weakMock.skill}` })
+  if (cards.length === 0) cards.push({ icon: '🎧', title: <Bi en="Start here: a 10-question listening drill" np="यहाँबाट सुरु: १० प्रश्नको सुनाइ" />, sub: <Bi en="Listening is the skill most learners underestimate" np="धेरैले सुनाइलाई कम आँक्छन्" />, act: () => onRun({ kind: 'all' }, 'listen', 10) })
+
+  const cls = 'flex min-h-16 items-center gap-3 rounded-2xl border border-fr-line bg-surface p-3 text-left transition hover:border-fr-blue/50 hover:shadow-sm'
+  return (
+    <section>
+      <h2 className="mb-2 font-display text-lg font-semibold">🧑‍🏫 <Bi en="Your coach suggests" np="तपाईंको प्रशिक्षकको सुझाव" /></h2>
+      <div className="grid gap-2 sm:grid-cols-3">
+        {cards.slice(0, 3).map((c, i) => {
+          const body = (
+            <>
+              <span className="text-2xl" aria-hidden="true">{c.icon}</span>
+              <span className="min-w-0 flex-1"><span className="block font-semibold leading-tight">{c.title}</span><span className="text-xs text-fr-mute">{c.sub}</span></span>
+              <Icon name="chevron" className="size-4 shrink-0 text-fr-mute" />
+            </>
+          )
+          return typeof c.act === 'string' ? <Link key={i} to={c.act} className={cls}>{body}</Link> : <button key={i} onClick={c.act} className={cls}>{body}</button>
+        })}
+      </div>
+    </section>
+  )
+}
 
 function Chip({ active, onClick, children, disabled = false }: { active: boolean; onClick: () => void; children: ReactNode; disabled?: boolean }) {
   return (
@@ -94,6 +146,17 @@ export default function PracticePage() {
   return (
     <main className="page space-y-6">
       <PageHeader title="practice" sub="practiceSub" />
+
+      <Link to="/practice/exam" className="flex items-center gap-4 rounded-2xl border border-fr-blue/30 bg-gradient-to-br from-fr-blue/10 to-fr-red/10 p-4 transition hover:border-fr-blue/60 sm:p-5">
+        <span className="text-4xl" aria-hidden="true">🏁</span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-lg font-bold"><Bi en="TEF / TCF exam simulator" np="TEF / TCF परीक्षा सिमुलेटर" /></span>
+          <span className="text-sm text-fr-mute"><Bi stack en="Real exam-style listening, reading, writing and speaking tasks, with explanations and an estimated NCLC." np="वास्तविक परीक्षा शैलीका सुनाइ, पढाइ, लेखाइ र बोलाइ, व्याख्या र अनुमानित NCLC सहित।" /></span>
+        </span>
+        <Icon name="chevron" className="size-5 shrink-0 text-fr-link" />
+      </Link>
+
+      <Coach onRun={(s, m, n) => { setScope(s); setMode(m); setCount(n); setRunning(true) }} />
 
       {/* 1. WHAT */}
       <section className="card space-y-3 p-4 sm:p-6">

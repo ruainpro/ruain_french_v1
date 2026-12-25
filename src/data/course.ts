@@ -52,8 +52,29 @@ export const course: Level[] = [
         lessons: [
           { id: 'a1-salutations', fr: 'Les salutations', en: 'Greetings', np: 'अभिवादन' },
           { id: 'a1-alphabet', fr: "L'alphabet et les sons", en: 'Alphabet and sounds', np: 'वर्णमाला र उच्चारण' },
+          { id: 'a1-sons-nepalais', fr: 'Les sons difficiles', en: 'Pronunciation for Nepali speakers', np: 'नेपालीभाषीका लागि उच्चारण' },
           { id: 'a1-liaison', fr: 'La liaison', en: 'Linking sounds (liaison)', np: 'आवाज जोड्ने (liaison)' },
+          { id: 'a1-francais-parle', fr: 'Le français parlé', en: 'Spoken French: words that stick together', np: 'बोलिने फ्रेन्च: टाँसिने शब्द' },
           { id: 'a1-presenter', fr: 'Se présenter', en: 'Introducing yourself', np: 'आफ्नो परिचय दिने' },
+        ],
+      },
+      {
+        id: 'a1-u3', fr: 'Grammaire essentielle', en: 'Essential grammar (A1)', np: 'आवश्यक व्याकरण (A1)',
+        lessons: [
+          { id: 'a1-grammaire-carte', fr: 'Les mots de la phrase', en: 'Start here: the 10 kinds of words', np: 'यहाँबाट सुरु: शब्दका १० प्रकार' },
+          { id: 'a1-pronoms-sujets', fr: 'Les pronoms sujets', en: 'Subject pronouns: je, tu, vous…', np: 'कर्ता सर्वनाम: je, tu, vous…' },
+          { id: 'a1-etre-avoir', fr: 'Être et avoir', en: 'être (to be) and avoir (to have)', np: 'être (हुनु) र avoir (छ)' },
+          { id: 'a1-noms-genre', fr: 'Le nom : genre et pluriel', en: 'Nouns: gender and plural', np: 'नाम: लिङ्ग र बहुवचन' },
+          { id: 'a1-articles', fr: 'Les articles', en: 'Articles: le, un, du', np: 'आर्टिकल: le, un, du' },
+          { id: 'a1-verbes-er', fr: 'Les verbes en -er', en: 'Regular -er verbs', np: '-er क्रियापद' },
+          { id: 'a1-aller-faire', fr: 'Aller, faire, venir', en: 'aller, faire, venir + near future', np: 'aller, faire, venir + नजिकको भविष्य' },
+          { id: 'a1-adjectifs', fr: 'Les adjectifs', en: 'Adjectives: agreement and position', np: 'विशेषण: मिलान र स्थान' },
+          { id: 'a1-possessifs', fr: 'Possessifs et démonstratifs', en: 'my, your… this, these', np: 'मेरो, तिम्रो… यो, यी' },
+          { id: 'a1-negation', fr: 'La négation', en: 'Saying no: ne … pas', np: 'नकारात्मक: ne … pas' },
+          { id: 'a1-questions', fr: 'Poser des questions', en: 'Asking questions', np: 'प्रश्न सोध्ने' },
+          { id: 'a1-prepositions', fr: 'Prépositions et il y a', en: 'Prepositions of place + il y a', np: 'स्थानका नामयोगी + il y a' },
+          { id: 'a1-petits-mots', fr: 'Conjonctions et adverbes', en: 'Linking words and adverbs', np: 'जोड्ने शब्द र क्रियाविशेषण' },
+          { id: 'a1-relatifs', fr: 'Qui, que, où', en: 'Relative pronouns: qui, que, où', np: 'सम्बन्धवाचक: qui, que, où' },
         ],
       },
       {
@@ -71,15 +92,6 @@ export const course: Level[] = [
           { id: 'a1-animaux', fr: 'Les animaux', en: 'Animals: pets, garden, farm', np: 'जनावरहरू: घरपालुवा, बगैंचा, फार्म' },
           { id: 'a1-animaux-sauvages', fr: 'Les animaux sauvages', en: 'Wild animals', np: 'जंगली जनावर' },
           { id: 'a1-decrire-animal', fr: 'Décrire un animal', en: 'Describing an animal: colour and size', np: 'जनावरको वर्णन: रङ र आकार' },
-        ],
-      },
-      {
-        id: 'a1-u3', fr: 'Grammaire essentielle', en: 'Essential grammar', np: 'आवश्यक व्याकरण',
-        lessons: [
-          { id: 'a1-etre-avoir', fr: 'Être et avoir', en: 'To be and to have', np: 'être र avoir क्रियापद' },
-          { id: 'a1-articles', fr: 'Le, la, les, un, une', en: 'Articles and gender', np: 'आर्टिकल र लिङ्ग' },
-          { id: 'a1-verbes-er', fr: 'Les verbes en -er', en: 'Regular -er verbs', np: '-er क्रियापद (वर्तमान)' },
-          { id: 'a1-negation', fr: 'La négation : ne … pas', en: 'Saying no: ne … pas', np: 'नकारात्मक वाक्य' },
         ],
       },
       {

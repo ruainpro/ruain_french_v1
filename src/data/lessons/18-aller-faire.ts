@@ -1,0 +1,128 @@
+// Essential grammar › The 3 irregular verbs you need from day 1 (aller, faire, venir)
+// and the near future: aller + infinitive (Je vais travailler demain).
+import type { Lesson } from '../../types'
+
+const lesson: Lesson = {
+  id: 'a1-aller-faire',
+  number: 18,
+  title: 'Aller, faire, venir + le futur proche',
+  titleEn: 'aller, faire, venir + talking about the future',
+  titleNp: 'aller, faire, venir + भविष्यको कुरा',
+  level: 'A1',
+  activity: 'grammar',
+  cover: '🚶🛠️🔜',
+  minutes: 25,
+  goals: [
+    'Aller: say where you go (je vais au travail)',
+    'Faire: talk about activities (je fais du sport, il fait froid)',
+    'Venir: say where you come from (je viens du Népal)',
+    'Futur proche: talk about plans: je vais + verb',
+  ],
+  goalsNp: [
+    'कहाँ जानुहुन्छ भन्न (je vais au travail)',
+    'गतिविधिबारे भन्न (je fais du sport, il fait froid)',
+    'कहाँबाट आउनुभयो भन्न (je viens du Népal)',
+    'योजना भन्न: je vais + क्रिया',
+  ],
+  sections: [
+    {
+      kind: 'table',
+      title: 'Aller',
+      titleEn: 'aller = to go',
+      titleNp: 'aller = जानु',
+      intro: 'Irregular: learn it by heart. It is also the key to the future tense.',
+      introNp: 'अनियमित: कण्ठ गर्नुहोस्। भविष्य कालको साँचो पनि यही हो।',
+      items: [
+        { fr: 'je vais', say: 'zhuh vay', en: 'I go', np: 'म जान्छु' },
+        { fr: 'tu vas', say: 'tü va', en: 'you go', np: 'तिमी जान्छौ' },
+        { fr: 'il / elle / on va', say: 'eel va', en: 'he / she goes · we go', np: 'ऊ / उनी जान्छ' },
+        { fr: 'nous allons', say: 'noo za-lohn', en: 'we go', np: 'हामी जान्छौं' },
+        { fr: 'vous allez', say: 'voo za-lay', en: 'you go', np: 'तपाईं जानुहुन्छ' },
+        { fr: 'ils / elles vont', say: 'eel vohn', en: 'they go', np: 'उनीहरू जान्छन्' },
+        { fr: 'Je vais au travail en bus.', say: 'zhuh vay o tra-vy on büs', en: 'I go to work by bus.', np: 'म बसमा काममा जान्छु।' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Faire',
+      titleEn: 'faire = to do / to make (+ weather!)',
+      titleNp: 'faire = गर्नु / बनाउनु (+ मौसम!)',
+      items: [
+        { fr: 'je fais', say: 'zhuh fay', en: 'I do / make', np: 'म गर्छु' },
+        { fr: 'tu fais', say: 'tü fay', en: 'you do', np: 'तिमी गर्छौ' },
+        { fr: 'il / elle fait', say: 'eel fay', en: 'he / she does', np: 'ऊ गर्छ' },
+        { fr: 'nous faisons', say: 'noo fuh-zohn', en: 'we do (fai- sounds "fuh")', np: 'हामी गर्छौं' },
+        { fr: 'vous faites', say: 'voo fet', en: 'you do (not « faisez »!)', np: 'तपाईं गर्नुहुन्छ (« faisez » होइन!)' },
+        { fr: 'ils / elles font', say: 'eel fohn', en: 'they do', np: 'उनीहरू गर्छन्' },
+        { fr: 'Je fais du sport. · Je fais la cuisine.', say: 'zhuh fay dü spor', en: 'I do sport. · I cook.', np: 'म खेलकुद गर्छु। · म खाना पकाउँछु।' },
+        { fr: 'Il fait froid. · Il fait beau.', say: 'eel fay frwa · eel fay bo', en: "It's cold. · The weather is nice.", np: 'जाडो छ। · मौसम राम्रो छ।' },
+      ],
+      rule: 'Weather uses « il fait »: il fait chaud, il fait froid, il fait beau. (But: il pleut = it rains, il neige = it snows.)',
+      ruleNp: 'मौसममा « il fait »: il fait chaud, il fait froid, il fait beau। (तर: il pleut = पानी पर्छ, il neige = हिउँ पर्छ।)',
+    },
+    {
+      kind: 'table',
+      title: 'Venir',
+      titleEn: 'venir = to come (from)',
+      titleNp: 'venir = आउनु (बाट)',
+      items: [
+        { fr: 'je viens', say: 'zhuh vyan', en: 'I come', np: 'म आउँछु' },
+        { fr: 'tu viens', say: 'tü vyan', en: 'you come', np: 'तिमी आउँछौ' },
+        { fr: 'il / elle vient', say: 'eel vyan', en: 'he / she comes', np: 'ऊ आउँछ' },
+        { fr: 'nous venons', say: 'noo vuh-nohn', en: 'we come', np: 'हामी आउँछौं' },
+        { fr: 'vous venez', say: 'voo vuh-nay', en: 'you come', np: 'तपाईं आउनुहुन्छ' },
+        { fr: 'ils / elles viennent', say: 'eel vyen', en: 'they come', np: 'उनीहरू आउँछन्' },
+        { fr: 'Je viens du Népal, de Katmandou.', say: 'zhuh vyan dü nay-pal duh kat-man-doo', en: 'I come from Nepal, from Kathmandu.', np: 'म नेपाल, काठमाडौंबाट आएको हुँ।' },
+      ],
+      rule: 'venir de + country: du Népal, du Canada (m.) · de France, d’Inde (f. or vowel) · des États-Unis (plural).',
+      ruleNp: 'venir de + देश: du Népal, du Canada (पुं.) · de France, d’Inde (स्त्री. वा स्वर) · des États-Unis (बहुवचन)।',
+    },
+    {
+      kind: 'compare',
+      title: 'Le futur proche',
+      titleEn: 'The near future: aller + verb',
+      titleNp: 'नजिकको भविष्य: aller + क्रिया',
+      intro: 'The easiest future in French, exactly like English "going to": je vais + infinitive. Use it for all your plans at A1.',
+      introNp: 'फ्रेन्चको सबैभन्दा सजिलो भविष्य, अंग्रेजी "going to" जस्तै: je vais + मूल क्रिया। A1 मा सबै योजनाका लागि प्रयोग गर्नुहोस्।',
+      rows: [
+        { fr: 'Je vais travailler demain.', en: "I'm going to work tomorrow.", np: 'म भोलि काम गर्नेछु।', note: 'aller (conjugated) + second verb in the infinitive.', noteNp: 'aller (रूपान्तरित) + दोस्रो क्रिया मूल रूपमा।' },
+        { fr: 'Nous allons visiter Québec.', en: "We're going to visit Quebec City.", np: 'हामी क्युबेक घुम्न जाँदैछौं।' },
+        { fr: 'Elle va passer le TEF en juin.', en: "She's going to take the TEF in June.", np: 'उनी जुनमा TEF दिँदैछिन्।' },
+        { fr: 'Je ne vais pas sortir ce soir.', en: "I'm not going to go out tonight.", np: 'म आज बेलुका बाहिर जाँदिनँ।', note: 'Negative: ne + aller + pas + infinitive.', noteNp: 'नकारात्मक: ne + aller + pas + मूल क्रिया।' },
+      ],
+    },
+    {
+      kind: 'quiz',
+      title: 'Quiz',
+      titleEn: 'aller, faire, venir',
+      titleNp: 'aller, faire, venir',
+      questions: [
+        { question: 'Nous ___ au cinéma samedi.', answer: 'allons', options: ['allons', 'vont', 'allez', 'vais'], why: 'nous allons.', whyNp: 'nous allons।' },
+        { question: 'Vous ___ du sport ?', answer: 'faites', options: ['faites', 'faisez', 'fait', 'font'], why: 'vous faites (irregular, never « faisez »).', whyNp: 'vous faites (अनियमित)।' },
+        { question: 'Il ___ froid aujourd’hui.', answer: 'fait', options: ['fait', 'est', 'a', 'va'], why: 'Weather: il fait froid.', whyNp: 'मौसम: il fait froid।' },
+        { question: 'Je viens ___ Népal.', answer: 'du', options: ['du', 'de', 'au', 'en'], why: 'le Népal is masculine: de + le = du.', whyNp: 'le Népal पुलिङ्ग: de + le = du।' },
+        { question: '"I am going to study" =', answer: 'Je vais étudier.', options: ['Je vais étudier.', 'Je vais étudie.', 'Je suis étudier.', 'Je va étudier.'], why: 'aller conjugated + infinitive.', whyNp: 'aller रूपान्तरित + मूल क्रिया।' },
+        { question: 'Ils ___ de France.', answer: 'viennent', options: ['viennent', 'venons', 'vient', 'venez'], why: 'ils viennent.', whyNp: 'ils viennent।' },
+        { question: 'Make it negative: Je vais sortir.', questionNp: 'नकारात्मक बनाउनुहोस्: Je vais sortir।', answer: 'Je ne vais pas sortir.', options: ['Je ne vais pas sortir.', 'Je vais ne pas sortir.', 'Je ne vais sortir pas.', 'Je vais pas ne sortir.'], why: 'ne … pas goes around aller.', whyNp: 'ne … pas ले aller लाई घेर्छ।' },
+      ],
+    },
+    {
+      kind: 'summary',
+      title: 'Résumé · Summary',
+      points: [
+        'aller: vais, vas, va, allons, allez, vont.',
+        'faire: fais, fais, fait, faisons, faites, font. Weather: il fait froid / chaud / beau.',
+        'venir: viens, viens, vient, venons, venez, viennent. Je viens du Népal.',
+        'Near future = aller + infinitive: Je vais travailler demain.',
+      ],
+      pointsNp: [
+        'aller: vais, vas, va, allons, allez, vont।',
+        'faire: fais, fais, fait, faisons, faites, font। मौसम: il fait froid / chaud / beau।',
+        'venir: viens, viens, vient, venons, venez, viennent। Je viens du Népal।',
+        'नजिकको भविष्य = aller + मूल क्रिया: Je vais travailler demain।',
+      ],
+    },
+  ],
+}
+
+export default lesson

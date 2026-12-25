@@ -1,14 +1,56 @@
-// French text-to-speech using the device's built-in voice (works offline).
+// French text-to-speech using the device's built-in voices (works offline).
+// Picks the best-sounding French voice automatically (neural / natural / enhanced voices first), and lets the
+// learner choose an accent (France or Canada) or one exact voice in Settings. The choice is kept on this device.
+
+export type Accent = 'auto' | 'fr-FR' | 'fr-CA'
+interface VoicePrefs {
+  accent: Accent
+  /** Exact voice name chosen by the learner ('' = best automatic) */
+  name: string
+}
+
+const KEY = 'fr-voice'
+let prefs: VoicePrefs = { accent: 'auto', name: '' }
+try {
+  const raw = localStorage.getItem(KEY)
+  if (raw) prefs = { ...prefs, ...JSON.parse(raw) }
+} catch {
+  /* private mode: keep defaults */
+}
 
 let voice: SpeechSynthesisVoice | null = null
+const listeners = new Set<() => void>()
+
+/** A function declaration (hoisted), because pickVoice() runs while this module is still loading. */
+export function speechSupported() {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window
+}
+/** Higher = better. Online neural voices sound far more natural than the old built-in ones. */
+function quality(v: SpeechSynthesisVoice) {
+  const n = v.name.toLowerCase()
+  let q = 0
+  if (/natural|neural|online|premium|enhanced|wavenet/.test(n)) q += 40
+  if (/google/.test(n)) q += 25
+  if (/microsoft/.test(n)) q += 10
+  if (/(amélie|amelie|thomas|audrey|aurélie|chantal|denise|henri|sylvie|antoine|jean|vivienne|remy|rémy)/.test(n)) q += 8
+  if (/compact|espeak/.test(n)) q -= 30
+  return q
+}
+
+export function frenchVoices(): SpeechSynthesisVoice[] {
+  if (!speechSupported()) return []
+  return speechSynthesis
+    .getVoices()
+    .filter((v) => v.lang.toLowerCase().startsWith('fr'))
+    .sort((a, b) => quality(b) - quality(a))
+}
 
 function pickVoice() {
-  if (!('speechSynthesis' in window)) return
-  const voices = speechSynthesis.getVoices()
-  voice =
-    voices.find((v) => v.lang === 'fr-FR') ??
-    voices.find((v) => v.lang.toLowerCase().startsWith('fr')) ??
-    null
+  const all = frenchVoices()
+  const named = prefs.name ? all.find((v) => v.name === prefs.name) : undefined
+  const accent = prefs.accent === 'auto' ? undefined : all.find((v) => v.lang.replace('_', '-') === prefs.accent)
+  voice = named ?? accent ?? all.find((v) => v.lang.replace('_', '-') === 'fr-FR') ?? all[0] ?? null
+  listeners.forEach((f) => f())
 }
 
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -16,19 +58,41 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   speechSynthesis.onvoiceschanged = pickVoice
 }
 
-export const speechSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window
 
 export const hasFrenchVoice = () => voice !== null
+export const currentVoice = () => voice
+export const voicePrefs = () => prefs
+
+export function setVoicePrefs(p: Partial<VoicePrefs>) {
+  prefs = { ...prefs, ...p }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(prefs))
+  } catch {
+    /* not saved: still used for this visit */
+  }
+  pickVoice()
+}
+
+/** Re-render when voices load or the learner changes the voice. */
+export function onVoicesChange(f: () => void) {
+  listeners.add(f)
+  return () => {
+    listeners.delete(f)
+  }
+}
 
 /** Speak French text. `slow` uses a slower rate. `onEnd` fires when finished. */
 export function speak(text: string, slow = false, onEnd?: () => void) {
   if (!speechSupported()) return
   speechSynthesis.cancel()
   const u = new SpeechSynthesisUtterance(text)
-  u.lang = 'fr-FR'
+  u.lang = voice?.lang ?? 'fr-FR'
   if (voice) u.voice = voice
   u.rate = slow ? 0.6 : 0.9
-  if (onEnd) u.onend = onEnd
+  if (onEnd) {
+    u.onend = onEnd
+    u.onerror = onEnd
+  }
   speechSynthesis.speak(u)
 }
 

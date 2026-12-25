@@ -6,10 +6,14 @@ import ExamPage from './pages/ExamPage'
 import LearnHome from './pages/LearnHome'
 import SyllabusPage from './pages/SyllabusPage'
 import FastTrackPage from './pages/FastTrackPage'
+import HowToLearnPage from './pages/HowToLearnPage'
+import LinksPage from './pages/LinksPage'
+import SoundLabPage from './pages/SoundLabPage'
 import LessonPage from './pages/LessonPage'
 import ToolsPage from './pages/ToolsPage'
 import ProgressPage from './pages/ProgressPage'
 import PracticePage from './pages/PracticePage'
+import ExamTrainerPage from './pages/ExamTrainerPage'
 import WordsPage from './pages/WordsPage'
 import ListsPage from './pages/ListsPage'
 import NotebookPage from './pages/NotebookPage'
@@ -29,11 +33,15 @@ export default function App() {
             <Route path="/learn" element={<LearnHome />} />
             <Route path="/learn/syllabus" element={<SyllabusPage />} />
             <Route path="/learn/fast-track" element={<FastTrackPage />} />
+            <Route path="/learn/method" element={<HowToLearnPage />} />
+            <Route path="/learn/links" element={<LinksPage />} />
             <Route path="/lesson/:id" element={<LessonPage />} />
             <Route path="/tools" element={<ToolsPage />} />
             <Route path="/tools/routine" element={<ToolsPage />} />
             <Route path="/tools/progress" element={<ProgressPage />} />
             <Route path="/practice" element={<PracticePage />} />
+            <Route path="/practice/exam" element={<ExamTrainerPage />} />
+            <Route path="/practice/sounds" element={<SoundLabPage />} />
             <Route path="/words" element={<WordsPage />} />
             <Route path="/lists" element={<ListsPage />} />
             <Route path="/lists/:id" element={<ListsPage />} />

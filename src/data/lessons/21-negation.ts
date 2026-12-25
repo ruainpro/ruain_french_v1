@@ -1,0 +1,126 @@
+// Essential grammar › Negation: ne … pas wraps the verb (n’ before a vowel), ne … jamais / plus / rien,
+// spoken French drops « ne », and « si » to say yes to a negative question.
+import type { Lesson } from '../../types'
+
+const lesson: Lesson = {
+  id: 'a1-negation',
+  number: 21,
+  title: 'La négation : ne … pas',
+  titleEn: 'Saying no: ne … pas',
+  titleNp: 'नकारात्मक: ne … pas',
+  level: 'A1',
+  activity: 'grammar',
+  cover: '🚫🥪🙅',
+  minutes: 20,
+  goals: [
+    'Ne … pas: make any sentence negative',
+    'N’ devant voyelle: say je n’aime pas, je n’ai pas',
+    'Jamais, plus, rien: say never, no more, nothing',
+    'Si: answer yes to a negative question',
+  ],
+  goalsNp: [
+    'जुनसुकै वाक्य नकारात्मक बनाउन',
+    'स्वरअघि je n’aime pas, je n’ai pas भन्न',
+    'कहिल्यै होइन, अब होइन, केही होइन भन्न',
+    'नकारात्मक प्रश्नमा "हो" भन्न: si',
+  ],
+  sections: [
+    {
+      kind: 'table',
+      title: 'Ne … pas',
+      titleEn: 'The sandwich: ne + verb + pas',
+      titleNp: 'स्यान्डविच: ne + क्रिया + pas',
+      intro: 'The verb is the filling, ne and pas are the bread. Before a vowel, ne → n’.',
+      introNp: 'क्रिया भित्रको भाग, ne र pas दुई टुक्रा रोटी। स्वरअघि ne → n’।',
+      simple: {
+        emoji: '🥪',
+        en: 'Nepali puts "not" INSIDE the verb with न- or -इन: गर्छु → गर्दिनँ, जान्छु → जाँदिनँ. French wraps the verb from outside: je travaille → je NE travaille PAS. Only the conjugated verb goes in the sandwich.',
+        np: 'नेपालीमा "होइन" क्रियाभित्रै न- वा -इन ले आउँछ: गर्छु → गर्दिनँ, जान्छु → जाँदिनँ। फ्रेन्चमा क्रियालाई बाहिरबाट घेरिन्छ: je travaille → je NE travaille PAS। रूपान्तरित क्रिया मात्र स्यान्डविचभित्र जान्छ।',
+      },
+      formula: ['ne', 'verb', 'pas'],
+      items: [
+        { fr: 'Je ne parle pas espagnol.', say: 'zhuh nuh parl pa zes-pa-nyol', en: "I don't speak Spanish.", np: 'म स्पेनिस बोल्दिनँ।' },
+        { fr: "Je n'aime pas le froid.", say: 'zhuh nem pa luh frwa', en: "I don't like the cold. (n' before a vowel)", np: 'मलाई जाडो मन पर्दैन। (स्वरअघि n’)' },
+        { fr: "Il n'est pas là.", say: 'eel nay pa la', en: "He isn't here.", np: 'ऊ यहाँ छैन।' },
+        { fr: "Nous n'avons pas de voiture.", say: 'noo na-vohn pa duh vwa-tür', en: "We don't have a car. (une → de)", np: 'हामीसँग कार छैन। (une → de)' },
+        { fr: 'Je ne vais pas travailler.', say: 'zhuh nuh vay pa tra-va-yay', en: "I'm not going to work. (ne pas around aller)", np: 'म काम गर्न जाँदिनँ। (aller वरिपरि ne pas)' },
+      ],
+      rule: 'Spoken French (especially in Québec) often drops ne: « Je sais pas », « C’est pas grave ». Understand it when you hear it, but WRITE ne … pas in the exam.',
+      ruleNp: 'बोलचालको फ्रेन्च (खासगरी क्युबेकमा) प्रायः ne छोड्छ: « Je sais pas », « C’est pas grave »। सुन्दा बुझ्नुहोस्, तर परीक्षामा ne … pas लेख्नुहोस्।',
+    },
+    {
+      kind: 'table',
+      title: 'Les autres négations',
+      titleEn: 'never, no more, nothing, nobody',
+      titleNp: 'कहिल्यै होइन, अब होइन, केही होइन, कोही होइन',
+      intro: 'Same sandwich: replace pas with another word.',
+      introNp: 'उही स्यान्डविच: pas को सट्टा अर्को शब्द राख्नुहोस्।',
+      items: [
+        { fr: 'Je ne fume jamais.', say: 'zhuh nuh füm zha-may', en: 'I never smoke. (ne … jamais)', np: 'म कहिल्यै चुरोट खाँदिनँ।' },
+        { fr: "Je n'habite plus à Pokhara.", say: 'zhuh na-beet plü za po-ka-ra', en: "I don't live in Pokhara anymore. (ne … plus)", np: 'म अब पोखरामा बस्दिनँ।' },
+        { fr: 'Je ne comprends rien.', say: 'zhuh nuh kohn-pron ryan', en: "I don't understand anything. (ne … rien)", np: 'मैले केही बुझिनँ।' },
+        { fr: 'Il ne connaît personne.', say: 'eel nuh ko-nay pehr-son', en: "He doesn't know anybody. (ne … personne)", np: 'उसले कसैलाई चिन्दैन।' },
+      ],
+      rule: 'Exam listening trap: « Je ne travaille plus le lundi » = I DON’T work on Mondays anymore. One small word (plus) changes the answer.',
+      ruleNp: 'सुनाइ जाल: « Je ne travaille plus le lundi » = म अब सोमबार काम गर्दिनँ। एउटा सानो शब्द (plus) ले उत्तर बदल्छ।',
+    },
+    {
+      kind: 'compare',
+      title: 'Oui, non, si',
+      titleEn: 'Yes to a negative question: si',
+      titleNp: 'नकारात्मक प्रश्नमा "हो": si',
+      intro: 'French has a special "yes" to contradict a negative question.',
+      introNp: 'नकारात्मक प्रश्नको खण्डन गर्न फ्रेन्चमा विशेष "हो" छ।',
+      rows: [
+        { fr: 'Tu parles français ? — Oui !', en: 'Do you speak French? — Yes!', np: 'तिमी फ्रेन्च बोल्छौ? — बोल्छु!' },
+        { fr: 'Tu ne parles pas français ? — Si !', en: "You don't speak French? — Yes, I do!", np: 'तिमी फ्रेन्च बोल्दैनौ? — बोल्छु त!', note: 'si = yes, after a NEGATIVE question. Nepali does the same with « त »: बोल्छु त!', noteNp: 'si = हो, नकारात्मक प्रश्नपछि। नेपालीमा « त » ले यही गर्छ: बोल्छु त!' },
+        { fr: 'Tu ne parles pas français ? — Non.', en: "You don't speak French? — No (I don't).", np: 'तिमी फ्रेन्च बोल्दैनौ? — बोल्दिनँ।' },
+      ],
+    },
+    {
+      kind: 'parse',
+      title: 'La négation dans la phrase',
+      titleEn: 'Find the negation',
+      titleNp: 'नकारात्मक शब्द पत्ता लगाउनुहोस्',
+      sentences: [
+        { words: [['Je', 'pronoun'], ['ne', 'neg'], ['mange', 'verb'], ['pas', 'neg'], ['de', 'article'], ['viande.', 'noun']], en: "I don't eat meat.", np: 'म मासु खाँदिनँ।' },
+        { words: [['Elle', 'pronoun'], ["n'", 'neg'], ['habite', 'verb'], ['plus', 'neg'], ['ici.', 'adv']], en: "She doesn't live here anymore.", np: 'उनी अब यहाँ बस्दिनन्।' },
+        { words: [['Nous', 'pronoun'], ['ne', 'neg'], ['regardons', 'verb'], ['jamais', 'neg'], ['la', 'article'], ['télé.', 'noun']], en: 'We never watch TV.', np: 'हामी कहिल्यै टिभी हेर्दैनौं।' },
+      ],
+    },
+    {
+      kind: 'quiz',
+      title: 'Quiz',
+      titleEn: 'Make it negative',
+      titleNp: 'नकारात्मक बनाउनुहोस्',
+      questions: [
+        { question: 'Je travaille le dimanche. → negative', questionNp: 'Je travaille le dimanche. → नकारात्मक', answer: 'Je ne travaille pas le dimanche.', options: ['Je ne travaille pas le dimanche.', 'Je travaille ne pas le dimanche.', 'Je pas travaille le dimanche.', 'Je ne pas travaille le dimanche.'], why: 'ne + verb + pas.', whyNp: 'ne + क्रिया + pas।' },
+        { question: "J'aime le café. → negative", questionNp: "J'aime le café. → नकारात्मक", answer: "Je n'aime pas le café.", options: ["Je n'aime pas le café.", 'Je ne aime pas le café.', "Je n'aime le café pas.", "J'aime pas ne le café."], why: 'ne → n’ before a vowel.', whyNp: 'स्वरअघि ne → n’।' },
+        { question: "J'ai un chien. → negative", questionNp: "J'ai un chien. → नकारात्मक", answer: "Je n'ai pas de chien.", options: ["Je n'ai pas de chien.", "Je n'ai pas un chien.", "Je n'ai pas le chien.", 'Je ne ai pas de chien.'], why: 'un → de after a negative.', whyNp: 'नकारात्मकपछि un → de।' },
+        { question: '« Je ne fume jamais » means…', questionNp: '« Je ne fume jamais » को अर्थ…', answer: 'I never smoke.', options: ['I never smoke.', "I don't smoke anymore.", 'I smoke a lot.', 'I smoke sometimes.'], why: 'ne … jamais = never.', whyNp: 'ne … jamais = कहिल्यै होइन।' },
+        { question: '« Tu n’as pas faim ? » You ARE hungry. You answer…', questionNp: '« Tu n’as pas faim ? » तपाईंलाई भोक लागेको छ। जवाफ…', answer: 'Si !', options: ['Si !', 'Oui !', 'Non !', 'Pas !'], why: 'Yes to a negative question = si.', whyNp: 'नकारात्मक प्रश्नमा हो = si।' },
+        { question: 'Listen. Does she still work here?', questionNp: 'सुन्नुहोस्। उनी अझै यहाँ काम गर्छिन्?', listen: 'Elle ne travaille plus ici.', answer: 'No, not anymore', options: ['No, not anymore', 'Yes, every day', 'Yes, sometimes', 'She never worked here'], why: 'ne … plus = not anymore.', whyNp: 'ne … plus = अब होइन।' },
+      ],
+    },
+    {
+      kind: 'summary',
+      title: 'Résumé · Summary',
+      points: [
+        'ne + verb + pas (n’ before a vowel): je n’aime pas.',
+        'ne … jamais (never), ne … plus (not anymore), ne … rien (nothing), ne … personne (nobody).',
+        'un / une / des / du → de after a negative: pas de voiture.',
+        'Near future: ne + aller + pas + infinitive.',
+        'Yes to a negative question = si. Spoken French drops ne; write it in the exam.',
+      ],
+      pointsNp: [
+        'ne + क्रिया + pas (स्वरअघि n’): je n’aime pas।',
+        'ne … jamais (कहिल्यै होइन), ne … plus (अब होइन), ne … rien (केही होइन), ne … personne (कोही होइन)।',
+        'नकारात्मकपछि un / une / des / du → de: pas de voiture।',
+        'नजिकको भविष्य: ne + aller + pas + मूल क्रिया।',
+        'नकारात्मक प्रश्नमा हो = si। बोलचालमा ne छुट्छ; परीक्षामा लेख्नुहोस्।',
+      ],
+    },
+  ],
+}
+
+export default lesson

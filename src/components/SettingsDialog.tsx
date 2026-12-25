@@ -1,7 +1,49 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { download, useStore, type Prefs, type Theme, type UiLang } from '../lib/store'
-import { T, useT, type Key } from '../lib/i18n'
+import { Bi, T, useT, type Key } from '../lib/i18n'
+import { currentVoice, frenchVoices, onVoicesChange, setVoicePrefs, speak, voicePrefs, type Accent } from '../lib/speech'
 import Icon from './Icon'
+
+/** Accent (France / Canada) and exact voice. Neural "Natural" / "Google" voices are listed first. */
+function VoicePicker() {
+  const [, bump] = useState(0)
+  useEffect(() => onVoicesChange(() => bump((n) => n + 1)), [])
+  const p = voicePrefs()
+  const voices = frenchVoices()
+  const cur = currentVoice()
+  return (
+    <div className="mt-3 space-y-2">
+      <Segmented<Accent>
+        value={p.accent}
+        onChange={(accent) => setVoicePrefs({ accent, name: '' })}
+        options={[
+          { v: 'auto', label: <Bi en="Best" np="उत्तम" /> },
+          { v: 'fr-FR', label: '🇫🇷 France' },
+          { v: 'fr-CA', label: '🇨🇦 Canada' },
+        ]}
+      />
+      {voices.length > 0 ? (
+        <select
+          value={p.name}
+          onChange={(e) => setVoicePrefs({ name: e.target.value })}
+          aria-label="French voice"
+          className="w-full rounded-xl border border-fr-line bg-surface px-3 py-2 text-sm"
+        >
+          <option value="">Automatic: {cur ? `${cur.name} (${cur.lang})` : '…'}</option>
+          {voices.map((v) => <option key={v.name} value={v.name}>{v.name} ({v.lang})</option>)}
+        </select>
+      ) : (
+        <p className="text-xs text-fr-red"><Bi en="No French voice found on this device. Install one in your system settings (Language → French → Speech)." np="यो उपकरणमा फ्रेन्च आवाज भेटिएन। सिस्टम सेटिङमा (Language → French → Speech) स्थापना गर्नुहोस्।" /></p>
+      )}
+      {p.accent === 'fr-CA' && cur && !cur.lang.replace('_', '-').startsWith('fr-CA') && (
+        <p className="text-xs text-fr-mute"><Bi en="No Canadian voice on this device, so a France voice is used." np="यो उपकरणमा क्यानडाली आवाज छैन, त्यसैले फ्रान्सको आवाज प्रयोग हुन्छ।" /></p>
+      )}
+      <button onClick={() => speak('Bonjour ! Je m’appelle Sita. J’habite à Montréal, et vous ?')} className="btn w-full justify-center bg-fr-soft text-sm hover:bg-fr-blue hover:text-white">
+        🔊 <Bi en="Test this voice" np="यो आवाज जाँच्नुहोस्" />
+      </button>
+    </div>
+  )
+}
 
 function Segmented<V extends string>({ value, options, onChange }: { value: V; options: { v: V; label: ReactNode }[]; onChange: (v: V) => void }) {
   return (
@@ -102,6 +144,7 @@ export default function SettingsDialog({ open, onClose }: { open: boolean; onClo
           <div className="rounded-2xl border border-fr-line bg-surface px-4">
             <Toggle k="slow" label="slowVoice" />
           </div>
+          <VoicePicker />
           <p className="mt-2 text-xs text-fr-mute"><T k="voiceHelp" /></p>
         </section>
 

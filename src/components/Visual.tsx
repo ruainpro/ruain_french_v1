@@ -130,19 +130,21 @@ export function linkSound(w: string, next?: string): string | null {
 /** Draw liaison: "deux euros" → deu[x]‿ᶻeuros: the linking letter in red, the arc, and the sound it makes. */
 export function LiaisonText({ fr }: { fr: string }) {
   const words = fr.split(' ')
+  // Room above the line for the sound badge, so it is never cut off or pushed into the row above.
   return (
-    <span className={fr.length <= 26 ? 'whitespace-nowrap' : undefined}>
+    <span className="inline-block pt-[0.95em] leading-snug">
       {words.map((w, i) => {
         const sound = linkSound(w, words[i + 1])
         if (!sound) return <span key={i}>{w}{i < words.length - 1 ? ' ' : ''}</span>
         return (
-          <span key={i}>
+          // A linked pair never breaks across lines; other words may wrap on small screens.
+          <span key={i} className="whitespace-nowrap">
             {w.slice(0, -1)}
-            <span className="text-fr-red">{w.slice(-1)}</span>
-            <span className="relative mx-px inline-block w-[0.9em]" title={`sounds like ${sound}`}>
-              <span className="absolute -top-[0.55em] left-1/2 -translate-x-1/2 text-[0.6em] font-bold leading-none text-fr-red">{sound}</span>
-              <svg viewBox="0 0 20 10" className="inline-block h-[0.45em] w-[0.9em] translate-y-[0.3em] text-fr-red" aria-hidden="true">
-                <path d="M1 1 Q10 12 19 1" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <span className="font-bold text-fr-red underline decoration-2 underline-offset-2">{w.slice(-1)}</span>
+            <span className="relative inline-block w-[1.2em] text-center align-baseline" aria-label={`links with a ${sound} sound`} title={`sounds like "${sound}"`}>
+              <span className="absolute bottom-[1.05em] left-1/2 -translate-x-1/2 rounded bg-fr-red px-1 text-[0.72em] font-bold leading-[1.25] text-white shadow-sm">{sound}</span>
+              <svg viewBox="0 0 24 10" className="inline-block h-[0.5em] w-[1.2em] translate-y-[0.25em] text-fr-red" aria-hidden="true">
+                <path d="M2 1 Q12 13 22 1" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
             </span>
           </span>

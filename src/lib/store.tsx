@@ -34,6 +34,20 @@ export interface Progress {
   skills: Record<string, { ok: number; total: number }>
   /** Syllabus items the learner ticked as done */
   syllabus: string[]
+  /** TEF / TCF simulator results, newest last */
+  mocks: MockResult[]
+}
+
+/** One finished section in the exam simulator. */
+export interface MockResult {
+  at: number
+  test: 'tcf' | 'tef'
+  skill: 'listening' | 'reading' | 'writing' | 'speaking'
+  /** Exam conditions (true) or training mode */
+  exam: boolean
+  /** % for listening / reading, mark out of 20 for writing / speaking */
+  score: number
+  nclc: number
 }
 
 export type ResourceKind = 'video' | 'article' | 'audio' | 'exercise' | 'book' | 'other'
@@ -123,7 +137,7 @@ const defaultPrefs: Prefs = {
   showEn: true,
   showNp: true,
 }
-const defaultProgress: Progress = { best: legacy('best', {}), done: {}, days: [], practice: {}, memo: {}, mistakes: {}, known: [], skills: {}, syllabus: [] }
+const defaultProgress: Progress = { best: legacy('best', {}), done: {}, days: [], practice: {}, memo: {}, mistakes: {}, known: [], skills: {}, syllabus: [], mocks: [] }
 
 export const today = () => {
   const d = new Date()
@@ -174,6 +188,7 @@ interface Store {
   toggleKnown: (fr: string) => void
   recordSkill: (skill: string, correct: boolean) => void
   toggleSyllabus: (id: string) => void
+  addMock: (r: Omit<MockResult, 'at'>) => void
   resources: Resource[]
   addResource: (r: Omit<Resource, 'id' | 'createdAt' | 'done'>) => Resource
   updateResource: (id: string, patch: Partial<Resource>) => void
@@ -294,6 +309,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return { ...p, syllabus: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] }
     })
   }, [])
+  const addMock = useCallback((r: Omit<MockResult, 'at'>) => {
+    setProgress((p) => touchDay({ ...p, mocks: [...(p.mocks ?? []), { ...r, at: Date.now() }].slice(-100) }))
+  }, [])
   const toggleKnown = useCallback((fr: string) => {
     setProgress((p) => {
       const known = p.known ?? []
@@ -323,7 +341,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (Array.isArray(data.resources)) setResources(data.resources)
   }, [])
   const resetAll = useCallback(() => {
-    setProgress({ best: {}, done: {}, days: [], practice: {}, memo: {}, mistakes: {}, known: [], skills: {}, syllabus: [] })
+    setProgress({ best: {}, done: {}, days: [], practice: {}, memo: {}, mistakes: {}, known: [], skills: {}, syllabus: [], mocks: [] })
     setNotes([])
     setWords([])
     setResources([])
@@ -333,7 +351,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     prefs, setPref, progress, markDone, saveScore, setLast,
     notes, addNote, updateNote, deleteNote,
     words, isSaved, toggleWord, reviewWord, removeWord,
-    savePractice, markMemo, recordAnswer, toggleKnown, recordSkill, toggleSyllabus,
+    savePractice, markMemo, recordAnswer, toggleKnown, recordSkill, toggleSyllabus, addMock,
     resources, addResource, updateResource, deleteResource,
     exportAll, importAll, resetAll,
   }

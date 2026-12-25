@@ -36,7 +36,7 @@ const lesson: Lesson = {
       items: [
         { title: '1 · Letter names', text: 'Each letter has a French name (A = "a", E = "uh", I = "ee"). You need them to spell your name, email and street.', np: 'हरेक अक्षरको फ्रेन्च नाम छ (A = "आ", E = "उ", I = "ई")। नाम, इमेल र सडक हिज्जे गर्न चाहिन्छ।' },
         { title: '2 · Letter groups', text: 'Two or three letters often make ONE sound: ou = "oo", oi = "wa", eau = "oh", ch = "sh".', np: 'दुई-तीन अक्षरले प्रायः एउटै आवाज बनाउँछन्: ou = "ऊ", oi = "वा", eau = "ओ", ch = "श"।' },
-        { title: '3 · Nasal sounds', text: 'a vowel + n or m often goes through the nose: an, on, in, un. In Nepali letters: चन्द्रबिन्दु (ँ).', np: 'स्वर + n वा m प्रायः नाकबाट बोलिन्छ: an, on, in, un। नेपाली अक्षरमा: चन्द्रबिन्दु (ँ)।' },
+        { title: '3 · Nasal sounds', text: 'a vowel + n or m often goes through the nose: an, on, in, un. In Nepali letters: चन्द्रबिन्दु (◌ँ).', np: 'स्वर + n वा m प्रायः नाकबाट बोलिन्छ: an, on, in, un। नेपाली अक्षरमा: चन्द्रबिन्दु (◌ँ)।' },
         { title: '4 · Silent letters', text: 'Most final consonants are silent (petit = "puh-tee"), and a final e is silent. A silent letter can wake up before a vowel: that is liaison (next chapter).', np: 'धेरै अन्तिम व्यञ्जन बोलिँदैनन् (petit = "पुती"), अन्तिम e पनि बोलिँदैन। स्वर अगाडि नबोलिने अक्षर ब्यूँझन सक्छ: त्यो liaison हो (अर्को अध्याय)।' },
       ],
     },
@@ -140,13 +140,13 @@ const lesson: Lesson = {
     {
       kind: 'table',
       title: 'Les sons nasaux',
-      titleEn: 'Nasal sounds: through the nose (ँ)',
-      titleNp: 'नाके आवाज: नाकबाट (ँ)',
+      titleEn: 'Nasal sounds: through the nose (◌ँ)',
+      titleNp: 'नाके आवाज: नाकबाट (◌ँ)',
       intro: 'Vowel + n / m at the end of a syllable = nasal. Do NOT pronounce the n. Pinch your nose: if the sound changes, you are doing it right.',
       simple: {
         emoji: '👃',
-        en: 'There are only 3 main nasal sounds: "on" (bon, nom), "an/en" (enfant, temps) and "in/ain/un" (vin, pain, un). In Nepali letters they are all written with ँ: बोँ, आँफाँ, भाँ.',
-        np: 'मुख्य नाके आवाज ३ वटा मात्र: "on" (bon, nom), "an/en" (enfant, temps) र "in/ain/un" (vin, pain, un)। नेपाली अक्षरमा सबै ँ ले लेखिन्छ: बोँ, आँफाँ, भाँ।',
+        en: 'There are only 3 main nasal sounds: "on" (bon, nom), "an/en" (enfant, temps) and "in/ain/un" (vin, pain, un). In Nepali letters they are all written with ◌ँ: बोँ, आँफाँ, भाँ.',
+        np: 'मुख्य नाके आवाज ३ वटा मात्र: "on" (bon, nom), "an/en" (enfant, temps) र "in/ain/un" (vin, pain, un)। नेपाली अक्षरमा सबै ◌ँ ले लेखिन्छ: बोँ, आँफाँ, भाँ।',
       },
       rule: 'If a vowel follows the n (bonne, une, année), it is NOT nasal: the n is said normally. bon = "bohn" (nasal), bonne = "bun" (normal n).',
       items: [
@@ -215,7 +215,7 @@ const lesson: Lesson = {
       points: [
         'E = "uh", I = "ee", G = "zhay", J = "zhee", U = "ü". Spell your name daily.',
         'Read letter GROUPS: ou = oo, oi = wa, eau = oh, ai = eh, eu = uh, ch = sh, gn = ny, qu = k.',
-        'Nasal (ँ): on, an/en, in/ain/un. Not nasal when a vowel follows (bonne).',
+        'Nasal (◌ँ): on, an/en, in/ain/un. Not nasal when a vowel follows (bonne).',
         'CaReFuL: final c, r, f, l are said; other final consonants and final e are silent.',
         'Silent final letters wake up before a vowel: liaison (next chapter).',
       ],

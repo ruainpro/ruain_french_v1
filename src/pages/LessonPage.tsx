@@ -13,6 +13,7 @@ import { BT, DocPage, DocTitle, Example, ExLine, FrTag, H2, LT, Note, PrevNext }
 import { npOf } from '../data/np'
 import VocabTable from '../components/VocabTable'
 import TrySection from '../components/TrySection'
+import FillExercise from '../components/FillExercise'
 import Quiz from '../components/Quiz'
 import NotesPanel, { type PanelTab } from '../components/NotesPanel'
 import { ResourceCard } from '../components/Resources'
@@ -21,6 +22,7 @@ import NumberExplorer from '../components/NumberExplorer'
 import NumberChart from '../components/NumberChart'
 import SortGame from '../components/SortGame'
 import StudyPlan from '../components/StudyPlan'
+import { CompareView, ParseView } from '../components/Grammar'
 import Icon from '../components/Icon'
 
 function SectionBody({ s, i, lesson, onDone }: { s: Section; i: number; lesson: Lesson; onDone: () => void }) {
@@ -39,7 +41,7 @@ function SectionBody({ s, i, lesson, onDone }: { s: Section; i: number; lesson: 
         <>
           {s.formula && <Example title={<Bi en="Pattern" np="ढाँचा" />}><FormulaBlocks formula={s.formula} /></Example>}
           <VocabTable items={s.items} lessonId={lesson.id} liaison={s.liaison} />
-          {s.rule && <Note label={<T k="rule" />}><LT en={s.rule} /></Note>}
+          {s.rule && <Note label={<T k="rule" />}><LT en={s.rule} np={s.ruleNp} /></Note>}
           <TrySection lessonId={lesson.id} section={i} title={title} />
         </>
       )
@@ -70,6 +72,10 @@ function SectionBody({ s, i, lesson, onDone }: { s: Section; i: number; lesson: 
           <TrySection lessonId={lesson.id} section={i} title={title} dialogue />
         </>
       )
+    case 'parse':
+      return <ParseView sentences={s.sentences} onDone={onDone} />
+    case 'compare':
+      return <CompareView rows={s.rows} onDone={onDone} />
     case 'plan':
       return <StudyPlan steps={s.steps} rules={s.rules} />
     case 'sort':
@@ -83,7 +89,7 @@ function SectionBody({ s, i, lesson, onDone }: { s: Section; i: number; lesson: 
     case 'summary':
       return (
         <Note tone="done" label={<T k="keyPoints" />}>
-          <ul className="list-disc space-y-1.5 pl-5">{s.points.map((p) => <li key={p}><LT en={p} /></li>)}</ul>
+          <ul className="list-disc space-y-1.5 pl-5">{s.points.map((p, k) => <li key={p}><LT en={p} np={s.pointsNp?.[k]} /></li>)}</ul>
         </Note>
       )
   }
@@ -169,9 +175,9 @@ export default function LessonPage() {
         <div className="eyebrow mb-1.5"><T k="onThisPage" /></div>
         <ol className="grid gap-x-6 gap-y-1 text-[15px] sm:grid-cols-2">
           {lesson.sections.map((s, i) => (
-            <li key={s.title} className="flex items-center gap-2">
-              <span className={`grid size-4 shrink-0 place-items-center rounded-full text-[10px] ${done.has(i) ? 'bg-green-600 text-white' : 'bg-fr-line text-transparent'}`}><Icon name="check" className="size-2.5" /></span>
-              <a href={`#s-${i}`} onClick={(e) => { e.preventDefault(); document.getElementById(`s-${i}`)?.scrollIntoView({ behavior: 'smooth' }) }} className="truncate text-fr-link hover:underline">
+            <li key={s.title} className="flex min-w-0 items-start gap-2">
+              <span className={`mt-1 grid size-4 shrink-0 place-items-center rounded-full text-[10px] ${done.has(i) ? 'bg-green-600 text-white' : 'bg-fr-line text-transparent'}`}><Icon name="check" className="size-2.5" /></span>
+              <a href={`#s-${i}`} onClick={(e) => { e.preventDefault(); document.getElementById(`s-${i}`)?.scrollIntoView({ behavior: 'smooth' }) }} className="min-w-0 leading-snug text-fr-link hover:underline">
                 {i + 1}. <Bi en={sectionTitle(s).en} np={sectionTitle(s).np} />
               </a>
             </li>
@@ -186,7 +192,7 @@ export default function LessonPage() {
           <section key={s.title} aria-labelledby={`s-${i}`}>
             <H2 id={`s-${i}`} t={s.kind === 'quiz' ? { en: `Exercise: ${t.en}`, np: `अभ्यास: ${t.np}` } : t} />
             {t.fr && <FrTag text={t.fr} />}
-            {s.intro && <p className="my-3 text-[16px] leading-7"><LT en={s.intro} /></p>}
+            {s.intro && <p className="my-3 text-[16px] leading-7"><LT en={s.intro} np={s.introNp} /></p>}
             {s.simple && (
               <Note label={<>{s.simple.emoji ?? '🧠'} <T k="inSimpleWords" /></>}>
                 <BT t={s.simple} />
@@ -202,6 +208,8 @@ export default function LessonPage() {
           </section>
         )
       })}
+
+      <FillExercise key={lesson.id} lesson={lesson} />
 
       <hr className="my-8 border-fr-line" />
       {complete ? (

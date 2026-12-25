@@ -13,7 +13,23 @@ import l08 from './08-animaux'
 import l09 from './09-animaux-liste'
 import l10 from './10-alphabet'
 import l11 from './11-liaison'
+import l12 from './12-grammaire-carte'
+import l13 from './13-pronoms-sujets'
+import l14 from './14-etre-avoir'
+import l15 from './15-noms-genre'
+import l16 from './16-articles'
+import l17 from './17-verbes-er'
+import l18 from './18-aller-faire'
+import l19 from './19-adjectifs'
+import l20 from './20-possessifs'
+import l21 from './21-negation'
+import l22 from './22-questions'
+import l23 from './23-prepositions'
+import l24 from './24-petits-mots'
+import l25 from './25-relatifs'
+import l26 from './26-sons-nepalais'
+import l27 from './27-francais-parle'
 
-export const lessons: Lesson[] = [l00, l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11]
+export const lessons: Lesson[] = [l00, l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20, l21, l22, l23, l24, l25, l26, l27]
 
 export const getLesson = (id: string) => lessons.find((l) => l.id === id)

@@ -343,7 +343,7 @@ function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { p
     spell: { k: 'chooseFrench', body: it && <>{hasPicture(it) && !it.sentence && <div className="mb-3"><EntryPicture e={it} size="md" /></div>}<Meaning it={it} className="block text-2xl font-semibold" /></> },
     speak: { k: 'sayThis', body: it && <><Meaning it={it} className="block text-xl font-semibold" /><div className="mt-3 font-display text-3xl font-bold text-fr-link">{it.fr}</div>{(prefs.showSay || prefs.showDev) && <div className="mt-1 text-fr-mute">{prefs.showSay && it.say}{prefs.showDev && <span className="font-np">{prefs.showSay && it.say ? ' · ' : ''}{entryDev(it)}</span>}</div>}<div className="mt-3 flex justify-center"><SpeakButton text={it.fr} /></div></> },
     build: { k: 'buildSentence', body: it && <Meaning it={it} className="block text-xl font-semibold" /> },
-    given: { k: 'question', body: q.given && <><div className="font-display text-2xl font-semibold"><LT en={q.given.question} /></div>{q.given.listen && <div className="mt-4"><ListenButtons text={q.given.listen} /></div>}</> },
+    given: { k: 'question', body: q.given && <><div className="font-display text-2xl font-semibold"><LT en={q.given.question} np={q.given.questionNp} /></div>{q.given.listen && <div className="mt-4"><ListenButtons text={q.given.listen} /></div>}</> },
   }
   const p = prompt[q.type]
 
@@ -372,10 +372,12 @@ function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { p
         {/* Multiple choice */}
         {q.options && (
           <div className="grid gap-2.5 sm:grid-cols-2">
-            {q.options.map((o) => {
+            {!answered && <Keys n={q.options.length} onPick={(n) => choose(q.options![n].key)} />}
+            {q.options.map((o, n) => {
               const state = !answered ? 'border-fr-line hover:border-fr-blue/50' : o.key === q.answer ? 'border-green-600 bg-green-50 dark:bg-green-500/15' : o.key === picked ? 'border-fr-red bg-red-50 dark:bg-red-500/15' : 'border-fr-line opacity-50'
               return (
-                <button key={o.key} onClick={() => choose(o.key)} className={`min-h-14 rounded-xl border-2 bg-surface px-3 py-2 text-lg font-semibold ${state}`}>
+                <button key={o.key} onClick={() => choose(o.key)} className={`relative min-h-14 rounded-xl border-2 bg-surface px-3 py-2 text-lg font-semibold ${state}`}>
+                  <span className="absolute left-2 top-1.5 hidden text-[10px] font-bold text-fr-mute sm:block" aria-hidden="true">{n + 1}</span>
                   {q.type === 'meaning' && o.item ? <Meaning it={o.item} className="text-base" /> : q.given ? <LT en={o.key} /> : o.key}
                 </button>
               )
@@ -482,6 +484,7 @@ function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { p
               </div>
             )}
             {it && <MemoLine e={it} className="mt-2" />}
+            {q.given?.why && <div className="mt-2 text-sm">💡 <LT en={q.given.why} np={q.given.whyNp} /></div>}
             <button onClick={next} autoFocus className="mt-3 min-h-12 w-full rounded-xl bg-fr-blue font-semibold text-white">
               <T k="next" /> ›
             </button>
@@ -490,6 +493,23 @@ function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { p
       </div>
     </Shell>
   )
+}
+
+/** Keys 1–4 pick an answer (ignored while typing in a field). */
+function Keys({ n, onPick }: { n: number; onPick: (i: number) => void }) {
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.metaKey || e.ctrlKey || e.altKey) return
+      const i = '123456'.indexOf(e.key)
+      if (i >= 0 && i < n) {
+        e.preventDefault()
+        onPick(i)
+      }
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  })
+  return null
 }
 
 function ListenButtons({ text }: { text: string }) {

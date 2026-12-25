@@ -67,6 +67,11 @@ export interface DialogueLine {
 
 export interface QuizQuestion {
   question: string
+  /** Nepali for the question (otherwise looked up in data/np.ts) */
+  questionNp?: string
+  /** Short explanation shown after answering */
+  why?: string
+  whyNp?: string
   /** If set, a ▶ button plays this French text */
   listen?: string
   answer: string
@@ -80,18 +85,42 @@ interface SectionBase {
   titleEn?: string
   titleNp?: string
   intro?: string
+  introNp?: string
   simple?: Simple
+}
+
+/** Parts of speech used to colour grammar sentences. */
+export type Pos = 'noun' | 'pronoun' | 'verb' | 'adj' | 'article' | 'det' | 'adv' | 'prep' | 'conj' | 'neg' | 'rel' | 'q' | 'num'
+
+/** A French sentence with every word tagged: ['Je', 'pronoun'], ['mange', 'verb']… */
+export interface ParsedSentence {
+  words: [string, Pos][]
+  en: string
+  np: string
+}
+
+/** One line of a French | English | Nepali comparison */
+export interface CompareRow {
+  fr: string
+  en: string
+  np: string
+  note?: string
+  noteNp?: string
 }
 
 export type Section = SectionBase &
   (
     | { kind: 'cards'; items: Entry[] }
     /** `formula` parts are split on " + "; write slots in brackets: "J'ai + [number] + [thing]". `liaison` draws the sound links. */
-    | { kind: 'table'; formula?: string[]; rule?: string; liaison?: boolean; items: Entry[] }
+    | { kind: 'table'; formula?: string[]; rule?: string; ruleNp?: string; liaison?: boolean; items: Entry[] }
+    /** Colour-coded sentences: every word labelled noun, verb, adjective… with a "find the …" game */
+    | { kind: 'parse'; sentences: ParsedSentence[] }
+    /** The same idea in French, English and Nepali, side by side */
+    | { kind: 'compare'; rows: CompareRow[] }
     | { kind: 'tips'; items: Tip[] }
     | { kind: 'dialogue'; lines: DialogueLine[] }
     | { kind: 'quiz'; questions: QuizQuestion[] }
-    | { kind: 'summary'; points: string[] }
+    | { kind: 'summary'; points: string[]; pointsNp?: string[] }
     /** Step-by-step study plan shown as a straight timeline, plus golden rules */
     | { kind: 'plan'; steps: PlanStep[]; rules?: { en: string; np: string }[] }
     /** Sorting game: tap each item, then the group it belongs to */

@@ -1,0 +1,133 @@
+// Essential grammar › Prepositions of place (dans, sur, sous, devant, à côté de…) mapped to Nepali postpositions
+// (भित्र, माथि, मुनि, अगाडि, छेउमा), cities and countries (à, au, en, aux), and « il y a » (there is / are).
+import type { Lesson } from '../../types'
+
+const lesson: Lesson = {
+  id: 'a1-prepositions',
+  number: 23,
+  title: 'Les prépositions et « il y a »',
+  titleEn: 'Where? Prepositions of place and « il y a »',
+  titleNp: 'कहाँ? स्थान बताउने शब्द र « il y a »',
+  level: 'A1',
+  activity: 'grammar',
+  cover: '📍📦🗺️',
+  minutes: 25,
+  goals: [
+    'Les prépositions: say in, on, under, next to, between…',
+    'Avant ou après: put the preposition BEFORE the noun (Nepali puts it after)',
+    'Villes et pays: say à Toronto, au Canada, en France',
+    'Il y a: say there is / there are (and there isn’t)',
+  ],
+  goalsNp: [
+    'भित्र, माथि, मुनि, छेउमा, बीचमा… भन्न',
+    'नामयोगी नामअघि राख्न (नेपालीमा पछि)',
+    'à Toronto, au Canada, en France भन्न',
+    'छ / छन् (र छैन) भन्न: il y a',
+  ],
+  sections: [
+    {
+      kind: 'table',
+      title: 'Les prépositions de lieu',
+      titleEn: 'Prepositions of place',
+      titleNp: 'स्थान बताउने शब्द',
+      intro: 'Nepali puts these AFTER the noun (टेबलमाथि). French puts them BEFORE (sur la table). Read the Nepali, then flip it.',
+      introNp: 'नेपालीमा यी नामपछि आउँछन् (टेबलमाथि)। फ्रेन्चमा अगाडि (sur la table)। नेपाली पढ्नुहोस्, अनि उल्टाउनुहोस्।',
+      simple: {
+        emoji: '🔄',
+        en: 'Same meaning, mirror order: घरभित्र = dans la maison (in the house). टेबलमुनि = sous la table. Many French prepositions end with « de »: à côté de, près de, loin de, en face de. de + le = du: à côté du parc.',
+        np: 'अर्थ उही, क्रम ऐनाझैं उल्टो: घरभित्र = dans la maison। टेबलमुनि = sous la table। धेरै फ्रेन्च नामयोगी « de » मा अन्त्य हुन्छन्: à côté de, près de, loin de, en face de। de + le = du: à côté du parc।',
+      },
+      formula: ['preposition', 'le / la', 'noun'],
+      items: [
+        { fr: 'dans la boîte', say: 'don la bwat', en: 'in / inside the box', np: 'बाकसभित्र', emoji: '📦' },
+        { fr: 'sur la table', say: 'sür la tabl', en: 'on the table', np: 'टेबलमाथि', emoji: '🔝' },
+        { fr: 'sous le lit', say: 'soo luh lee', en: 'under the bed', np: 'खाटमुनि', emoji: '🛏️' },
+        { fr: 'devant la gare', say: 'duh-von la gar', en: 'in front of the station', np: 'स्टेसनअगाडि', emoji: '🚉' },
+        { fr: "derrière l'école", say: 'deh-ryair lay-kol', en: 'behind the school', np: 'विद्यालयपछाडि', emoji: '🏫' },
+        { fr: 'à côté de la banque', say: 'a ko-tay duh la bonk', en: 'next to the bank', np: 'बैंकको छेउमा', emoji: '🏦' },
+        { fr: 'entre le café et la pharmacie', say: 'ontr luh ka-fay ay la far-ma-see', en: 'between the café and the pharmacy', np: 'क्याफे र फार्मेसीबीचमा', emoji: '↔️' },
+        { fr: 'en face du parc', say: 'on fas dü park', en: 'opposite the park', np: 'पार्कको सामुन्ने', emoji: '🌳' },
+        { fr: 'près de chez moi', say: 'pray duh shay mwa', en: 'near my place', np: 'मेरो घर नजिक', emoji: '📍' },
+        { fr: 'loin du centre-ville', say: 'lwan dü sontr-veel', en: 'far from downtown', np: 'सहरको केन्द्रबाट टाढा', emoji: '🛣️' },
+        { fr: 'chez le médecin', say: 'shay luh mayd-san', en: "at the doctor's (at someone's place)", np: 'डाक्टरकहाँ', emoji: '🩺' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Villes et pays',
+      titleEn: 'Cities and countries: à, au, en, aux',
+      titleNp: 'सहर र देश: à, au, en, aux',
+      intro: 'One question to ask: is it a city, a masculine country, a feminine country, or a plural country?',
+      introNp: 'एउटा प्रश्न सोध्नुहोस्: सहर हो, पुलिङ्ग देश, स्त्रीलिङ्ग देश, कि बहुवचन देश?',
+      items: [
+        { fr: 'à Toronto · à Katmandou', say: 'a to-ron-to', en: 'city → à', np: 'सहर → à' },
+        { fr: 'au Canada · au Népal', say: 'o ka-na-da · o nay-pal', en: 'masculine country → au', np: 'पुलिङ्ग देश → au' },
+        { fr: 'en France · en Inde', say: 'on frons · on nand', en: 'feminine country (often ends in -e) or vowel → en', np: 'स्त्रीलिङ्ग देश (प्रायः -e अन्त्य) वा स्वर → en' },
+        { fr: 'aux États-Unis', say: 'o zay-ta-zü-nee', en: 'plural country → aux', np: 'बहुवचन देश → aux' },
+        { fr: 'au Québec · en Ontario', say: 'o kay-bek · on non-ta-ryo', en: 'provinces: au Québec, en Ontario, en Colombie-Britannique', np: 'प्रदेश: au Québec, en Ontario' },
+      ],
+      rule: 'Coming FROM: de Toronto, du Canada, du Népal, de France, d’Inde, des États-Unis.',
+      ruleNp: 'बाट आउँदा: de Toronto, du Canada, du Népal, de France, d’Inde, des États-Unis।',
+    },
+    {
+      kind: 'compare',
+      title: 'Il y a',
+      titleEn: 'il y a = there is / there are',
+      titleNp: 'il y a = छ / छन्',
+      intro: 'One fixed phrase for singular AND plural. Nepali « छ / छन् » does the same job. Negative: il n’y a pas de…',
+      introNp: 'एकवचन र बहुवचन दुवैमा एउटै वाक्यांश। नेपाली « छ / छन् » ले यही काम गर्छ। नकारात्मक: il n’y a pas de…',
+      rows: [
+        { fr: 'Il y a un parc près de chez moi.', en: 'There is a park near my place.', np: 'मेरो घर नजिक एउटा पार्क छ।' },
+        { fr: 'Il y a trois chambres.', en: 'There are three bedrooms.', np: 'तीनवटा कोठा छन्।', note: 'Same « il y a » for plural. Never « il y ont ».', noteNp: 'बहुवचनमा पनि उही « il y a »। « il y ont » कहिल्यै होइन।' },
+        { fr: "Il n'y a pas de métro ici.", en: "There's no subway here.", np: 'यहाँ मेट्रो छैन।', note: 'Negative: n’y a pas + de.', noteNp: 'नकारात्मक: n’y a pas + de।' },
+        { fr: "Qu'est-ce qu'il y a dans ton sac ?", en: "What's in your bag?", np: 'तिम्रो झोलामा के छ?' },
+      ],
+    },
+    {
+      kind: 'parse',
+      title: 'Où sont les prépositions ?',
+      titleEn: 'Spot the prepositions',
+      titleNp: 'नामयोगी पत्ता लगाउनुहोस्',
+      intro: 'Orange = preposition. It always comes BEFORE the noun.',
+      introNp: 'सुन्तला = नामयोगी। सधैं नामअघि आउँछ।',
+      sentences: [
+        { words: [['Le', 'article'], ['chat', 'noun'], ['dort', 'verb'], ['sous', 'prep'], ['le', 'article'], ['lit.', 'noun']], en: 'The cat sleeps under the bed.', np: 'बिरालो खाटमुनि सुत्छ।' },
+        { words: [['La', 'article'], ['pharmacie', 'noun'], ['est', 'verb'], ['à côté de', 'prep'], ['la', 'article'], ['banque.', 'noun']], en: 'The pharmacy is next to the bank.', np: 'फार्मेसी बैंकको छेउमा छ।' },
+        { words: [['Nous', 'pronoun'], ['habitons', 'verb'], ['au', 'prep'], ['Canada', 'noun'], ['depuis', 'prep'], ['2022.', 'num']], en: 'We have lived in Canada since 2022.', np: 'हामी २०२२ देखि क्यानडामा बस्छौं।' },
+      ],
+    },
+    {
+      kind: 'quiz',
+      title: 'Quiz',
+      titleEn: 'Where is it?',
+      titleNp: 'कहाँ छ?',
+      questions: [
+        { question: '"टेबलमुनि" in French:', questionNp: '"टेबलमुनि" फ्रेन्चमा:', answer: 'sous la table', options: ['sous la table', 'sur la table', 'la table sous', 'dans la table'], why: 'sous = under, and it goes BEFORE the noun.', whyNp: 'sous = मुनि, र नामअघि आउँछ।' },
+        { question: 'J’habite ___ Canada.', answer: 'au', options: ['au', 'en', 'à', 'aux'], why: 'le Canada is masculine → au.', whyNp: 'le Canada पुलिङ्ग → au।' },
+        { question: 'Elle travaille ___ France.', answer: 'en', options: ['en', 'au', 'à', 'aux'], why: 'la France is feminine → en.', whyNp: 'la France स्त्रीलिङ्ग → en।' },
+        { question: 'Je suis né ___ Pokhara.', answer: 'à', options: ['à', 'au', 'en', 'dans'], why: 'City → à.', whyNp: 'सहर → à।' },
+        { question: 'La banque est à côté ___ parc.', answer: 'du', options: ['du', 'de le', 'de', 'au'], why: 'à côté de + le parc = à côté du parc.', whyNp: 'à côté de + le parc = à côté du parc।' },
+        { question: '"There are two bathrooms" =', questionNp: '"दुईवटा बाथरुम छन्" =', answer: 'Il y a deux salles de bain.', options: ['Il y a deux salles de bain.', 'Il y ont deux salles de bain.', 'Ils sont deux salles de bain.', 'Il est deux salles de bain.'], why: 'il y a for singular and plural.', whyNp: 'एकवचन र बहुवचन दुवैमा il y a।' },
+        { question: 'Negative of « Il y a un ascenseur »:', questionNp: '« Il y a un ascenseur » को नकारात्मक:', answer: "Il n'y a pas d'ascenseur.", options: ["Il n'y a pas d'ascenseur.", "Il n'y a pas un ascenseur.", "Il y a pas d'un ascenseur.", "Il ne y a pas d'ascenseur."], why: 'n’y a pas + de (d’ before a vowel).', whyNp: 'n’y a pas + de (स्वरअघि d’)।' },
+      ],
+    },
+    {
+      kind: 'summary',
+      title: 'Résumé · Summary',
+      points: [
+        'French prepositions go BEFORE the noun; Nepali postpositions go after (sur la table = टेबलमाथि).',
+        'dans, sur, sous, devant, derrière, entre, à côté de, en face de, près de, loin de, chez.',
+        'à + city, au + masculine country, en + feminine country, aux + plural country.',
+        'il y a = there is / are (singular and plural). Negative: il n’y a pas de…',
+      ],
+      pointsNp: [
+        'फ्रेन्च नामयोगी नामअघि; नेपाली नामयोगी पछि (sur la table = टेबलमाथि)।',
+        'dans, sur, sous, devant, derrière, entre, à côté de, en face de, près de, loin de, chez।',
+        'à + सहर, au + पुलिङ्ग देश, en + स्त्रीलिङ्ग देश, aux + बहुवचन देश।',
+        'il y a = छ / छन् (एकवचन र बहुवचन)। नकारात्मक: il n’y a pas de…',
+      ],
+    },
+  ],
+}
+
+export default lesson

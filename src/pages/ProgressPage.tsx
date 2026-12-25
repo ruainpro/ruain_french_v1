@@ -173,7 +173,7 @@ export default function ProgressPage() {
                 </li>
               )}
             </ul>
-            <Link to="/practice?scope=all&mode=mock" className="btn btn-secondary mt-4 w-full">⏱️ <T k="modeMock" /></Link>
+            <Link to="/practice/exam" className="btn btn-secondary mt-4 w-full">🏁 <Bi en="TEF / TCF exam simulator" np="TEF / TCF परीक्षा सिमुलेटर" /></Link>
           </section>
 
           {/* Stats */}

@@ -1,0 +1,127 @@
+// Essential grammar › Small words that make big sentences: conjunctions (et, mais, ou, parce que, donc, quand)
+// and adverbs (très, bien, beaucoup, souvent, toujours, déjà…), with the -ment rule.
+import type { Lesson } from '../../types'
+
+const lesson: Lesson = {
+  id: 'a1-petits-mots',
+  number: 24,
+  title: 'Les petits mots : et, mais, très, souvent…',
+  titleEn: 'Linking words and adverbs: and, but, because, very, often',
+  titleNp: 'जोड्ने शब्द र क्रियाविशेषण: र, तर, किनभने, धेरै, प्रायः',
+  level: 'A1',
+  activity: 'grammar',
+  cover: '🔗⚡🧩',
+  minutes: 20,
+  goals: [
+    'Les conjonctions: join ideas with et, mais, ou, parce que, donc, quand',
+    'Les adverbes: say how, how often and how much',
+    'La place: put the adverb right after the verb',
+    'Phrases longues: turn 2 short sentences into 1 good one (exam writing)',
+  ],
+  goalsNp: [
+    'et, mais, ou, parce que, donc, quand ले विचार जोड्न',
+    'कसरी, कति पटक र कति भन्न',
+    'क्रियाविशेषण क्रियापछि तुरुन्तै राख्न',
+    '२ छोटा वाक्यलाई १ राम्रो वाक्य बनाउन (परीक्षा लेखाइ)',
+  ],
+  sections: [
+    {
+      kind: 'cards',
+      title: 'Les conjonctions',
+      titleEn: 'Conjunctions: the glue between ideas',
+      titleNp: 'संयोजक: विचारबीचको गोंद',
+      intro: 'Examiners count these! A text with et, mais, parce que and donc already sounds A2.',
+      introNp: 'परीक्षकले यी गन्छन्! et, mais, parce que र donc भएको लेख A2 जस्तो सुनिन्छ।',
+      items: [
+        { fr: 'et', say: 'ay', en: 'and (t is silent, no link after et)', np: 'र (t नबोलिने)', emoji: '➕' },
+        { fr: 'mais', say: 'may', en: 'but', np: 'तर', emoji: '↩️' },
+        { fr: 'ou', say: 'oo', en: 'or (où with accent = where)', np: 'वा (एक्सेन्टसहित où = कहाँ)', emoji: '🔀' },
+        { fr: 'parce que', say: 'pars-kuh', en: "because (parce qu' before a vowel)", np: 'किनभने', emoji: '💡' },
+        { fr: 'donc', say: 'dohnk', en: 'so, therefore', np: 'त्यसैले', emoji: '➡️' },
+        { fr: 'alors', say: 'a-lor', en: 'so, then (spoken)', np: 'अनि, त्यसो भए', emoji: '🗣️' },
+        { fr: 'quand', say: 'kon', en: 'when (also a question word)', np: 'जब, कहिले', emoji: '⏰' },
+        { fr: 'aussi', say: 'o-see', en: 'also, too', np: 'पनि', emoji: '🤝' },
+      ],
+    },
+    {
+      kind: 'cards',
+      title: 'Les adverbes',
+      titleEn: 'Adverbs: how, how often, how much',
+      titleNp: 'क्रियाविशेषण: कसरी, कति पटक, कति',
+      intro: 'Adverbs never change: no masculine, no feminine, no plural. The easiest word type!',
+      introNp: 'क्रियाविशेषण कहिल्यै बदलिँदैन: न पुलिङ्ग, न स्त्रीलिङ्ग, न बहुवचन। सबैभन्दा सजिलो शब्द प्रकार!',
+      items: [
+        { fr: 'très', say: 'tray', en: 'very (+ adjective): très bon', np: 'धेरै (+ विशेषण): très bon', emoji: '🔝' },
+        { fr: 'beaucoup', say: 'bo-koo', en: 'a lot (+ verb): j’aime beaucoup', np: 'धेरै (+ क्रिया): j’aime beaucoup', emoji: '💯' },
+        { fr: 'un peu', say: 'uhn puh', en: 'a little', np: 'अलिकति', emoji: '🤏' },
+        { fr: 'bien · mal', say: 'byan · mal', en: 'well · badly', np: 'राम्रोसँग · नराम्रोसँग', emoji: '👍' },
+        { fr: 'toujours', say: 'too-zhoor', en: 'always / still', np: 'सधैं / अझै', emoji: '♾️' },
+        { fr: 'souvent', say: 'soo-von', en: 'often', np: 'प्रायः', emoji: '🔁' },
+        { fr: 'parfois', say: 'par-fwa', en: 'sometimes', np: 'कहिलेकाहीं', emoji: '🎲' },
+        { fr: 'déjà', say: 'day-zha', en: 'already', np: 'पहिल्यै', emoji: '✅' },
+        { fr: "aujourd'hui · demain · hier", say: 'o-zhoor-dwee · duh-man · yair', en: 'today · tomorrow · yesterday', np: 'आज · भोलि · हिजो', emoji: '📅' },
+        { fr: 'ici · là-bas', say: 'ee-see · la-ba', en: 'here · over there', np: 'यहाँ · त्यहाँ', emoji: '📍' },
+        { fr: 'rapidement', say: 'ra-peed-mon', en: 'quickly (-ment = -ly)', np: 'छिटो (-ment = -ly)', emoji: '⚡' },
+      ],
+    },
+    {
+      kind: 'tips',
+      title: 'Les règles',
+      titleEn: 'Rules and tricks',
+      titleNp: 'नियम र उपाय',
+      items: [
+        { title: 'très or beaucoup?', text: 'très + adjective / adverb (très grand, très bien). beaucoup + verb (je travaille beaucoup) or beaucoup de + noun (beaucoup de travail). Never « très beaucoup ».', np: 'très + विशेषण / क्रियाविशेषण (très grand)। beaucoup + क्रिया (je travaille beaucoup) वा beaucoup de + नाम। « très beaucoup » कहिल्यै होइन।' },
+        { title: 'Adverb position', text: 'Right AFTER the conjugated verb: Je parle bien français. Je mange souvent du riz. (Nepali puts it before the verb: राम्रोसँग बोल्छु.)', np: 'रूपान्तरित क्रियापछि तुरुन्तै: Je parle bien français। (नेपालीमा क्रियाअघि: राम्रोसँग बोल्छु।)' },
+        { title: '-ment = -ly', text: 'feminine adjective + -ment: lente → lentement (slowly), heureuse → heureusement (happily, luckily).', np: 'स्त्रीलिङ्ग विशेषण + -ment: lente → lentement (बिस्तारै), heureuse → heureusement (भाग्यवश)।' },
+        { title: 'Exam booster', text: 'Join short sentences: « J’aime Toronto. C’est cher. » → « J’aime Toronto, mais c’est cher. » Two connectors per answer = higher coherence score.', np: 'छोटा वाक्य जोड्नुहोस्: « J’aime Toronto. C’est cher. » → « J’aime Toronto, mais c’est cher। » हरेक उत्तरमा दुई जोड्ने शब्द = राम्रो अंक।' },
+      ],
+    },
+    {
+      kind: 'parse',
+      title: 'Phrases liées',
+      titleEn: 'See the glue and the adverbs',
+      titleNp: 'गोंद र क्रियाविशेषण हेर्नुहोस्',
+      sentences: [
+        { words: [["J'", 'pronoun'], ['aime', 'verb'], ['Toronto,', 'noun'], ['mais', 'conj'], ["c'", 'pronoun'], ['est', 'verb'], ['très', 'adv'], ['cher.', 'adj']], en: "I like Toronto, but it's very expensive.", np: 'मलाई टोरन्टो मन पर्छ, तर धेरै महँगो छ।' },
+        { words: [["J'", 'pronoun'], ['apprends', 'verb'], ['le', 'article'], ['français', 'noun'], ['parce que', 'conj'], ['je', 'pronoun'], ['veux', 'verb'], ['la', 'article'], ['résidence.', 'noun']], en: 'I am learning French because I want residency.', np: 'म बसोबास चाहने भएकाले फ्रेन्च सिक्दैछु।' },
+        { words: [['Il', 'pronoun'], ['pleut,', 'verb'], ['donc', 'conj'], ['nous', 'pronoun'], ['restons', 'verb'], ['ici.', 'adv']], en: "It's raining, so we are staying here.", np: 'पानी परिरहेको छ, त्यसैले हामी यहीँ बस्छौं।' },
+        { words: [['Je', 'pronoun'], ['parle', 'verb'], ['souvent', 'adv'], ['népali', 'noun'], ['et', 'conj'], ['anglais.', 'noun']], en: 'I often speak Nepali and English.', np: 'म प्रायः नेपाली र अंग्रेजी बोल्छु।' },
+      ],
+    },
+    {
+      kind: 'quiz',
+      title: 'Quiz',
+      titleEn: 'Choose the little word',
+      titleNp: 'सानो शब्द छान्नुहोस्',
+      questions: [
+        { question: "J'aime le Canada, ___ l'hiver est long.", answer: 'mais', options: ['mais', 'et', 'donc', 'ou'], why: 'Contrast (I like it / but winter is long) → mais.', whyNp: 'विरोधाभास → mais (तर)।' },
+        { question: "Je reste à la maison ___ je suis malade.", answer: 'parce que', options: ['parce que', 'mais', 'ou', 'donc'], why: 'The reason → parce que.', whyNp: 'कारण → parce que (किनभने)।' },
+        { question: 'Il fait froid, ___ je mets un manteau.', answer: 'donc', options: ['donc', 'parce que', 'mais', 'ou'], why: 'The consequence → donc.', whyNp: 'परिणाम → donc (त्यसैले)।' },
+        { question: 'Ce restaurant est ___ bon.', answer: 'très', options: ['très', 'beaucoup', 'bien', 'souvent'], why: 'très + adjective.', whyNp: 'très + विशेषण।' },
+        { question: "J'aime ___ le cinéma.", answer: 'beaucoup', options: ['beaucoup', 'très', 'très beaucoup', 'bon'], why: 'beaucoup goes with a verb (aimer).', whyNp: 'beaucoup क्रियासँग (aimer)।' },
+        { question: 'Where does the adverb go?', questionNp: 'क्रियाविशेषण कहाँ जान्छ?', answer: 'Je parle bien français.', options: ['Je parle bien français.', 'Je bien parle français.', 'Bien je parle français.', 'Je parle français bien.'], why: 'Right after the conjugated verb.', whyNp: 'रूपान्तरित क्रियापछि तुरुन्तै।' },
+        { question: 'lent (slow) → adverb:', questionNp: 'lent (ढिलो) → क्रियाविशेषण:', answer: 'lentement', options: ['lentement', 'lentment', 'lentemente', 'lenteur'], why: 'Feminine lente + ment.', whyNp: 'स्त्रीलिङ्ग lente + ment।' },
+      ],
+    },
+    {
+      kind: 'summary',
+      title: 'Résumé · Summary',
+      points: [
+        'et (and), mais (but), ou (or), parce que (because), donc (so), quand (when), aussi (also).',
+        'Adverbs never change. très + adjective; beaucoup + verb.',
+        'Adverb goes right after the conjugated verb: Je parle bien français.',
+        'Adjective (feminine) + -ment = adverb: lentement.',
+        'Use 2+ connectors in every exam answer.',
+      ],
+      pointsNp: [
+        'et (र), mais (तर), ou (वा), parce que (किनभने), donc (त्यसैले), quand (जब), aussi (पनि)।',
+        'क्रियाविशेषण कहिल्यै बदलिँदैन। très + विशेषण; beaucoup + क्रिया।',
+        'क्रियाविशेषण रूपान्तरित क्रियापछि: Je parle bien français।',
+        'विशेषण (स्त्री.) + -ment = क्रियाविशेषण: lentement।',
+        'हरेक परीक्षा उत्तरमा २+ जोड्ने शब्द।',
+      ],
+    },
+  ],
+}
+
+export default lesson

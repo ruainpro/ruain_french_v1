@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { CHECKLIST, FAQ, PHRASES, SKILL_META, STRATEGIES, TCF, TCF_NCLC, TEF, type ExamPart } from '../data/exam'
+import { ELIMINATION, GOLDEN_RULES, SKILL_TIPS, TIME_BUDGET } from '../data/examTips'
 import { BT, DocPage, DocTitle, Example, ExLine, H2, Note, P, PrevNext, TryIt, UL, type Text } from '../components/Doc'
 import { Bi } from '../lib/i18n'
 import Icon from '../components/Icon'
@@ -40,6 +41,20 @@ function Table({ head, rows, highlight }: { head: ReactNode[]; rows: ReactNode[]
   )
 }
 
+function TrapGrid({ traps }: { traps: NonNullable<(typeof SKILL_TIPS)['listening']['traps']> }) {
+  return (
+    <div className="my-4 grid gap-3 sm:grid-cols-2">
+      {traps.map((t, i) => (
+        <div key={t.name.en} className="rounded-lg border border-fr-line p-4">
+          <div className="font-semibold">🪤 {i + 1}. <Bi en={t.name.en} np={t.name.np} /></div>
+          {t.signal !== '—' && <div className="mt-1 rounded bg-fr-soft px-2 py-1 font-mono text-xs text-fr-link" lang="fr">{t.signal}</div>}
+          <p className="mt-2 text-[15px] leading-6"><BT t={t.t} /></p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 const skillName = (s: ExamPart['skill']) => <>{SKILL_META[s].icon} <Bi en={SKILL_META[s].en} np={SKILL_META[s].np} /></>
 
 function TestFormat({ test }: { test: typeof TCF }) {
@@ -66,6 +81,7 @@ function TestFormat({ test }: { test: typeof TCF }) {
 
 function SkillChapter({ skill }: { skill: ExamPart['skill'] }) {
   const s = STRATEGIES[skill]
+  const pro = SKILL_TIPS[skill]
   const m = SKILL_META[skill]
   const tcf = TCF.parts.find((p) => p.skill === skill)!
   const tef = TEF.parts.find((p) => p.skill === skill)!
@@ -86,6 +102,43 @@ function SkillChapter({ skill }: { skill: ExamPart['skill'] }) {
       <ol className="my-3 list-decimal space-y-2 pl-6 text-[16px] leading-7 marker:font-bold marker:text-fr-blue">
         {s.tips.map((t) => <li key={t.en}><BT t={t} /></li>)}
       </ol>
+
+      <H2 t={{ en: 'Step-by-step method', np: 'चरणबद्ध विधि' }} />
+      {pro.method.map((m) => (
+        <div key={m.title.en} className="my-4 rounded-lg border border-fr-line">
+          <h3 className="border-b border-fr-line bg-fr-soft px-4 py-2.5 font-semibold"><Bi en={m.title.en} np={m.title.np} /></h3>
+          <ol className="space-y-2 p-4">
+            {m.steps.map((st, i) => (
+              <li key={st.en} className="flex gap-3 text-[15px] leading-7">
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-fr-blue text-sm font-bold text-white">{i + 1}</span>
+                <BT t={st} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+
+      {pro.traps && (
+        <>
+          <H2 t={{ en: 'The traps examiners set', np: 'परीक्षकले राख्ने जाल' }} />
+          <P t={{ en: 'Wrong answers are not random: they are built on these 8 tricks. Learn the signal words and you will see the trap coming.', np: 'गलत उत्तर अनियमित हुँदैनन्: यी ८ तरिकामा बनाइन्छन्। संकेत शब्द सिक्नुहोस्, जाल पहिल्यै देखिन्छ।' }} />
+          <TrapGrid traps={pro.traps} />
+        </>
+      )}
+
+      {pro.criteria && (
+        <>
+          <H2 t={{ en: 'What the examiner marks', np: 'परीक्षकले के जाँच्छन्' }} />
+          <Table
+            head={[<Bi en="Criterion" np="मापदण्ड" />, <Bi en="What earns points" np="केमा अंक पाइन्छ" />]}
+            rows={pro.criteria.map((c) => [<b className="whitespace-nowrap"><Bi en={c.name.en} np={c.name.np} /></b>, <BT t={c.t} className="text-sm" />])}
+          />
+        </>
+      )}
+
+      <Note tone="tip" label={<Bi en="Score boosters" np="अंक बढाउने उपाय" />}>
+        <ul className="list-disc space-y-1 pl-5">{pro.boosters.map((x) => <li key={x.en}><BT t={x} /></li>)}</ul>
+      </Note>
       <Note tone="warn" label={<Bi en="Common mistakes" np="सामान्य गल्ती" />}>
         <ul className="list-disc space-y-1 pl-5">{s.mistakes.map((x) => <li key={x.en}><BT t={x} /></li>)}</ul>
       </Note>
@@ -99,7 +152,19 @@ function SkillChapter({ skill }: { skill: ExamPart['skill'] }) {
           ))}
         </>
       )}
-      <TryIt to={s.practice.to} label={<><Bi en="Try it Yourself »" np="आफैं प्रयास गर्नुहोस् »" /> <span className="text-sm font-normal opacity-90">({s.practice.label.en})</span></>} />
+
+      <H2 t={{ en: 'Practise it now', np: 'अहिल्यै अभ्यास गर्नुहोस्' }} />
+      <div className="my-3 grid gap-3 sm:grid-cols-2">
+        <Link to={`/practice/exam?skill=${skill}`} className="rounded-lg border-2 border-fr-line p-4 transition hover:border-fr-blue">
+          <div className="font-semibold">🎓 <Bi en="Training mode" np="तालिम मोड" /></div>
+          <div className="text-sm text-fr-mute"><Bi stack en="Exam-style tasks with an explanation after each answer." np="हरेक उत्तरपछि व्याख्यासहित परीक्षा शैलीका काम।" /></div>
+        </Link>
+        <Link to={`/practice/exam?skill=${skill}&mode=exam`} className="rounded-lg border-2 border-fr-line p-4 transition hover:border-fr-blue">
+          <div className="font-semibold">⏱️ <Bi en="Exam conditions" np="परीक्षाको अवस्था" /></div>
+          <div className="text-sm text-fr-mute"><Bi stack en="Strict timer, no help, estimated NCLC at the end." np="कडा समय, सहयोग बिना, अन्त्यमा अनुमानित NCLC।" /></div>
+        </Link>
+      </div>
+      <TryIt to={s.practice.to} label={<><Bi en="Extra drill »" np="थप अभ्यास »" /> <span className="text-sm font-normal opacity-90">({s.practice.label.en})</span></>} />
     </>
   )
 }
@@ -273,7 +338,7 @@ const CHAPTERS: Record<string, () => ReactNode> = {
           ['12', <b><Bi en="Taper" np="हल्का दोहोर्याइ" /></b>, <BT className="text-sm" t={{ en: 'Light review only: phrase bank, error log, self-introduction. Check ID, centre and time. Sleep well.', np: 'हल्का दोहोर्याइ मात्र: वाक्यांश, गल्तीको सूची, आफ्नो परिचय। परिचयपत्र, केन्द्र र समय जाँच्ने। राम्रोसँग सुत्ने।' }} />, <BT className="text-sm" t={{ en: 'Arrive calm and rested.', np: 'शान्त र आराम गरेर पुग्ने।' }} />],
         ]}
       />
-      <TryIt to="/practice?scope=all&mode=mock" label={<Bi en="Start with a mock exam »" np="नमुना परीक्षाबाट सुरु गर्नुहोस् »" />} />
+      <TryIt to="/practice/exam?mode=exam" label={<Bi en="Start with a full mock exam »" np="पूर्ण नमुना परीक्षाबाट सुरु गर्नुहोस् »" />} />
 
       <H2 t={{ en: 'Weekly checklist', np: 'साप्ताहिक जाँचसूची' }} />
       <UL items={[
@@ -346,6 +411,62 @@ const CHAPTERS: Record<string, () => ReactNode> = {
           </li>
         ))}
       </ul>
+    </>
+  ),
+  tips: () => (
+    <>
+      <DocTitle
+        title={{ en: 'Pro tips & tricks', np: 'प्रो सुझाव र तरिका' }}
+        lead={{ en: 'The exam technique tutors teach in the last weeks: how to manage time, how to spot traps, how to eliminate wrong answers, and the 10 golden rules.', np: 'अन्तिम हप्तामा शिक्षकले सिकाउने परीक्षा प्रविधि: समय व्यवस्थापन, जाल चिन्ने, गलत उत्तर हटाउने, र १० सुनौला नियम।' }}
+      />
+      <PrevNext />
+
+      <H2 t={{ en: '1. Your time budget', np: '१. तपाईंको समय बजेट' }} />
+      <Table
+        head={['', 'TCF Canada', 'TEF Canada', <Bi en="Rule" np="नियम" />]}
+        rows={TIME_BUDGET.map((r) => [<span className="whitespace-nowrap font-semibold">{skillName(r.skill)}</span>, <span className="whitespace-nowrap">{r.tcf}</span>, <span className="whitespace-nowrap">{r.tef}</span>, <BT t={r.rule} className="text-sm" />])}
+      />
+
+      <H2 t={{ en: '2. The 8 classic traps (listening & reading)', np: '२. ८ पुराना जाल (सुनाइ र पढाइ)' }} />
+      <TrapGrid traps={SKILL_TIPS.listening.traps!} />
+
+      <H2 t={{ en: '3. Elimination: a worked example', np: '३. हटाउने तरिका: उदाहरण' }} />
+      <P t={{ en: 'When you are not sure, don’t look for the right answer: remove the wrong ones. Read this short text and see why 3 answers fail.', np: 'पक्का नभए सही उत्तर होइन, गलत हटाउनुहोस्। यो छोटो पाठ पढेर ३ उत्तर किन गलत हेर्नुहोस्।' }} />
+      <Example title={<Bi en="Elimination example" np="हटाउने उदाहरण" />}>
+        <p className="rounded bg-surface p-3 text-[15px] leading-7" lang="fr">{ELIMINATION.text}</p>
+        <p className="mt-3 font-semibold" lang="fr">{ELIMINATION.question}</p>
+        <ul className="mt-2 space-y-2">
+          {ELIMINATION.options.map((o, i) => (
+            <li key={o.o} className={`rounded border-l-4 bg-surface px-3 py-2 text-[15px] ${o.ok ? 'border-green-600' : 'border-fr-red'}`}>
+              <span className="font-semibold" lang="fr">{'ABCD'[i]}. {o.o}</span>
+              <div className="text-sm"><BT t={o.why} /></div>
+            </li>
+          ))}
+        </ul>
+      </Example>
+
+      <H2 t={{ en: '4. Writing and speaking: the scoring grid', np: '४. लेखाइ र बोलाइ: अंक तालिका' }} />
+      <P t={{ en: 'Examiners mark 5 things. Knowing them tells you where your easy points are.', np: 'परीक्षकले ५ कुरा जाँच्छन्। थाहा भए सजिलो अंक कहाँ छ बुझिन्छ।' }} />
+      <Table
+        head={[<Bi en="Criterion" np="मापदण्ड" />, <>✍️ <Bi en="Writing" np="लेखाइ" /></>, <>🗣️ <Bi en="Speaking" np="बोलाइ" /></>]}
+        rows={SKILL_TIPS.writing.criteria!.map((c, i) => [<b><Bi en={c.name.en} np={c.name.np} /></b>, <BT t={c.t} className="text-sm" />, <BT t={SKILL_TIPS.speaking.criteria![i].t} className="text-sm" />])}
+      />
+
+      <H2 t={{ en: '5. The 10 golden rules', np: '५. १० सुनौला नियम' }} />
+      <ol className="my-3 list-decimal space-y-2 pl-6 text-[16px] leading-7 marker:font-bold marker:text-fr-blue">
+        {GOLDEN_RULES.map((x) => <li key={x.en}><BT t={x} /></li>)}
+      </ol>
+
+      <H2 t={{ en: '6. Score boosters by skill', np: '६. सीप अनुसार अंक बढाउने उपाय' }} />
+      {(['listening', 'reading', 'writing', 'speaking'] as const).map((sk) => (
+        <Example key={sk} title={skillName(sk)}>
+          <ul className="list-disc space-y-1 pl-5 text-[15px] leading-7">{SKILL_TIPS[sk].boosters.map((b) => <li key={b.en}><BT t={b} /></li>)}</ul>
+          <Link to={`/exam/${sk}`} className="mt-2 inline-block text-sm font-semibold text-fr-link hover:underline"><Bi en="Full strategy" np="पूरा रणनीति" /> ›</Link>
+        </Example>
+      ))}
+
+      <Note tone="tip"><BT t={{ en: 'Tips only work with practice. Do one section of the simulator in training mode today, and one under exam conditions this week.', np: 'अभ्यास बिना सुझाव काम गर्दैन। आज तालिम मोडमा एउटा खण्ड, यो हप्ता परीक्षाको अवस्थामा एउटा।' }} /></Note>
+      <TryIt to="/practice/exam" label={<Bi en="Open the exam simulator »" np="परीक्षा सिमुलेटर खोल्नुहोस् »" />} />
     </>
   ),
   listening: () => <SkillChapter skill="listening" />,

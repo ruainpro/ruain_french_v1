@@ -65,7 +65,7 @@ export default function Quiz({ lessonId, questions, onFinish }: { lessonId: stri
       <div className="mb-5 h-2 overflow-hidden rounded-full bg-fr-soft">
         <div className="h-full bg-fr-blue transition-all" style={{ width: `${(qi / qs.length) * 100}%` }} />
       </div>
-      <div className="mb-4 font-display text-2xl font-semibold"><LT en={q.question} /></div>
+      <div className="mb-4 font-display text-2xl font-semibold"><LT en={q.question} np={q.questionNp} /></div>
       {q.listen && <div className="mb-4"><SpeakButton text={q.listen} label /></div>}
       <div className="grid gap-2.5 sm:grid-cols-2">
         {q.options.map((o) => {
@@ -87,6 +87,7 @@ export default function Quiz({ lessonId, questions, onFinish }: { lessonId: stri
         <div className="mt-4 flex flex-wrap items-center gap-3" aria-live="polite">
           <span>{picked === q.answer ? <>✅ <T k="correct" /></> : <>❌ <T k="theAnswerIs" />: <b><LT en={q.answer} inline /></b></>}</span>
           <button onClick={next} className="min-h-11 rounded-xl bg-fr-blue px-4 font-semibold text-white"><T k="next" /> ›</button>
+          {q.why && <div className="w-full rounded-xl bg-fr-soft/70 p-3 text-[15px]">💡 <LT en={q.why} np={q.whyNp} /></div>}
         </div>
       )}
     </div>

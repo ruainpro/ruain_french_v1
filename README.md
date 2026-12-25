@@ -2,7 +2,7 @@
 
 French lessons from A1 to NCLC 7, with audio, English and Nepali. It works on phone, tablet and desktop, and can be installed on iPhone/iPad as an app (PWA).
 
-Built with React + Vite + TypeScript + Tailwind CSS. Deployed on Cloudflare Pages.
+Built with React + Vite + TypeScript + Tailwind CSS. Hosted on GitHub Pages: https://ruainpro.github.io/ruain_french_v1/
 
 ---
 
@@ -19,6 +19,8 @@ To reset the environment, delete `node_modules/` and run the setup again.
 
 ## 2. Daily commands
 
+Easiest: **`./start.sh`** — it switches to Node 22 by itself and opens http://localhost:5173/ruain_french_v1/ (`./start.sh phone` for your phone, `./start.sh preview` to test the production build).
+
 | Command | What it does |
 |---|---|
 | `npm run dev` | Start the site at http://localhost:5173. It reloads as you save. |
@@ -26,6 +28,20 @@ To reset the environment, delete `node_modules/` and run the setup again.
 | `npm run build` | Build the production site into `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Check the code for mistakes |
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `This project needs Node.js 22 or newer` | Your terminal is on an old Node. Run `nvm use` (or `./start.sh`). To fix it for every new terminal: `nvm alias default 22`. |
+| `nvm: version "default -> vX" is not yet installed` | The nvm default points to a Node you don't have. Run `nvm alias default 22`. |
+| The page is white / blank | Open the browser console (F12). Pages now show an error box instead of a white screen; send the message in "Error details". |
+| The hosted site is blank but localhost works | GitHub → repository **Settings → Pages → Build and deployment → Source** must be **GitHub Actions**, not "Deploy from a branch". With "branch", GitHub publishes the raw source files instead of the built site. |
+| Old version after an update | The site is an installable app (PWA) and caches itself. Reload once more, or close and reopen the tab. |
+
+## Hosting (GitHub Pages)
+
+Every push to `main` runs `.github/workflows/deploy.yml`: it installs, builds (`npm run build`), copies `index.html` to `404.html` (so links like `/lesson/a1-liaison` open directly) and publishes `dist/`. The address is set by `base: '/ruain_french_v1/'` in `vite.config.ts`; it must match the repository name.
 
 ## 3. Features
 

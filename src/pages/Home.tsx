@@ -132,7 +132,7 @@ export default function Home() {
             {[
               { to: '/words', icon: '⭐', t: { en: 'My words: daily review', np: 'मेरा शब्द: दैनिक दोहोर्याइ' } },
               { to: '/lists', icon: '📚', t: { en: 'Vocabulary bank (300+ words)', np: 'शब्द भण्डार (३००+ शब्द)' } },
-              { to: '/practice?scope=all&mode=mock', icon: '⏱️', t: { en: 'Timed mock exam', np: 'समय सहितको नमुना परीक्षा' } },
+              { to: '/practice/exam', icon: '🏁', t: { en: 'TEF / TCF exam simulator', np: 'TEF / TCF परीक्षा सिमुलेटर' } },
               { to: '/notes', icon: '📝', t: { en: 'Notes & links', np: 'नोट र लिङ्क' } },
               { to: '/tools/routine', icon: '⏰', t: { en: 'Daily study routine', np: 'दैनिक अध्ययन तालिका' } },
             ].map((x) => (

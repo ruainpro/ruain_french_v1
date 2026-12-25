@@ -65,6 +65,7 @@ const examSection: Section = {
       en: 'Get ready', np: 'तयार हुनुहोस्',
       chapters: [
         { path: '/exam/3-months', en: '3-month study plan', np: '३ महिनाको अध्ययन योजना' },
+        { path: '/exam/tips', en: 'Pro tips & tricks', np: 'प्रो सुझाव र तरिका' },
         { path: '/exam/phrases', en: 'Exam phrase bank', np: 'परीक्षाका वाक्यांश' },
         { path: '/exam/test-day', en: 'Test day checklist', np: 'परीक्षा दिनको सूची' },
         { path: '/exam/faq', en: 'FAQ', np: 'प्रायः सोधिने प्रश्न' },
@@ -80,8 +81,10 @@ const frenchSection: Section = {
       en: 'Get started', np: 'सुरु गर्नुहोस्',
       chapters: [
         { path: '/learn', en: 'French Home', np: 'फ्रेन्च गृहपृष्ठ' },
+        { path: '/learn/method', en: 'How to learn French fast', np: 'फ्रेन्च छिटो कसरी सिक्ने' },
         { path: '/learn/fast-track', en: 'Fast track: NCLC 5 → NCLC 7', np: 'छिटो बाटो: NCLC 5 → NCLC 7' },
         { path: '/learn/syllabus', en: 'Syllabus: zero to NCLC 7', np: 'पाठ्यक्रम: शून्यदेखि NCLC 7' },
+        { path: '/learn/links', en: 'Tutorial links by section', np: 'खण्ड अनुसार ट्युटोरियल लिङ्क' },
       ],
     },
     // Every unit of the course becomes a group; every lesson a chapter.
@@ -117,7 +120,9 @@ const toolsSection: Section = {
       en: 'Practice', np: 'अभ्यास',
       chapters: [
         { path: '/practice', en: 'Practice hub', np: 'अभ्यास केन्द्र' },
-        { path: '/practice?scope=all&mode=mock', en: 'Mock exam (timed)', np: 'नमुना परीक्षा (समय सहित)' },
+        { path: '/practice/sounds', en: 'Pronunciation Lab', np: 'उच्चारण प्रयोगशाला' },
+        { path: '/practice/exam', en: 'TEF / TCF exam simulator', np: 'TEF / TCF परीक्षा सिमुलेटर' },
+        { path: '/practice?scope=all&mode=mock', en: 'Timed vocabulary test', np: 'समय सहितको शब्द परीक्षा' },
         { path: '/practice?scope=mistakes&mode=quiz', en: 'Fix my mistakes', np: 'मेरा गल्ती सुधार्ने' },
       ],
     },

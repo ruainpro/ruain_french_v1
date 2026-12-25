@@ -99,7 +99,7 @@ export const STRATEGIES: Record<ExamPart['skill'], { tips: Text[]; mistakes: Tex
       { en: 'Confusing 70s and 90s (soixante-dix… / quatre-vingt-dix…).', np: '७० र ९० का संख्या झुक्किनु।' },
       { en: 'Missing the plural: listen to le / les, not to the noun.', np: 'बहुवचन छुटाउनु: नाम होइन, le / les सुन्नुहोस्।' },
     ],
-    practice: { label: { en: 'Practice › Listening', np: 'अभ्यास › सुनाइ' }, to: '/practice?scope=all&mode=listen' },
+    practice: { label: { en: 'Practice › Listening (course words)', np: 'अभ्यास › सुनाइ' }, to: '/practice?scope=all&mode=listen' },
   },
   reading: {
     tips: [
@@ -143,7 +143,7 @@ export const STRATEGIES: Record<ExamPart['skill'], { tips: Text[]; mistakes: Tex
       { en: 'Answering with one word. Always add a reason or example.', np: 'एक शब्दमा जवाफ दिनु। सधैं कारण वा उदाहरण थप्नुहोस्।' },
       { en: 'Learning answers by heart word-for-word: examiners notice. Learn structures instead.', np: 'उत्तर शब्दशः कण्ठ गर्नु: परीक्षकले थाहा पाउँछन्। संरचना सिक्नुहोस्।' },
     ],
-    practice: { label: { en: 'Number lab › Read aloud', np: 'संख्या प्रयोगशाला › पढेर बोल्ने' }, to: '/lesson/a1-nombres-70-99#s-3' },
+    practice: { label: { en: 'Practice › Speak (pronunciation score)', np: 'अभ्यास › बोल्ने (उच्चारण अंक)' }, to: '/practice?scope=all&mode=speak' },
   },
 }
 

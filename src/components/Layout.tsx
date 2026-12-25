@@ -9,6 +9,7 @@ import { Bi, T, useT } from '../lib/i18n'
 import { sectionFor, sections, type Section } from '../data/sections'
 import Icon from './Icon'
 import SettingsDialog from './SettingsDialog'
+import ErrorBoundary from './ErrorBoundary'
 
 const LANGS: { v: UiLang; label: string }[] = [
   { v: 'en', label: 'EN' },
@@ -34,7 +35,7 @@ function Sidebar({ section, onNavigate }: { section: Section; onNavigate?: () =>
                 <li key={c.path}>
                   {c.soon ? (
                     <span className="flex items-center gap-2 px-4 py-1.5 text-fr-mute/70">
-                      <span className="min-w-0 flex-1 truncate"><Bi en={c.en} np={c.np} /></span>
+                      <span className="min-w-0 flex-1 leading-snug"><Bi en={c.en} np={c.np} /></span>
                       <span className="rounded bg-fr-line/70 px-1.5 text-[10px] font-semibold uppercase">soon</span>
                     </span>
                   ) : (
@@ -42,7 +43,7 @@ function Sidebar({ section, onNavigate }: { section: Section; onNavigate?: () =>
                       to={c.path}
                       onClick={onNavigate}
                       aria-current={active ? 'page' : undefined}
-                      className={`block truncate px-4 py-1.5 transition ${active ? 'bg-fr-blue font-semibold text-white' : 'hover:bg-fr-line/60'}`}
+                      className={`block px-4 py-1.5 leading-snug transition ${active ? 'bg-fr-blue font-semibold text-white' : 'hover:bg-fr-line/60'}`}
                     >
                       <Bi en={c.en} np={c.np} />
                     </Link>
@@ -66,7 +67,10 @@ export default function Layout() {
   const section = sectionFor(pathname)
 
   // New page → back to the top (drawer links close the drawer themselves)
-  useEffect(() => window.scrollTo(0, 0), [pathname, search])
+  // Braces matter: new browsers make scrollTo() return a Promise, and React would treat it as a cleanup function.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname, search])
   useEffect(() => {
     document.documentElement.lang = prefs.uiLang === 'np' ? 'ne' : 'en'
   }, [prefs.uiLang])
@@ -152,7 +156,9 @@ export default function Layout() {
         )}
 
         <div id="main" className="min-w-0 flex-1">
-          <Outlet />
+          <ErrorBoundary key={pathname}>
+            <Outlet />
+          </ErrorBoundary>
           <footer className="border-t border-fr-line px-4 py-8 text-center text-xs text-fr-mute print:hidden">
             <p><T k="voiceHelp" stack /></p>
             <p className="mt-3">

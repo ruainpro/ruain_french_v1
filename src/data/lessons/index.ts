@@ -29,7 +29,8 @@ import l24 from './24-petits-mots'
 import l25 from './25-relatifs'
 import l26 from './26-sons-nepalais'
 import l27 from './27-francais-parle'
+import u01 from './u01-bonjour'
 
-export const lessons: Lesson[] = [l00, l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20, l21, l22, l23, l24, l25, l26, l27]
+export const lessons: Lesson[] = [l00, l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20, l21, l22, l23, l24, l25, l26, l27, u01]
 
 export const getLesson = (id: string) => lessons.find((l) => l.id === id)

@@ -1,7 +1,8 @@
-// Site map in W3Schools-style: 3 subjects in the top bar, each with an ordered chapter list in the sidebar.
+// Site map in W3Schools-style: 4 subjects in the top bar, each with an ordered chapter list in the sidebar.
 // The order here IS the learning order: "Next ❯" on every page follows this list.
 import { course } from './course'
 import { getLesson } from './lessons'
+import { LEVELS, topicsOf } from './levels'
 import { vocabLists } from './vocab'
 
 export interface Chapter {
@@ -10,6 +11,8 @@ export interface Chapter {
   np: string
   /** Planned, not written yet */
   soon?: boolean
+  /** In the menu, but not part of the Previous / Next path */
+  aside?: boolean
 }
 export interface ChapterGroup {
   en: string
@@ -17,7 +20,7 @@ export interface ChapterGroup {
   chapters: Chapter[]
 }
 export interface Section {
-  id: 'exam' | 'french' | 'tools'
+  id: 'levels' | 'exam' | 'french' | 'tools'
   icon: string
   en: string
   np: string
@@ -25,6 +28,31 @@ export interface Section {
   /** Paths that belong to this section */
   match: string[]
   groups: ChapterGroup[]
+}
+
+const levelsSection: Section = {
+  id: 'levels', icon: '🎯', en: 'Learn by level', np: 'स्तरअनुसार सिक्ने', home: '/levels', match: ['/levels'],
+  groups: [
+    { en: 'By level', np: 'स्तरअनुसार', chapters: [{ path: '/levels', en: 'Start here: path and advice', np: 'यहाँबाट सुरु: बाटो र सल्लाह' }, { path: '/levels/review', en: '🔁 Review today', np: '🔁 आजको दोहोर्याइ', aside: true }, { path: '/levels/book', en: '📕 My book (PDF)', np: '📕 मेरो किताब (PDF)', aside: true }] },
+    ...LEVELS.filter((l) => l.groups.length).flatMap((l): ChapterGroup[] => {
+      const topics = topicsOf(l)
+      return [
+        { en: `${l.code} · Start`, np: `${l.code} · सुरु`, chapters: [{ path: `/levels/${l.id}`, en: `${l.code} home and progress`, np: `${l.code} गृहपृष्ठ र प्रगति` }] },
+        ...l.groups.map((g) => ({
+          en: `${l.code} · ${g.en}`, np: `${l.code} · ${g.np}`,
+          chapters: g.topics.map((x) => ({ path: `/levels/${l.id}/${x.id}`, en: `${topics.indexOf(x) + 1}. ${x.en}`, np: `${topics.indexOf(x) + 1}. ${x.np}` })),
+        })),
+        {
+          en: `${l.code} · Review`, np: `${l.code} · दोहोर्याउने`,
+          chapters: [
+            { path: `/levels/${l.id}/pictures`, en: 'Memory pictures', np: 'सम्झने चित्र' },
+            { path: `/levels/${l.id}/test`, en: `${l.code} final test`, np: `${l.code} अन्तिम परीक्षा` },
+          ],
+        },
+      ]
+    }),
+    { en: 'Next levels', np: 'अर्का स्तर', chapters: LEVELS.filter((l) => !l.groups.length).map((l) => ({ path: `/levels/${l.id}`, en: `${l.code} plan`, np: `${l.code} योजना` })) },
+  ],
 }
 
 const examSection: Section = {
@@ -74,27 +102,28 @@ const examSection: Section = {
   ],
 }
 
+export const extraLessons: ChapterGroup[] = course
+  .flatMap((level) => level.units)
+  .map((u) => ({
+    en: u.en, np: u.np,
+    chapters: u.lessons.filter((l) => getLesson(l.id)).map((l) => ({ path: `/lesson/${l.id}`, en: l.en, np: l.np })),
+  }))
+  .filter((g) => g.chapters.length)
+
 const frenchSection: Section = {
-  id: 'french', icon: '📘', en: 'French Course', np: 'फ्रेन्च कोर्स', home: '/learn', match: ['/learn', '/lesson', '/lists'],
+  id: 'french', icon: '📘', en: 'Extra lessons', np: 'थप पाठ', home: '/learn', match: ['/learn', '/lesson', '/lists'],
   groups: [
     {
-      en: 'Get started', np: 'सुरु गर्नुहोस्',
+      en: 'Guides', np: 'मार्गदर्शन',
       chapters: [
-        { path: '/learn', en: 'French Home', np: 'फ्रेन्च गृहपृष्ठ' },
+        { path: '/learn', en: 'All extra lessons', np: 'सबै थप पाठ' },
         { path: '/learn/method', en: 'How to learn French fast', np: 'फ्रेन्च छिटो कसरी सिक्ने' },
         { path: '/learn/fast-track', en: 'Fast track: NCLC 5 → NCLC 7', np: 'छिटो बाटो: NCLC 5 → NCLC 7' },
-        { path: '/learn/syllabus', en: 'Syllabus: zero to NCLC 7', np: 'पाठ्यक्रम: शून्यदेखि NCLC 7' },
         { path: '/learn/links', en: 'Tutorial links by section', np: 'खण्ड अनुसार ट्युटोरियल लिङ्क' },
       ],
     },
-    // Every unit of the course becomes a group; every lesson a chapter.
-    ...course.flatMap((level) =>
-      level.units.map((u) => ({
-        en: `${level.code} · ${u.en}`,
-        np: `${level.code} · ${u.np}`,
-        chapters: u.lessons.map((l) => ({ path: `/lesson/${l.id}`, en: l.en, np: l.np, soon: !getLesson(l.id) })),
-      })),
-    ),
+    // Only lessons that are written. The full 32-unit plan stays at /learn/units, outside the menu.
+    ...extraLessons,
     {
       en: 'Vocabulary bank', np: 'शब्द भण्डार',
       chapters: [
@@ -140,12 +169,12 @@ const toolsSection: Section = {
   ],
 }
 
-export const sections: Section[] = [examSection, frenchSection, toolsSection]
+export const sections: Section[] = [levelsSection, examSection, frenchSection, toolsSection]
 
 export const sectionFor = (pathname: string) => sections.find((s) => s.match.some((m) => pathname === m || pathname.startsWith(`${m}/`)))
 
 /** Chapters in reading order (planned chapters skipped). */
-export const flatChapters = (s: Section) => s.groups.flatMap((g) => g.chapters).filter((c) => !c.soon)
+export const flatChapters = (s: Section) => s.groups.flatMap((g) => g.chapters).filter((c) => !c.soon && !c.aside)
 
 /** Previous / next chapter for the current address. */
 export function neighboursOf(pathname: string, search = '') {

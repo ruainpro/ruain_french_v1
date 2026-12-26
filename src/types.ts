@@ -108,9 +108,35 @@ export interface CompareRow {
   noteNp?: string
 }
 
+/** One block of a teacher's explanation (`explain` section). Any mix of fields; shown in this order. */
+export interface ExplainBlock {
+  /** Sub-heading, e.g. "4.1 Subject pronouns" */
+  h?: { en: string; np: string }
+  p?: { en: string; np: string }
+  list?: { en: string; np: string }[]
+  /** Table: first row = header; cells in column 0 are French and can be played */
+  table?: string[][]
+  /** Example sentences: French → English → Nepali */
+  ex?: { fr: string; en: string; np: string }[]
+  /** Common mistakes: ✗ wrong → ✓ right, with the reason */
+  mistakes?: { wrong: string; right: string; en: string; np: string }[]
+  /** The "Key rule" box */
+  key?: { en: string; np: string; fr?: string }
+}
+
+/** Practice task: say aloud, write (opens the writing pad), or fill in the blank */
+export type Task =
+  | { type: 'speak'; fr: string; en: string; np: string }
+  | { type: 'write'; en: string; np: string; fr?: string; model?: string; words?: string }
+  | { type: 'fill'; fr: string; answer: string; en: string; np: string; hint?: string }
+
 export type Section = SectionBase &
   (
     | { kind: 'cards'; items: Entry[] }
+    /** Teacher explanation: paragraphs, tables, examples, common mistakes and a Key rule box */
+    | { kind: 'explain'; blocks: ExplainBlock[] }
+    /** Speaking, writing and fill-in-the-blank practice */
+    | { kind: 'tasks'; tasks: Task[] }
     /** `formula` parts are split on " + "; write slots in brackets: "J'ai + [number] + [thing]". `liaison` draws the sound links. */
     | { kind: 'table'; formula?: string[]; rule?: string; ruleNp?: string; liaison?: boolean; items: Entry[] }
     /** Colour-coded sentences: every word labelled noun, verb, adjective… with a "find the …" game */

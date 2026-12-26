@@ -24,6 +24,7 @@ import SortGame from '../components/SortGame'
 import StudyPlan from '../components/StudyPlan'
 import { CompareView, ParseView } from '../components/Grammar'
 import Icon from '../components/Icon'
+import { ExplainView, TasksView } from '../components/UnitBlocks'
 
 function SectionBody({ s, i, lesson, onDone }: { s: Section; i: number; lesson: Lesson; onDone: () => void }) {
   const { prefs } = useStore()
@@ -45,6 +46,10 @@ function SectionBody({ s, i, lesson, onDone }: { s: Section; i: number; lesson: 
           <TrySection lessonId={lesson.id} section={i} title={title} />
         </>
       )
+    case 'explain':
+      return <ExplainView blocks={s.blocks} />
+    case 'tasks':
+      return <TasksView tasks={s.tasks} />
     case 'tips':
       return (
         <dl className="my-4 divide-y divide-fr-line rounded-lg border border-fr-line">

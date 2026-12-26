@@ -3,11 +3,11 @@
 // two clear buttons and an example on the side. No dashboard clutter: progress lives in Practice & Tools.
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { allLessons, findPath } from '../data/course'
+import { nextTopic, topicKey, topicsOf, LEVELS } from '../data/levels'
 import { TCF, TEF } from '../data/exam'
 import { useStore } from '../lib/store'
 import { Bi } from '../lib/i18n'
-import { BT, ExLine, type Text } from '../components/Doc'
+import { BT, type Text } from '../components/Doc'
 
 function Band({ tone, title, sub, buttons, side }: { tone: 'soft' | 'white'; title: Text; sub: Text; buttons: ReactNode; side: ReactNode }) {
   return (
@@ -26,8 +26,8 @@ function Band({ tone, title, sub, buttons, side }: { tone: 'soft' | 'white'; tit
 
 export default function Home() {
   const { progress } = useStore()
-  const first = allLessons.find((p) => p.lesson)
-  const last = progress.last ? findPath(progress.last.lessonId) : undefined
+  const next = nextTopic(progress.done)
+  const started = LEVELS.some((l) => topicsOf(l).some((x) => progress.done[topicKey(l.id, x.id)]?.length))
 
   return (
     <main>
@@ -41,13 +41,9 @@ export default function Home() {
             <Bi en="From zero to NCLC 7 for TEF / TCF Canada. Explained in English and Nepali, with audio for every French word." np="शून्यदेखि TEF / TCF Canada का लागि NCLC 7 सम्म। अंग्रेजी र नेपालीमा बुझाइएको, हरेक फ्रेन्च शब्दको आवाज सहित।" />
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {last?.lesson && progress.last ? (
-              <Link to={`/lesson/${last.ref.id}#s-${progress.last.section}`} className="btn btn-primary min-h-12 px-6 text-lg">
-                <Bi en="Continue learning »" np="सिकाइ जारी राख्नुहोस् »" />
-              </Link>
-            ) : (
-              first && <Link to="/learn" className="btn btn-primary min-h-12 px-6 text-lg"><Bi en="Start the French course »" np="फ्रेन्च कोर्स सुरु गर्नुहोस् »" /></Link>
-            )}
+            <Link to={started && next ? `/levels/${next.level.id}/${next.topic.id}` : '/levels'} className="btn btn-primary min-h-12 px-6 text-lg">
+              {started && next ? <Bi en={`Continue: ${next.topic.en} »`} np={`जारी राख्नुहोस्: ${next.topic.np} »`} /> : <Bi en="Start from zero (A0) »" np="शून्यबाट सुरु (A0) »" />}
+            </Link>
             <Link to="/tools" className="btn min-h-12 bg-white/10 px-6 text-white hover:bg-white/20"><Bi en="How to use this site" np="यो साइट कसरी प्रयोग गर्ने" /></Link>
           </div>
           <p className="mt-5 text-sm">
@@ -55,22 +51,42 @@ export default function Home() {
               📅 <Bi en="Test in 3 months? Follow the 3-month TEF / TCF plan ›" np="३ महिनामा परीक्षा? ३ महिनाको TEF / TCF योजना पछ्याउनुहोस् ›" />
             </Link>
           </p>
-          {last?.lesson && (
-            <p className="mt-2 text-sm text-white/70">
-              <Bi en="Last chapter:" np="अन्तिम अध्याय:" /> {last.level.code} · <Bi en={last.ref.en} np={last.ref.np} />
-            </p>
-          )}
         </div>
       </section>
 
       <Band
         tone="soft"
+        title={{ en: 'Learn by level', np: 'स्तरअनुसार सिक्ने' }}
+        sub={{ en: 'One path from A0 to B2. Every topic shows how it is formed, why, a picture, a video, and a box where you type and check your French.', np: 'A0 देखि B2 सम्म एउटै बाटो। हरेक विषयमा कसरी बन्छ, किन, चित्र, भिडियो र टाइप गरी जाँच्ने ठाउँ।' }}
+        buttons={
+          <>
+            <Link to="/levels" className="btn btn-primary"><Bi en="Start here" np="यहाँबाट सुरु" /></Link>
+            <Link to="/learn/method" className="btn btn-secondary bg-surface"><Bi en="How to learn fast" np="छिटो कसरी सिक्ने" /></Link>
+          </>
+        }
+        side={
+          <ul className="divide-y divide-fr-line">
+            {LEVELS.map((l) => (
+              <li key={l.id}>
+                <Link to={`/levels/${l.id}`} className="flex items-center gap-4 py-3 hover:text-fr-link">
+                  <span className="w-12 font-display text-2xl font-bold text-fr-link">{l.code}</span>
+                  <span className="flex-1 text-[15px] font-semibold">{topicsOf(l).length ? <Bi en={`${topicsOf(l).length} topics ready`} np={`${topicsOf(l).length} विषय तयार`} /> : <Bi en="Plan and videos" np="योजना र भिडियो" />}</span>
+                  <span className="text-fr-mute">›</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        }
+      />
+
+      <Band
+        tone="white"
         title={{ en: 'TEF / TCF', np: 'TEF / TCF' }}
         sub={{ en: 'Everything about the French test for PR, in short chapters: format, scores, NCLC, CRS points and strategies for each skill.', np: 'PR का लागि फ्रेन्च परीक्षाबारे सबै, छोटा अध्यायमा: ढाँचा, अंक, NCLC, CRS अंक र हरेक सीपको रणनीति।' }}
         buttons={
           <>
             <Link to="/exam" className="btn btn-primary"><Bi en="Learn about the test" np="परीक्षाबारे जान्नुहोस्" /></Link>
-            <Link to="/exam/scores" className="btn btn-secondary bg-surface"><Bi en="Scores & NCLC" np="अंक र NCLC" /></Link>
+            <Link to="/exam/scores" className="btn btn-secondary"><Bi en="Scores & NCLC" np="अंक र NCLC" /></Link>
           </>
         }
         side={
@@ -92,27 +108,6 @@ export default function Home() {
                 ))}
               </tbody>
             </table>
-          </>
-        }
-      />
-
-      <Band
-        tone="white"
-        title={{ en: 'French Course', np: 'फ्रेन्च कोर्स' }}
-        sub={{ en: 'A step-by-step syllabus from zero to NCLC 7. One topic per page, with examples you can hear and "Try it Yourself" practice.', np: 'शून्यदेखि NCLC 7 सम्मको चरणबद्ध पाठ्यक्रम। प्रति पेज एउटा विषय, सुन्न मिल्ने उदाहरण र "आफैं प्रयास" अभ्यास।' }}
-        buttons={
-          <>
-            <Link to="/learn" className="btn btn-primary"><Bi en="Start learning" np="सिक्न सुरु गर्नुहोस्" /></Link>
-            <Link to="/learn/syllabus" className="btn btn-secondary"><Bi en="See the syllabus" np="पाठ्यक्रम हेर्नुहोस्" /></Link>
-          </>
-        }
-        side={
-          <>
-            <div className="mb-1 font-display text-lg font-bold"><Bi en="Example" np="उदाहरण" /></div>
-            <ExLine fr="Bonjour ! Je m'appelle Rupesh." t={{ en: 'Hello! My name is Rupesh.', np: 'नमस्ते! मेरो नाम रुपेश हो।' }} />
-            <ExLine fr="J'ai trente ans." t={{ en: "I'm thirty years old.", np: 'म तीस वर्षको भएँ।' }} />
-            <ExLine fr="J'habite au Canada." t={{ en: 'I live in Canada.', np: 'म क्यानडामा बस्छु।' }} />
-            <Link to="/learn" className="btn btn-primary mt-3 text-sm"><Bi en="Try it Yourself »" np="आफैं प्रयास गर्नुहोस् »" /></Link>
           </>
         }
       />
@@ -154,9 +149,9 @@ export default function Home() {
           <h2 className="text-center font-display text-3xl font-bold"><Bi en="How it works" np="यो कसरी काम गर्छ" /></h2>
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { en: 'Read the TEF / TCF chapters once to know your goal.', np: 'लक्ष्य थाहा पाउन TEF / TCF अध्याय एक पटक पढ्नुहोस्।' },
-              { en: 'Study one French chapter a day, in order. Press Next ❯.', np: 'हरेक दिन एउटा फ्रेन्च अध्याय क्रमैसँग पढ्नुहोस्। Next ❯ थिच्नुहोस्।' },
-              { en: '“Try it Yourself” after each section, then review your words.', np: 'हरेक खण्डपछि "आफैं प्रयास", अनि शब्द दोहोर्याउनुहोस्।' },
+              { en: 'Start at A0 in “Learn by level”. Do not skip the sounds.', np: '"स्तरअनुसार सिक्ने" मा A0 बाट सुरु गर्नुहोस्। आवाज नछोड्नुहोस्।' },
+              { en: 'Study one topic a day, in order. Press Next ❯.', np: 'हरेक दिन एउटा विषय क्रमैसँग पढ्नुहोस्। Next ❯ थिच्नुहोस्।' },
+              { en: 'Type and check your own French on every topic, then do the quiz.', np: 'हरेक विषयमा फ्रेन्च टाइप गरी जाँच्नुहोस्, अनि क्विज गर्नुहोस्।' },
               { en: 'Take a mock exam every week and track your skills.', np: 'हरेक हप्ता नमुना परीक्षा दिनुहोस् र सीप ट्र्याक गर्नुहोस्।' },
             ].map((s, i) => (
               <li key={s.en} className="rounded-lg border border-fr-line p-4">

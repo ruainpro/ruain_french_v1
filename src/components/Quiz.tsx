@@ -7,7 +7,7 @@ import SpeakButton from './SpeakButton'
 
 const shuffle = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((x) => x[1])
 
-export default function Quiz({ lessonId, questions, onFinish }: { lessonId: string; questions: QuizQuestion[]; onFinish?: () => void }) {
+export default function Quiz({ lessonId, questions, onFinish, onAnswer }: { lessonId: string; questions: QuizQuestion[]; onFinish?: (score: number, total: number) => void; onAnswer?: (question: string, ok: boolean) => void }) {
   const { progress, saveScore, recordSkill } = useStore()
   const [round, setRound] = useState(0)
   const [qi, setQi] = useState(0)
@@ -45,6 +45,7 @@ export default function Quiz({ lessonId, questions, onFinish }: { lessonId: stri
     if (picked) return
     setPicked(o)
     recordSkill(q.listen ? 'listening' : 'reading', o === q.answer)
+    onAnswer?.(q.question, o === q.answer)
     if (o === q.answer) setScore((s) => s + 1)
   }
   const next = () => {
@@ -52,7 +53,7 @@ export default function Quiz({ lessonId, questions, onFinish }: { lessonId: stri
     setQi((n) => n + 1)
     if (qi + 1 >= qs.length) {
       saveScore(lessonId, score)
-      onFinish?.()
+      onFinish?.(score, qs.length)
     }
   }
 

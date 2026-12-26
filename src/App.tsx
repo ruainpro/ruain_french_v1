@@ -5,10 +5,12 @@ import Home from './pages/Home'
 import ExamPage from './pages/ExamPage'
 import LearnHome from './pages/LearnHome'
 import SyllabusPage from './pages/SyllabusPage'
+import UnitsPage from './pages/UnitsPage'
 import FastTrackPage from './pages/FastTrackPage'
 import HowToLearnPage from './pages/HowToLearnPage'
 import LinksPage from './pages/LinksPage'
 import SoundLabPage from './pages/SoundLabPage'
+import LevelsPage from './pages/LevelsPage'
 import LessonPage from './pages/LessonPage'
 import ToolsPage from './pages/ToolsPage'
 import ProgressPage from './pages/ProgressPage'
@@ -18,7 +20,8 @@ import WordsPage from './pages/WordsPage'
 import ListsPage from './pages/ListsPage'
 import NotebookPage from './pages/NotebookPage'
 
-// Three subjects, like a tutorial site:
+// Four subjects, like a tutorial site:
+//   /levels/*  French by level (A1 → B2)
 //   /exam/*  TEF / TCF        /learn, /lesson/*  French Course        /tools, /practice, /words, /lists, /notes  Practice & Tools
 export default function App() {
   return (
@@ -28,10 +31,14 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
+            <Route path="/levels" element={<LevelsPage />} />
+            <Route path="/levels/:level" element={<LevelsPage />} />
+            <Route path="/levels/:level/:topic" element={<LevelsPage />} />
             <Route path="/exam" element={<ExamPage />} />
             <Route path="/exam/:page" element={<ExamPage />} />
             <Route path="/learn" element={<LearnHome />} />
             <Route path="/learn/syllabus" element={<SyllabusPage />} />
+            <Route path="/learn/units" element={<UnitsPage />} />
             <Route path="/learn/fast-track" element={<FastTrackPage />} />
             <Route path="/learn/method" element={<HowToLearnPage />} />
             <Route path="/learn/links" element={<LinksPage />} />

@@ -113,7 +113,7 @@ export const sayToDev = (say: string) => render(sayParse(say))
 
 const WORDS: Record<string, string> = {
   // irregular or very common words, written in the "say" scheme
-  est: 'eh', et: 'ay', les: 'lay', des: 'day', mes: 'may', tes: 'tay', ses: 'say', ces: 'say',
+  est: 'eh', et: 'ay', les: 'lay', des: 'day', mes: 'may', tes: 'tay', ses: 'say', ces: 'say', cet: 'set',
   je: 'zhuh', le: 'luh', de: 'duh', ne: 'nuh', me: 'muh', te: 'tuh', se: 'suh', que: 'kuh', ce: 'suh',
   un: 'uhn', une: 'ün', six: 'sees', dix: 'dees', huit: 'weet', sept: 'set', neuf: 'nuhf', cinq: 'sank', vingt: 'van',
   cent: 'son', oui: 'wee', femme: 'fam', fils: 'fees', ville: 'veel', mille: 'meel', plus: 'plü', août: 'oot',
@@ -220,7 +220,7 @@ const ELIDED: Record<string, string[]> = { l: ['l'], d: ['d'], j: ['zh'], m: ['m
 // Only after words where French always links (articles, pronouns, numbers, a few short words), so nouns never get false links.
 const LINK_AFTER = new Set('les des ces mes tes ses nos vos leurs aux un aucun mon ton son nous vous ils elles on en dans chez sans sous très plus tout quand est deux trois six dix huit vingt cent petit grand gros bon premier dernier neuf'.split(' '))
 const NO_LINK_BEFORE = /^(huit|onze|onzième|héros|haricots?|hibou|hache|haut|hollande|hockey|hamster|handicap|huitième)$/
-const LINK_SOUND: Record<string, string> = { s: 'z', x: 'z', z: 'z', t: 't', d: 't', n: 'n', f: 'v' }
+const LINK_SOUND: Record<string, string> = { s: 'z', x: 'z', z: 'z', t: 't', d: 't', n: 'n', f: 'v', r: 'r' }
 const startsWithVowelSound = (w: string) => /^[aeiouyhàâéèêëîïôûùüœ]/.test(w) && !NO_LINK_BEFORE.test(w)
 
 function linkConsonant(word: string, next: string): string | null {
@@ -260,6 +260,9 @@ export function frToDev(fr: string): string {
     if (link) {
       // six, dix, huit, neuf say their last letter alone; before a vowel it moves to the next word (six‿ans = सी जोँ, neuf‿ans = नु भोँ)
       if (/^(six|dix|huit|neuf)$/.test(last) && wt[wt.length - 1]?.t === 'C') wt.pop()
+      // bon loses its nose sound when the n moves over (bon‿hôtel = बो नोतेल)
+      const end = wt[wt.length - 1]
+      if (last === 'bon' && end?.t === 'V') wt[wt.length - 1] = { ...end, nasal: false }
       pending = link
     }
     toks.push(...wt)

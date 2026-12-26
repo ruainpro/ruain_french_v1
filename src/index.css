@@ -101,3 +101,19 @@ button:not(:disabled) { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Lessons that move: blocks drop in, the taught word glows, pictures appear piece by piece */
+@keyframes drop { from { transform: translateY(-28px) scale(0.8); opacity: 0; } 70% { transform: translateY(3px); } to { transform: none; opacity: 1; } }
+.animate-drop { animation: drop 0.45s ease-out both; }
+@keyframes glow { 50% { transform: scale(1.12); box-shadow: 0 0 0 6px rgb(245 158 11 / 0.25); } }
+.animate-glow { animation: glow 0.9s ease-in-out 2; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.animate-shake { animation: shake 0.18s linear 2; }
+.pic-live > * > * { animation: drop 0.5s ease-out both; }
+.pic-live > * > :nth-child(2) { animation-delay: 0.25s; }
+.pic-live > * > :nth-child(3) { animation-delay: 0.5s; }
+.pic-live > * > :nth-child(4) { animation-delay: 0.75s; }
+.pic-live > * > :nth-child(n + 5) { animation-delay: 1s; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-drop, .animate-glow, .animate-shake, .animate-pop, .animate-slide-up, .pic-live > * > * { animation: none; }
+}

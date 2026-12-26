@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { course, findPath } from '../data/course'
+import { topicOfKey } from '../data/levels'
 import { download, useStore, type Note } from '../lib/store'
 import { normalize } from '../lib/progress'
 import { T, useT } from '../lib/i18n'
@@ -38,12 +39,13 @@ export default function NotebookPage() {
     const nq = normalize(q.trim())
     return notes
       .filter((n) => !tag || n.tags.includes(tag))
-      .filter((n) => !level || (n.lessonId && findPath(n.lessonId)?.level.id === level))
+      .filter((n) => !level || (n.lessonId && (findPath(n.lessonId)?.level.id ?? topicOfKey(n.lessonId)?.level.id) === level))
       .filter((n) => !nq || normalize(`${n.title} ${n.body} ${n.tags.join(' ')}`).includes(nq))
       .sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt)
   }, [notes, q, tag, level])
 
   const selected = notes.find((n) => n.id === selectedId)
+  const topicLink = selected?.lessonId ? topicOfKey(selected.lessonId) : undefined
   const select = (id: string | null) => setParams(id ? { id } : {}, { replace: false })
   const create = () => select(addNote({ tags: tag ? [tag] : [] }).id)
 
@@ -144,6 +146,11 @@ export default function NotebookPage() {
             <div className="rounded-2xl border border-fr-line bg-surface p-4 sm:p-6">
               <div className="mb-3 flex items-center gap-3 text-sm">
                 <button onClick={() => select(null)} className="font-semibold text-fr-link md:hidden">‹ <T k="back" /></button>
+                {topicLink && (
+                  <Link to={`/levels/${topicLink.level.id}/${topicLink.topic.id}`} className="ml-auto inline-flex items-center gap-1 rounded-full bg-fr-soft px-3 py-1 font-semibold text-fr-link hover:underline">
+                    {topicLink.topic.emoji} {topicLink.level.code} · {topicLink.topic.fr} ›
+                  </Link>
+                )}
                 {selected.lessonId && findPath(selected.lessonId)?.lesson && (
                   <Link
                     to={`/lesson/${selected.lessonId}${selected.section !== undefined ? `#s-${selected.section}` : ''}`}

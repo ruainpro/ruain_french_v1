@@ -36,6 +36,8 @@ export interface Progress {
   syllabus: string[]
   /** TEF / TCF simulator results, newest last */
   mocks: MockResult[]
+  /** Level topics: spaced review box 0–5 and when it is next due (ms) */
+  review: Record<string, { box: number; due: number }>
 }
 
 /** One finished section in the exam simulator. */
@@ -137,7 +139,7 @@ const defaultPrefs: Prefs = {
   showEn: true,
   showNp: true,
 }
-const defaultProgress: Progress = { best: legacy('best', {}), done: {}, days: [], practice: {}, memo: {}, mistakes: {}, known: [], skills: {}, syllabus: [], mocks: [] }
+const defaultProgress: Progress = { best: legacy('best', {}), done: {}, days: [], practice: {}, memo: {}, mistakes: {}, known: [], skills: {}, syllabus: [], mocks: [], review: {} }
 
 export const today = () => {
   const d = new Date()
@@ -172,6 +174,7 @@ interface Store {
   progress: Progress
   markDone: (lessonId: string, section: number) => void
   saveScore: (lessonId: string, score: number) => void
+  reviewTopic: (key: string, good: boolean) => void
   setLast: (lessonId: string, section: number) => void
   notes: Note[]
   addNote: (init?: Partial<Note>) => Note
@@ -240,6 +243,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const saveScore = useCallback((lessonId: string, score: number) => {
     setProgress((p) => (score <= (p.best[lessonId] ?? -1) ? p : { ...p, best: { ...p.best, [lessonId]: score } }))
+  }, [])
+
+  const reviewTopic = useCallback((key: string, good: boolean) => {
+    setProgress((p) => {
+      const cur = p.review[key]
+      // Repeating a topic before it is due does not push the next review further away
+      if (good && cur && cur.due > Date.now()) return p
+      const box = good ? Math.min((cur?.box ?? 0) + 1, INTERVALS.length - 1) : 0
+      return touchDay({ ...p, review: { ...p.review, [key]: { box, due: Date.now() + INTERVALS[box] * DAY } } })
+    })
   }, [])
 
   const setLast = useCallback((lessonId: string, section: number) => {
@@ -341,14 +354,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (Array.isArray(data.resources)) setResources(data.resources)
   }, [])
   const resetAll = useCallback(() => {
-    setProgress({ best: {}, done: {}, days: [], practice: {}, memo: {}, mistakes: {}, known: [], skills: {}, syllabus: [], mocks: [] })
+    setProgress({ best: {}, done: {}, days: [], practice: {}, memo: {}, mistakes: {}, known: [], skills: {}, syllabus: [], mocks: [], review: {} })
     setNotes([])
     setWords([])
     setResources([])
   }, [])
 
   const value: Store = {
-    prefs, setPref, progress, markDone, saveScore, setLast,
+    prefs, setPref, progress, markDone, saveScore, reviewTopic, setLast,
     notes, addNote, updateNote, deleteNote,
     words, isSaved, toggleWord, reviewWord, removeWord,
     savePractice, markMemo, recordAnswer, toggleKnown, recordSkill, toggleSyllabus, addMock,

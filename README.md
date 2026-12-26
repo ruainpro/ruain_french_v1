@@ -182,3 +182,12 @@ The site is published at `https://ruainpro.github.io/ruain_french_v1/`.
 ## 7. Install on iPhone / iPad
 
 Open the site in **Safari**, tap **Share**, then **Add to Home Screen**. It opens full-screen like an app and works offline after the first visit.
+
+## Your own PDF book
+
+"Learn by level → My book (PDF)" shows a PDF you own.
+
+- **On this computer:** put the file at `books.local/guide.pdf`. Git ignores this folder and the build never includes it.
+- **On the hosted site:** press "Choose your PDF once". The file stays in that browser only.
+
+Do not add the PDF to `public/` or commit it: the book is copyrighted.

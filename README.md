@@ -115,7 +115,7 @@ src/
 ├─ types.ts              ← the shape every lesson must follow
 ├─ index.css             ← colours (light + dark) and fonts
 └─ App.tsx               ← routes: /  /course  /lesson/:id  /practice  /notes  /words
-public/                  ← icons, _redirects (for Cloudflare)
+public/                  ← icons and redirect assets
 ```
 
 ## 5. Add a new lesson
@@ -139,42 +139,14 @@ To add a new unit or level, edit `course.ts`.
 - A new page: create it in `pages/`, add a `<Route>` in `App.tsx`, and (optionally) a tab in `NAV` in `components/Layout.tsx`.
 - New interface text: add a `key: ['English', 'नेपाली']` line to `lib/i18n.tsx` and use `<T k="key" />`.
 
-## 6. Deploy (free) with Cloudflare Pages
-
-**First time:**
-1. Create a **private** repository on GitHub (e.g. `french-course`).
-2. In this folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "First version"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/french-course.git
-   git push -u origin main
-   ```
-3. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and choose the repo.
-   - Framework preset: **Vite** (or None)
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = `22`
-4. Click **Deploy**. You get a link like `french-course.pages.dev`.
-5. (Optional) Add your own domain under **Custom domains**.
-
-**Every update after that:**
-```bash
-git add .
-git commit -m "Add lesson 2"
-git push
-```
-Cloudflare rebuilds and publishes automatically in about a minute. Pushing to another branch gives you a separate preview link for testing.
-
-## 6b. Deploy with GitHub Pages (current setup)
+## 6. Deploy with GitHub Pages
 
 The site is published at `https://ruainpro.github.io/ruain_french_v1/`.
 
 - `vite.config.ts` has `base: '/ruain_french_v1/'` (must match the repository name), and the router uses the same base automatically.
 - `.github/workflows/deploy.yml` builds the site and publishes `dist/` on every push to `main`.
-- **One-time:** on GitHub open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions** (not "Deploy from a branch", which shows a blank page because it serves the unbuilt source).
+- **One-time repository setting:** open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+- A new push to `main` must never require a manual redeploy.
 - Check progress in the repository's **Actions** tab. The site updates about a minute after a successful run.
 
 > If the page is blank locally, check `node -v`. It must be 22 or newer: run `nvm use` in this folder.

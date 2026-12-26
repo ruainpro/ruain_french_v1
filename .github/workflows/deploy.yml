@@ -1,5 +1,5 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
-# One-time setup on GitHub: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# Builds and publishes the site to GitHub Pages on every push to main.
+# GitHub Pages must use Source: "GitHub Actions" in repository settings.
 name: Deploy to GitHub Pages
 
 on:

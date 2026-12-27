@@ -309,10 +309,9 @@ export default function WritingPad() {
           onClick={() => setOpen(true)}
           title="Writing pad (Alt+W)"
           aria-label="Open writing pad"
-          className="fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] right-4 z-30 flex items-center gap-2 rounded-full bg-fr-blue px-4 py-3 font-semibold text-white shadow-lg ring-4 ring-white/60 hover:opacity-95 print:hidden"
+          className="fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] right-4 z-30 flex items-center justify-center size-13 rounded-full bg-fr-blue text-xl font-semibold text-white shadow-lg ring-4 ring-white/60 hover:opacity-95 print:hidden"
         >
           <span aria-hidden>✍️</span>
-          <span className="hidden sm:inline"><Bi en="Write & check" np="लेख्नुहोस्" /></span>
         </button>
       )}
 

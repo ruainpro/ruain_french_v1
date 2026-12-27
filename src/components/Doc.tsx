@@ -1,6 +1,6 @@
 // Docs-page building blocks (W3Schools-style): one topic per page, short text, grey Example boxes,
 // coloured Note boxes, "Try it Yourself »" buttons and ❮ Previous / Next ❯ navigation.
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { neighboursOf } from '../data/sections'
 import { useStore } from '../lib/store'
@@ -48,7 +48,7 @@ export function PrevNext() {
   const { pathname, search } = useLocation()
   const { prev, next } = neighboursOf(pathname, search)
   return (
-    <div className="my-5 flex items-center justify-between gap-2 print:hidden">
+    <div className="prev-next mb-5 mt-10 flex items-center justify-between gap-2 print:hidden">
       {prev ? (
         <Link to={prev.path} title={prev.en} className="btn bg-bar text-white hover:opacity-90">❮ <T k="previous" /></Link>
       ) : <span />}
@@ -69,7 +69,7 @@ export function DocTitle({ title, lead, fr, eyebrow }: { title: Text; lead?: Tex
       <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">
         <Bi en={title.en} np={title.np} />
       </h1>
-      {prefs.uiLang === 'both' && <div className="mt-1 font-np text-lg text-fr-mute">{title.np}</div>}
+      {prefs.uiLang === 'both' && title.np !== title.en && <div className="mt-1 font-np text-lg text-fr-mute">{title.np}</div>}
       {fr && <FrTag text={fr} className="mt-3" />}
       {lead && <p className="mt-4 text-[17px] leading-7"><BT t={lead} /></p>}
     </header>
@@ -78,10 +78,27 @@ export function DocTitle({ title, lead, fr, eyebrow }: { title: Text; lead?: Tex
 
 export function H2({ t, id }: { t: Text; id?: string }) {
   return (
-    <>
-      <hr className="my-8 border-fr-line" />
-      <h2 id={id} className="mb-3 scroll-mt-28 font-display text-2xl font-bold"><Bi en={t.en} np={t.np} /></h2>
-    </>
+    <h2 id={id} className="mb-3 mt-10 scroll-mt-28 font-display text-2xl font-bold"><Bi en={t.en} np={t.np} /></h2>
+  )
+}
+
+/** Extra material, folded away until the learner wants it. */
+export function More({ t, children, open = false }: { t: Text; children: ReactNode; open?: boolean }) {
+  const [seen, setSeen] = useState(open)
+  return (
+    <details open={open} onToggle={(e) => e.currentTarget.open && setSeen(true)} data-more className="fold my-5 rounded-xl border border-fr-line">
+      <summary className="flex min-h-12 items-center gap-3 px-4 py-3 font-semibold hover:text-fr-link"><span className="flex-1"><Bi en={t.en} np={t.np} /></span><span className="fold-arrow text-fr-mute" aria-hidden="true">❯</span></summary>
+      {seen && <div className="px-4 pb-4">{children}</div>}
+    </details>
+  )
+}
+
+/** Tabs that show one thing at a time. */
+export function Tabs<K extends string>({ tabs, on, pick, label }: { tabs: readonly { id: K; icon: string; en: string; np: string }[]; on: K; pick: (id: K) => void; label: string }) {
+  return (
+    <div role="tablist" aria-label={label} className="my-5 flex gap-1 overflow-x-auto rounded-xl bg-fr-soft p-1 print:hidden">
+      {tabs.map((x) => <button key={x.id} role="tab" data-tab={x.id} aria-selected={x.id === on} onClick={() => pick(x.id)} className={`min-h-11 flex-1 rounded-lg px-1 py-1 text-sm font-semibold sm:px-3 sm:text-[15px] ${x.id === on ? 'bg-surface text-fr-link shadow-sm' : 'text-fr-mute hover:text-fr-link'}`}><span className="block sm:inline" aria-hidden="true">{x.icon}</span> <Bi en={x.en} np={x.np} /></button>)}
+    </div>
   )
 }
 

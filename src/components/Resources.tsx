@@ -1,4 +1,5 @@
 // "My links & references": add, show and manage learner links, connected to a level, lesson or section.
+import { youtubeId } from '../lib/my'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { safeUrl, useStore, type Resource, type ResourceKind } from '../lib/store'
@@ -25,12 +26,6 @@ export function guessKind(url: string): ResourceKind {
   if (/\.pdf($|\?)|books\.google|dictionary|wordreference|larousse/.test(u)) return 'book'
   if (/quiz|exerci|conjug|kahoot|quizlet/.test(u)) return 'exercise'
   return 'article'
-}
-
-/** YouTube video id, for the built-in player. */
-export function youtubeId(url: string) {
-  const m = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/.exec(url)
-  return m?.[1]
 }
 
 const host = (url: string) => {

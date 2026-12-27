@@ -82,7 +82,7 @@ export default function ProgressPage() {
         <span className="hidden shrink-0 text-sm font-semibold text-fr-link sm:inline"><T k="learnMore" /> ›</span>
       </Link>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="space-y-6">
           {/* Continue */}
           {resume && (

@@ -14,10 +14,11 @@ import { speak } from '../lib/speech'
 import { recognitionSupported } from '../lib/listen'
 import { frToDev } from '../lib/devanagari'
 import { Bi } from '../lib/i18n'
-import { BT, DocPage, DocTitle, Example, ExLine, H2, Note, P, PrevNext, UL } from '../components/Doc'
+import { BT, DocPage, DocTitle, Example, ExLine, H2, More, Note, P, PrevNext, Tabs, UL } from '../components/Doc'
 import PicView, { Formula } from '../components/LevelPics'
 import StoryPlay from '../components/StoryPlay'
 import TopicGames, { GAMES } from '../components/TopicGames'
+import AddToMy from '../components/AddToMy'
 import TopicNote from '../components/TopicNote'
 import BookPage from './BookPage'
 import TypeCheck from '../components/TypeCheck'
@@ -79,13 +80,6 @@ function RowTable({ rows }: { rows: Row[] }) {
   )
 }
 
-const TOOLS: { icon: string; to: string; en: string; np: string; use: { en: string; np: string }; when: { en: string; np: string } }[] = [
-  { icon: '🎯', to: '/levels/a0', en: 'Levels (this section)', np: 'स्तर (यही खण्ड)', use: { en: 'Your main course. Follow it in order.', np: 'तपाईंको मुख्य कोर्स। क्रमैसँग पढ्नुहोस्।' }, when: { en: 'Every day, 1 topic', np: 'हरेक दिन १ विषय' } },
-  { icon: '👂', to: '/practice/sounds', en: 'Pronunciation Lab', np: 'उच्चारण ल्याब', use: { en: 'Train the sounds Nepali speakers mix up.', np: 'नेपालीभाषीले झुक्किने आवाजको अभ्यास।' }, when: { en: '5 minutes a day during A0', np: 'A0 मा दिनको ५ मिनेट' } },
-  { icon: '📚', to: '/lists', en: 'Vocabulary bank', np: 'शब्द भण्डार', use: { en: 'Words by theme. Learn nouns with un / une.', np: 'विषयअनुसार शब्द। नाम un / une सँगै सिक्नुहोस्।' }, when: { en: '8 to 10 words a day', np: 'दिनको ८-१० शब्द' } },
-  { icon: '🏁', to: '/practice/exam', en: 'Exam simulator', np: 'परीक्षा सिमुलेटर', use: { en: 'TEF / TCF style tests with a timer.', np: 'समयसहित TEF / TCF शैलीको परीक्षा।' }, when: { en: 'Once a week, from the end of A1', np: 'A1 को अन्त्यबाट हप्तामा एक पटक' } },
-]
-
 function AllLevels() {
   const { progress } = useStore()
   const next = nextTopic(progress.done)
@@ -134,19 +128,7 @@ function AllLevels() {
         })}
       </div>
 
-      <H2 t={{ en: "👩‍🏫 Your teacher's advice: what to use", np: '👩‍🏫 शिक्षकको सल्लाह: के प्रयोग गर्ने' }} />
-      <P t={{ en: 'The levels are the best choice for you, because everything is in order and explained in Nepali. Use the other parts only to support them.', np: 'तपाईंका लागि स्तर खण्ड नै उत्तम हो, किनभने सबै क्रममा र नेपालीमा बुझाइएको छ। अरू भाग सहयोगका लागि मात्र।' }} />
-      <div className="my-4 space-y-2">
-        {TOOLS.map((x) => (
-          <Link key={x.to} to={x.to} className="grid gap-x-4 gap-y-1 rounded-lg border border-fr-line p-3 hover:border-fr-blue sm:grid-cols-[13rem_1fr_11rem]">
-            <span className="font-semibold text-fr-link">{x.icon} <Bi en={x.en} np={x.np} /></span>
-            <span><BT t={x.use} /></span>
-            <span className="text-sm font-semibold text-fr-mute"><BT t={x.when} /></span>
-          </Link>
-        ))}
-      </div>
-
-      <H2 t={{ en: '⏰ How to study one topic (about 45 minutes)', np: '⏰ एउटा विषय कसरी पढ्ने (करिब ४५ मिनेट)' }} />
+      <More t={{ en: '⏰ How to study one topic (45 minutes)', np: '⏰ एउटा विषय कसरी पढ्ने (४५ मिनेट)' }}>
       <ol className="my-3 list-decimal space-y-2 pl-6 leading-7 marker:font-bold marker:text-fr-link">
         {[
           { en: '15 min · Step 1, Learn: play the animation, read why, say the examples aloud.', np: '१५ मिनेट · चरण १, सिक्ने: एनिमेसन चलाउनुहोस्, किन पढ्नुहोस्, उदाहरण भन्नुहोस्।' },
@@ -157,7 +139,8 @@ function AllLevels() {
         ].map((x) => <li key={x.en}><BT t={x} /></li>)}
       </ol>
 
-      <H2 t={{ en: '🌍 Best help outside this site', np: '🌍 यो साइटबाहिरको उत्तम सहयोग' }} />
+      </More>
+      <More t={{ en: '🌍 Best free help on other sites', np: '🌍 अरू साइटको निःशुल्क सहयोग' }}>
       <ul className="my-3 space-y-2 leading-7">
         {([
           ['https://www.youtube.com/@theperfectfrenchwithdylane', 'The perfect French with Dylane', { en: 'Best for you: short free videos in English, one rule at a time. They are linked in every topic.', np: 'तपाईंका लागि उत्तम: अङ्ग्रेजीमा छोटा निःशुल्क भिडियो, एक पटकमा एउटा नियम। हरेक विषयमा जोडिएका छन्।' }],
@@ -167,7 +150,7 @@ function AllLevels() {
           <li key={url}><a href={url} target="_blank" rel="noreferrer" className="font-semibold text-fr-link hover:underline">{name} ↗</a> <BT t={why} /></li>
         ))}
       </ul>
-      <Note tone="tip"><BT t={{ en: 'Choose one course and one video teacher, and stay with them. Changing apps every week is the most common reason beginners stop.', np: 'एउटा कोर्स र एउटा भिडियो शिक्षक छान्नुहोस् र त्यसैमा रहनुहोस्। हरेक हप्ता एप फेर्नाले धेरै जना बीचमै रोकिन्छन्।' }} /></Note>
+      </More>
       <PrevNext />
     </DocPage>
   )
@@ -199,6 +182,7 @@ function LevelHome({ level }: { level: LevelInfo }) {
             </li>
           ))}
         </ul>
+        <PrevNext />
       </DocPage>
     )
   }
@@ -214,16 +198,8 @@ function LevelHome({ level }: { level: LevelInfo }) {
         <Link to={`/levels/${level.id}/pictures`} className="btn btn-secondary">🖼️ <Bi en="Memory pictures" np="सम्झने चित्र" /></Link>
         <Link to={`/levels/${level.id}/test`} className="btn btn-secondary">🏁 <Bi en="Final test" np="अन्तिम परीक्षा" />{best !== undefined && ` · ${best}/${testSize(level)}`}</Link>
       </div>
-      <Note tone="tip" label={<Bi en="How to study one topic" np="एउटा विषय कसरी पढ्ने" />}>
-        <UL items={[
-          { en: 'Read "how it is formed" and "why", then say every example aloud after the audio.', np: '"कसरी बन्छ" र "किन" पढ्नुहोस्, अनि हरेक उदाहरण आवाजपछि दोहोर्याउनुहोस्।' },
-          { en: 'Close your eyes and see the picture. If you can draw it, you know it.', np: 'आँखा चिम्लेर चित्र सम्झनुहोस्। कोर्न सक्नुभयो भने सिक्नुभयो।' },
-          { en: 'Type and check the sentences, do the quiz, and do the quiz again tomorrow and after one week.', np: 'वाक्य टाइप गरी जाँच्नुहोस्, क्विज गर्नुहोस्, अनि भोलि र एक हप्तापछि फेरि क्विज गर्नुहोस्।' },
-        ]} />
-      </Note>
       {level.groups.map((g) => (
-        <section key={g.id}>
-          <h2 className="mb-3 mt-8 font-display text-2xl font-bold">{g.emoji} <Bi en={g.en} np={g.np} /></h2>
+        <More key={g.id} open={next ? g.topics.includes(next) : false} t={{ en: `${g.emoji} ${g.en} · ${g.topics.filter((x) => isDone(x.id)).length}/${g.topics.length}`, np: `${g.emoji} ${g.np} · ${g.topics.filter((x) => isDone(x.id)).length}/${g.topics.length}` }}>
           <div className="grid gap-3 sm:grid-cols-2">
             {g.topics.map((x) => (
               <Link key={x.id} to={`/levels/${level.id}/${x.id}`} className="card flex items-start gap-3 p-4 transition hover:border-fr-blue">
@@ -239,7 +215,7 @@ function LevelHome({ level }: { level: LevelInfo }) {
               </Link>
             ))}
           </div>
-        </section>
+        </More>
       ))}
       {level.id === 'a1' && <Note label={<Bi en="More reading" np="थप पढ्न" />}>
         <a href="https://www.lawlessfrench.com/tag/a1/" target="_blank" rel="noreferrer" className="font-semibold text-fr-link hover:underline">Lawless French · A1 ↗</a>
@@ -254,6 +230,12 @@ const STEPS = [
   { id: 'watch', icon: '🎬', en: 'Watch and read', np: 'हेर्ने र पढ्ने' },
   { id: 'practise', icon: '🎮', en: 'Practise', np: 'अभ्यास' },
   { id: 'remember', icon: '🧠', en: 'Remember', np: 'सम्झने' },
+] as const
+
+const PLAY = [
+  { id: 'type', icon: '⌨️', en: 'Type', np: 'टाइप' },
+  { id: 'games', icon: '🎮', en: 'Games', np: 'खेल' },
+  { id: 'quiz', icon: '✅', en: 'Quiz', np: 'क्विज' },
 ] as const
 
 function LivePicture({ topic }: { topic: Topic }) {
@@ -274,6 +256,7 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
   const why = WHY[topic.id]
   const usage = USAGE[topic.id] ?? []
   const [step, setStep] = useState(0)
+  const [play, setPlay] = useState<(typeof PLAY)[number]['id']>('type')
   const top = useRef<HTMLDivElement>(null)
   const open = (n: number) => {
     setStep(n)
@@ -286,7 +269,6 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
   return (
     <DocPage>
       <DocTitle eyebrow={`${level.code} · ${topics.indexOf(topic) + 1} / ${topics.length}${done ? ' · ✅' : ''}`} title={{ en: `${topic.emoji} ${topic.en}`, np: topic.np }} fr={topic.fr} lead={topic.what} />
-      <PrevNext />
 
       <div ref={top} role="tablist" aria-label="Steps" className="my-4 grid scroll-mt-28 grid-cols-2 gap-2 sm:grid-cols-4 print:hidden">
         {STEPS.map((x, n) => (
@@ -306,7 +288,7 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
           <ol className="my-3 list-decimal space-y-3 pl-6 text-[16px] leading-7 marker:font-bold marker:text-fr-link">
             {topic.how.map((x) => <li key={x.en}><BT t={x} /></li>)}
           </ol>
-          <RowTable rows={topic.table} />
+          <More t={{ en: '📋 Table with sound', np: '📋 आवाजसहित तालिका' }}><RowTable rows={topic.table} /></More>
 
           <H2 t={{ en: '❓ Why French does this', np: '❓ फ्रेन्चमा किन यस्तो' }} />
           <P t={topic.why} />
@@ -327,7 +309,7 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
             {topic.ex.map(([fr, en, np]) => <ExLine key={fr} fr={fr} t={{ en, np }} />)}
           </Example>
 
-          <H2 t={{ en: '🌆 Where you will use it', np: '🌆 कहाँ प्रयोग हुन्छ' }} />
+          <More t={{ en: '🌆 Where you will use it', np: '🌆 कहाँ प्रयोग हुन्छ' }}>
           <div className="grid gap-3 sm:grid-cols-3">
             {usage.map(({ place, row }) => (
               <button key={row[0]} onClick={() => speak(row[0])} className="card p-4 text-left transition hover:-translate-y-1 hover:border-fr-blue">
@@ -337,6 +319,7 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
               </button>
             ))}
           </div>
+          </More>
           {recognitionSupported() && (
             <div className="my-3 flex flex-wrap items-center gap-3">
               <span className="text-sm"><Bi en="Say the first example:" np="पहिलो उदाहरण भन्नुहोस्:" /></span>
@@ -362,14 +345,10 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
 
       {id === 'practise' && (
         <div className="animate-slide-up">
-          <H2 t={{ en: '⌨️ Type and check', np: '⌨️ टाइप गरेर जाँच्नुहोस्' }} />
-          <TypeCheck topic={drill} level={level.code} />
-          <H2 t={{ en: '🎮 Games', np: '🎮 खेल' }} />
-          <TopicGames topic={topic} storeKey={key} />
-          <H2 t={{ en: '✅ Final quiz of this topic', np: '✅ यो विषयको अन्तिम क्विज' }} />
-          <Quiz key={key} lessonId={key} questions={topic.quiz} onFinish={(score, total) => { markDone(key, 0); reviewTopic(key, score / total >= 0.6) }} />
-          <H2 t={{ en: '🎯 Mission for today', np: '🎯 आजको काम' }} />
-          <Note tone="tip" label={<Bi en="Use it in real life" np="साँचो जीवनमा प्रयोग" />}><BT t={MISSION[topic.id]} /></Note>
+          <Tabs tabs={PLAY} on={play} pick={setPlay} label="Practice" />
+          {play === 'type' && <TypeCheck topic={drill} level={level.code} />}
+          {play === 'games' && <TopicGames topic={topic} storeKey={key} />}
+          {play === 'quiz' && <Quiz key={key} lessonId={key} questions={topic.quiz} onFinish={(score, total) => { markDone(key, 0); reviewTopic(key, score / total >= 0.6) }} />}
         </div>
       )}
 
@@ -379,6 +358,7 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
           <Formula lines={topic.formula} />
           <Note tone="tip" label={<Bi en="Memory trick" np="सम्झने तरिका" />}><BT t={topic.memo} /></Note>
           <TopicNote key={key} storeKey={key} title={`${level.code} · ${topic.en}`} level={level.code} />
+          <AddToMy key={`my-${key}`} topicId={topic.id} storeKey={key} title={`${level.code} · ${topic.en}`} />
           <H2 t={{ en: '💡 Tips and tricks', np: '💡 सुझाव र जुक्ति' }} />
           <UL items={topic.tips} />
           <H2 t={{ en: '⚠️ Common mistakes', np: '⚠️ सामान्य गल्ती' }} />
@@ -393,6 +373,8 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
               </div>
             ))}
           </div>
+          <H2 t={{ en: '🎯 Mission for today', np: '🎯 आजको काम' }} />
+          <P t={MISSION[topic.id]} />
           <H2 t={{ en: '🔁 Next review', np: '🔁 अर्को दोहोर्याइ' }} />
           <P t={rev
             ? { en: `Come back on ${new Date(rev.due).toLocaleDateString()}. The site puts this topic in "Review today" for you.`, np: `${new Date(rev.due).toLocaleDateString()} मा फर्कनुहोस्। यो विषय "आजको दोहोर्याइ" मा आफैँ आउँछ।` }

@@ -1,0 +1,251 @@
+// My learning › My course:  /my/unit/0.1  map   …/<lesson>?step=2  one lesson in 4 short steps   …/games   …/test   …/summary
+import { useState } from 'react'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { topicKey } from '../data/levels'
+import { getUnit, unitKey } from '../data/units'
+import { LESSON_SIGNS } from '../data/units/wordbank'
+import type { MarkId } from '../data/units/letters'
+import type { Unit, UnitLesson } from '../data/units/types'
+import { frToDev } from '../lib/devanagari'
+import { Bi } from '../lib/i18n'
+import { speak } from '../lib/speech'
+import { useStore } from '../lib/store'
+import { useMy } from '../lib/useMy'
+import { BT, DocPage, DocTitle, Example, ExLine, H2, More, Note, PrevNext, Tabs, UL } from '../components/Doc'
+import FrameStory from '../components/FrameStory'
+import { AccentMixer, CounterDialog, LetterBoard, LetterGames, SpellTool } from '../components/LetterTools'
+import MyPractice from '../components/MyPractice'
+import Quiz from '../components/Quiz'
+import { AccentFinder, RuleList, RulesQuiz } from '../components/RuleBook'
+import SayCheck from '../components/SayCheck'
+import TopicNote from '../components/TopicNote'
+import UnitPoster, { LessonCard } from '../components/UnitSummary'
+import WordExplorer from '../components/WordExplorer'
+import VideoBox from '../components/VideoBox'
+
+const MIX: Record<string, MarkId> = { aigu: 'aigu', grave: 'grave', circonflexe: 'circ', 'trema-cedille': 'cedille' }
+const useDone = (unit: Unit) => {
+  const { progress } = useStore()
+  return (id: string) => !!progress.done[unitKey(unit.id, id)]?.length
+}
+
+/** The road through the unit: one stop per lesson, then practice, test and summary */
+function UnitMap({ unit }: { unit: Unit }) {
+  const { progress } = useStore()
+  const done = useDone(unit)
+  const stops = [
+    ...unit.lessons.map((l) => ({ id: l.id, sign: l.sign.length > 4 ? '🗣️' : l.sign, en: l.en, np: l.np, ok: done(l.id) })),
+    { id: 'games', sign: '🎮', en: 'Practise', np: 'अभ्यास', ok: (progress.memo[`${unitKey(unit.id, 'games')}:0`]?.length ?? 0) > 0 },
+    { id: 'test', sign: '✅', en: 'Unit test', np: 'एकाइ परीक्षा', ok: done('test') },
+    { id: 'summary', sign: '🏁', en: 'Summary in pictures', np: 'चित्रमा सारांश', ok: false },
+  ]
+  const next = unit.lessons.find((l) => !done(l.id))?.id ?? (done('test') ? 'summary' : 'test')
+  const now = stops.find((s) => s.id === next)!
+  return (
+    <DocPage>
+      <DocTitle eyebrow={<Bi en={unit.stage.en} np={unit.stage.np} />} title={{ en: `${unit.id} ${unit.en}`, np: unit.np }} lead={unit.goal} />
+      <Link data-start to={`/my/unit/${unit.id}/${next}`} className="btn btn-primary my-5 min-h-13 px-6 text-lg">▶ <Bi en={`Start: ${now.en}`} np={`सुरु: ${now.np}`} /></Link>
+      <ol data-map className="relative my-4 max-w-xl before:absolute before:bottom-8 before:left-8 before:top-8 before:border-l-4 before:border-dashed before:border-fr-line">
+        {stops.map((s) => (
+          <li key={s.id} className="relative py-2">
+            <Link data-lesson={s.id} to={`/my/unit/${unit.id}/${s.id}`} aria-current={s.id === next ? 'step' : undefined} className="group flex items-center gap-4 rounded-2xl pr-3">
+              <span lang="fr" className={`grid size-16 shrink-0 place-items-center rounded-full border-4 font-display text-xl font-bold transition group-hover:scale-110 ${s.ok ? 'border-green-700 bg-green-700 text-white' : s.id === next ? 'animate-glow border-amber-500 bg-amber-300 text-ink' : 'border-fr-line bg-surface text-fr-link'}`}>{s.ok ? '✓' : s.sign}</span>
+              <span className="min-w-0 text-[17px] font-semibold group-hover:text-fr-link"><BT t={s} /></span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </DocPage>
+  )
+}
+
+const STEPS = [
+  { id: 'watch', icon: '🎬', en: 'Watch', np: 'हेर्ने' },
+  { id: 'why', icon: '💡', en: 'Understand', np: 'बुझ्ने' },
+  { id: 'try', icon: '🔤', en: 'Words', np: 'शब्द' },
+  { id: 'quiz', icon: '✅', en: 'Quiz', np: 'क्विज' },
+] as const
+
+function LessonView({ unit, lesson, n }: { unit: Unit; lesson: UnitLesson; n: number }) {
+  const { markDone } = useStore()
+  const { my, addItem } = useMy()
+  const [params] = useSearchParams()
+  const [passed, setPassed] = useState(false)
+  const step = Math.min(STEPS.length, Math.max(1, Math.trunc(Number(params.get('step'))) || 1)) - 1
+  const id = STEPS[step].id
+  const key = unitKey(unit.id, lesson.id)
+  const base = `/my/unit/${unit.id}`
+  const title = `${unit.id} · ${lesson.en}`
+  const kept = my.items.some((i) => i.kind === 'words' && i.title === title)
+  const after = unit.lessons[n]
+  const signs = LESSON_SIGNS[lesson.id]
+  const to = (k: number) => `${base}/${lesson.id}${k ? `?step=${k + 1}` : ''}`
+  return (
+    <DocPage>
+      <DocTitle eyebrow={<Bi en={`Lesson ${n} of ${unit.lessons.length}`} np={`पाठ ${n} / ${unit.lessons.length}`} />} title={{ en: lesson.en, np: lesson.np }} />
+      <nav aria-label="Steps" className="my-5 grid grid-cols-4 gap-1.5 print:hidden">
+        {STEPS.map((x, k) => (
+          <Link key={x.id} data-go={x.id} to={to(k)} aria-current={k === step ? 'step' : undefined} className={`border-t-4 pt-2 text-center text-sm font-semibold sm:text-[15px] ${k === step ? 'border-fr-blue text-fr-link' : k < step ? 'border-green-600 text-fr-mute' : 'border-fr-line text-fr-mute hover:border-fr-blue'}`}><span className="block text-xl sm:inline sm:text-base" aria-hidden="true">{x.icon}</span> <Bi en={x.en} np={x.np} /></Link>
+        ))}
+      </nav>
+
+      <div key={id} className="animate-slide-up">
+        {id === 'watch' && (
+          <>
+            <p className="text-[17px] leading-7"><BT t={lesson.what} /></p>
+            <FrameStory scenes={lesson.scenes} />
+            <H2 t={{ en: 'Video', np: 'भिडियो' }} />
+            <VideoBox only={lesson.video} search={lesson.video.title} />
+            <More t={{ en: '📝 My note', np: '📝 मेरो नोट' }}><TopicNote storeKey={key} title={title} level="A0" /></More>
+          </>
+        )}
+
+        {id === 'why' && (
+          <>
+            <H2 t={{ en: 'How it works', np: 'कसरी काम गर्छ' }} />
+            <ol className="my-3 list-decimal space-y-3 pl-6 text-[17px] leading-7 marker:font-bold marker:text-fr-link">{lesson.how.map((x) => <li key={x.en}><BT t={x} /></li>)}</ol>
+            <Note tone="note" label={<Bi en="Why?" np="किन?" />}><BT t={lesson.why} /></Note>
+            <Note tone="tip" label={<Bi en="Memory trick" np="सम्झने तरिका" />}><BT t={lesson.trick} /></Note>
+            <More t={{ en: '💡 More tips', np: '💡 थप सुझाव' }}><UL items={lesson.tips} /></More>
+            <More t={{ en: '⚠️ Common mistakes', np: '⚠️ सामान्य गल्ती' }}>
+              <ul className="divide-y divide-fr-line">
+                {lesson.wrong.map((w) => <li key={w.no} className="py-3"><div className="flex flex-wrap gap-x-5 text-lg font-semibold" lang="fr"><span className="text-fr-red">❌ {w.no}</span><span className="text-green-700 dark:text-green-400">✅ {w.yes}</span></div><BT t={w.why} /></li>)}
+              </ul>
+            </More>
+          </>
+        )}
+
+        {id === 'try' && (
+          <>
+            {lesson.tool === 'board' && <LetterBoard />}
+            {lesson.tool === 'spell' && <SpellTool />}
+            <H2 t={{ en: 'Listen and say', np: 'सुन्नुहोस् र भन्नुहोस्' }} />
+            <ul className="divide-y divide-fr-line">
+              {lesson.words.map(([fr, en, np]) => (
+                <li key={fr} className="flex items-center gap-3 py-2.5">
+                  <button onClick={() => speak(fr)} aria-label={`Listen: ${fr}`} className="grid size-10 shrink-0 place-items-center rounded-full bg-fr-soft hover:bg-fr-blue">🔊</button>
+                  <span className="min-w-0 flex-1"><b lang="fr" className="text-lg text-fr-link">{fr}</b> <span className="font-np text-sm text-fr-mute">{frToDev(fr)}</span><span className="block text-[15px]">{en} · <span className="font-np">{np}</span></span></span>
+                  <SayCheck text={fr} />
+                </li>
+              ))}
+            </ul>
+            <button data-keep disabled={kept} onClick={() => addItem({ section: 'pronunciation', kind: 'words', title, ex: lesson.words.map((w) => w.join(' = ')).join('\n') })} className="btn btn-ghost mt-2 text-sm disabled:opacity-60">{kept ? <>✓ <Bi en="Kept in my notebook" np="मेरो कापीमा राखियो" /></> : <>➕ <Bi en="Keep in my notebook" np="मेरो कापीमा राख्नुहोस्" /></>}</button>
+            <Example title={<Bi en="In real life" np="साँचो जीवनमा" />}>{lesson.ex.map(([fr, en, np]) => <ExLine key={fr} fr={fr} t={{ en, np }} />)}</Example>
+            {lesson.tool === 'spell' && <More t={{ en: '🏥 At the clinic: a dialogue', np: '🏥 क्लिनिकमा: संवाद' }}><CounterDialog /></More>}
+            {signs && lesson.id !== 'alphabet' && <More t={{ en: '📚 More words, by rule', np: '📚 थप शब्द, नियमअनुसार' }}><WordExplorer ids={signs} /></More>}
+            {MIX[lesson.id] && <More t={{ en: '🧪 Mix a letter and an accent', np: '🧪 अक्षर र accent मिसाउनुहोस्' }}><AccentMixer start={MIX[lesson.id]} /></More>}
+          </>
+        )}
+
+        {id === 'quiz' && (
+          <>
+            <Quiz lessonId={key} questions={lesson.quiz} onFinish={(ok, total) => { const good = ok / total >= 0.75; setPassed(good); if (good) markDone(key, 0) }} />
+            {passed && <section data-passed className="my-6 max-w-md"><h2 className="mb-3 font-display text-2xl font-bold">🎉 <Bi en="Remember this picture" np="यो चित्र सम्झनुहोस्" /></h2><LessonCard lesson={lesson} n={n} /></section>}
+            <More t={{ en: '⌨️ More practice with these words', np: '⌨️ यी शब्दको थप अभ्यास' }}><MyPractice lines={lesson.words.map(([fr, en, np]) => ({ fr, en, np }))} /></More>
+          </>
+        )}
+      </div>
+
+      <div className="mt-10 flex items-center justify-between gap-3 print:hidden">
+        <Link to={step ? to(step - 1) : base} className="btn btn-ghost">❮ <Bi en="Back" np="पछाडि" /></Link>
+        {step < STEPS.length - 1
+          ? <Link data-step to={to(step + 1)} className="btn btn-primary min-h-13 px-6 text-lg"><Bi en={`Next: ${STEPS[step + 1].en}`} np={`अर्को: ${STEPS[step + 1].np}`} /> ❯</Link>
+          : <Link data-step to={`${base}/${after?.id ?? 'games'}`} className="btn btn-primary min-h-13 px-6 text-lg">{after ? <Bi en="Next lesson" np="अर्को पाठ" /> : <Bi en="Practise" np="अभ्यास" />} ❯</Link>}
+      </div>
+    </DocPage>
+  )
+}
+
+const PLAY = [
+  { id: 'games', icon: '🎮', en: 'Games', np: 'खेल' },
+  { id: 'words', icon: '📚', en: 'Words', np: 'शब्द' },
+  { id: 'mix', icon: '🧪', en: 'Accents', np: 'accent' },
+] as const
+function PractisePage({ unit, start }: { unit: Unit; start: (typeof PLAY)[number]['id'] }) {
+  const [tab, setTab] = useState(start)
+  return (
+    <DocPage>
+      <DocTitle title={{ en: '🎮 Practise', np: 'अभ्यास' }} lead={{ en: 'Five minutes a day. Win a ⭐ in each game.', np: 'दिनको पाँच मिनेट। हरेक खेलमा ⭐ जित्नुहोस्।' }} />
+      <Tabs tabs={PLAY} on={tab} pick={setTab} label="Practice" />
+      {tab === 'games' && <LetterGames storeKey={unitKey(unit.id, 'games')} />}
+      {tab === 'words' && <WordExplorer />}
+      {tab === 'mix' && <AccentMixer />}
+      <PrevNext />
+    </DocPage>
+  )
+}
+
+function UnitTest({ unit }: { unit: Unit }) {
+  const { markDone, reviewTopic } = useStore()
+  const [passed, setPassed] = useState(false)
+  const key = unitKey(unit.id, 'test')
+  return (
+    <DocPage>
+      <DocTitle title={{ en: '✅ Unit test', np: 'एकाइ परीक्षा' }} lead={{ en: `${unit.test.length} questions. You pass with 80%.`, np: `${unit.test.length} प्रश्न। ८०% मा उत्तीर्ण।` }} />
+      <div className="mt-6"><Quiz lessonId={key} questions={unit.test} onFinish={(ok, total) => {
+        const good = ok / total >= 0.8
+        setPassed(good)
+        if (!good) return
+        markDone(key, 0)
+        // The level course has a short topic on the same subject: count it as learned, and let it come back for review
+        const topic = topicKey('a0', 'alphabet')
+        markDone(topic, 0)
+        reviewTopic(topic, true)
+      }} /></div>
+      {passed && <Link data-finished to={`/my/unit/${unit.id}/summary`} className="animate-pop my-6 flex max-w-2xl items-center gap-4 rounded-2xl bg-green-700 p-5 text-white hover:opacity-95"><span className="text-5xl" aria-hidden="true">🏆</span><span className="flex-1 font-display text-xl font-bold"><Bi en="You passed the unit test! See the summary in pictures" np="परीक्षा उत्तीर्ण! चित्रमा सारांश हेर्नुहोस्" /></span><span aria-hidden="true">❯</span></Link>}
+      <PrevNext />
+    </DocPage>
+  )
+}
+
+const SUM = [
+  { id: 'pictures', icon: '🖼️', en: 'Pictures', np: 'चित्र' },
+  { id: 'rules', icon: '📋', en: 'All rules', np: 'सबै नियम' },
+  { id: 'finder', icon: '🧭', en: 'Accent finder', np: 'accent खोजी' },
+  { id: 'quiz', icon: '✅', en: 'Quiz', np: 'क्विज' },
+] as const
+function SummaryPage({ unit, start }: { unit: Unit; start: (typeof SUM)[number]['id'] }) {
+  const { progress, toggleSyllabus } = useStore()
+  const done = useDone(unit)
+  const [tab, setTab] = useState(start)
+  const n = unit.lessons.filter((l) => done(l.id)).length
+  const best = progress.best[unitKey(unit.id, 'test')]
+  return (
+    <DocPage>
+      <DocTitle title={{ en: `🏁 Unit ${unit.id} summary`, np: `एकाइ ${unit.id} को सारांश` }} />
+      <p data-result className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
+        <span>{n === unit.lessons.length ? '🏆' : '📘'} {n} / {unit.lessons.length} <Bi en="lessons" np="पाठ" /></span>
+        <span>✅ <Bi en="Test" np="परीक्षा" />: {best === undefined ? <Bi en="not done yet" np="बाँकी" /> : `${best} / ${unit.test.length}`}</span>
+      </p>
+      <Tabs tabs={SUM} on={tab} pick={setTab} label="Summary" />
+      {tab === 'pictures' && (
+        <>
+          <UnitPoster unit={unit} />
+          <button onClick={() => window.print()} className="btn btn-ghost print:hidden">🖨️ <Bi en="Print for my wall" np="भित्तामा टाँस्न प्रिन्ट" /></button>
+          <H2 t={{ en: 'Can I do it?', np: 'के म सक्छु?' }} />
+          <ul className="space-y-3">
+            {unit.checks.map((c) => <li key={c.id}><label className="flex cursor-pointer items-start gap-3"><input type="checkbox" checked={progress.syllabus.includes(c.id)} onChange={() => toggleSyllabus(c.id)} className="mt-1 size-5 shrink-0" /><span><BT t={c.t} /></span></label></li>)}
+          </ul>
+        </>
+      )}
+      {tab === 'rules' && <RuleList />}
+      {tab === 'finder' && <AccentFinder />}
+      {tab === 'quiz' && <RulesQuiz storeKey={unitKey(unit.id, 'rules')} />}
+      <PrevNext />
+    </DocPage>
+  )
+}
+
+export default function UnitPage() {
+  const { unit: id, page } = useParams()
+  const unit = getUnit(id)
+  if (!unit) return <Navigate to="/my" replace />
+  if (!page) return <UnitMap unit={unit} />
+  const n = unit.lessons.findIndex((l) => l.id === page)
+  if (n >= 0) return <LessonView key={page} unit={unit} lesson={unit.lessons[n]} n={n + 1} />
+  // …/words and …/rules are older addresses of what is now a tab
+  if (page === 'games' || page === 'words') return <PractisePage key={page} unit={unit} start={page} />
+  if (page === 'test') return <UnitTest unit={unit} />
+  if (page === 'summary' || page === 'rules') return <SummaryPage key={page} unit={unit} start={page === 'rules' ? 'rules' : 'pictures'} />
+  return <Navigate to={`/my/unit/${unit.id}`} replace />
+}

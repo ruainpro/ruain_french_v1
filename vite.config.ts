@@ -21,6 +21,12 @@ const localBook: Plugin = {
 export default defineConfig({
   base: '/ruain_french_v1/',
 
+  // Three files instead of one: each stays under the 2 MiB offline-cache limit, and a content change does not reload the rest
+  build: {
+    rolldownOptions: {
+      output: { codeSplitting: { groups: [{ name: 'vendor', test: /node_modules/ }, { name: 'content', test: /src[\\/]data[\\/]/ }] } },
+    },
+  },
   plugins: [
     react(),
     localBook,

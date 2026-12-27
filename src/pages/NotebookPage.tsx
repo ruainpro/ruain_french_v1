@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { course, findPath } from '../data/course'
 import { topicOfKey } from '../data/levels'
+import { unitOfKey } from '../data/units'
 import { download, useStore, type Note } from '../lib/store'
 import { normalize } from '../lib/progress'
 import { T, useT } from '../lib/i18n'
@@ -46,6 +47,7 @@ export default function NotebookPage() {
 
   const selected = notes.find((n) => n.id === selectedId)
   const topicLink = selected?.lessonId ? topicOfKey(selected.lessonId) : undefined
+  const unitLink = selected?.lessonId ? unitOfKey(selected.lessonId) : undefined
   const select = (id: string | null) => setParams(id ? { id } : {}, { replace: false })
   const create = () => select(addNote({ tags: tag ? [tag] : [] }).id)
 
@@ -151,6 +153,7 @@ export default function NotebookPage() {
                     {topicLink.topic.emoji} {topicLink.level.code} · {topicLink.topic.fr} ›
                   </Link>
                 )}
+                {unitLink && <Link to={unitLink.path} className="ml-auto inline-flex items-center gap-1 rounded-full bg-fr-soft px-3 py-1 font-semibold text-fr-link hover:underline">📒 {unitLink.title} ›</Link>}
                 {selected.lessonId && findPath(selected.lessonId)?.lesson && (
                   <Link
                     to={`/lesson/${selected.lessonId}${selected.section !== undefined ? `#s-${selected.section}` : ''}`}

@@ -1,6 +1,7 @@
 // All saved data lives in the browser (localStorage): preferences, progress, notes and saved words.
 // Nothing is sent to a server. Use Settings → Backup to move data to another device.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { cleanMy, emptyMy, type MyData } from './my'
 
 export type UiLang = 'en' | 'np' | 'both'
 export type Theme = 'system' | 'light' | 'dark'
@@ -196,6 +197,9 @@ interface Store {
   addResource: (r: Omit<Resource, 'id' | 'createdAt' | 'done'>) => Resource
   updateResource: (id: string, patch: Partial<Resource>) => void
   deleteResource: (id: string) => void
+  /** My learning: own sections, sub-sections and items */
+  my: MyData
+  setMy: (change: (d: MyData) => MyData) => void
   exportAll: () => string
   importAll: (json: string) => void
   resetAll: () => void
@@ -209,7 +213,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [notes, setNotes] = useState<Note[]>(() => loadArray('notes'))
   const [words, setWords] = useState<SavedWord[]>(() => loadArray('words'))
   const [resources, setResources] = useState<Resource[]>(() => loadArray('resources'))
+  const [my, setMyState] = useState<MyData>(() => cleanMy(load<object>('my', {})))
 
+  useEffect(() => save('my', my), [my])
   useEffect(() => save('prefs', prefs), [prefs])
   useEffect(() => save('progress', progress), [progress])
   useEffect(() => save('notes', notes), [notes])
@@ -340,9 +346,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const updateResource = useCallback((id: string, patch: Partial<Resource>) => setResources((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r))), [])
   const deleteResource = useCallback((id: string) => setResources((rs) => rs.filter((r) => r.id !== id)), [])
 
+  const setMy = useCallback((change: (d: MyData) => MyData) => setMyState(change), [])
+
   const exportAll = useCallback(
-    () => JSON.stringify({ app: 'french-course', version: 2, exportedAt: new Date().toISOString(), prefs, progress, notes, words, resources }, null, 2),
-    [prefs, progress, notes, words, resources],
+    () => JSON.stringify({ app: 'french-course', version: 2, exportedAt: new Date().toISOString(), prefs, progress, notes, words, resources, my }, null, 2),
+    [prefs, progress, notes, words, resources, my],
   )
   const importAll = useCallback((json: string) => {
     const data = JSON.parse(json)
@@ -352,12 +360,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (Array.isArray(data.notes)) setNotes(data.notes)
     if (Array.isArray(data.words)) setWords(data.words)
     if (Array.isArray(data.resources)) setResources(data.resources)
+    if (data.my) setMyState(cleanMy(data.my))
   }, [])
   const resetAll = useCallback(() => {
     setProgress({ best: {}, done: {}, days: [], practice: {}, memo: {}, mistakes: {}, known: [], skills: {}, syllabus: [], mocks: [], review: {} })
     setNotes([])
     setWords([])
     setResources([])
+    setMyState(emptyMy())
   }, [])
 
   const value: Store = {
@@ -366,6 +376,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     words, isSaved, toggleWord, reviewWord, removeWord,
     savePractice, markMemo, recordAnswer, toggleKnown, recordSkill, toggleSyllabus, addMock,
     resources, addResource, updateResource, deleteResource,
+    my, setMy,
     exportAll, importAll, resetAll,
   }
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

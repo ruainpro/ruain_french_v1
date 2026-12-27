@@ -1,11 +1,11 @@
 // Video lessons of a topic. Nothing is loaded from YouTube until the learner presses play.
 import { useState } from 'react'
-import { CHANNEL, VIDEOS } from '../data/levels/videos'
+import { CHANNEL, VIDEOS, type Video } from '../data/levels/videos'
 import { youtubeSearch } from '../data/tutorialLinks'
 import { Bi } from '../lib/i18n'
 
-export default function VideoBox({ id, search }: { id: string; search: string }) {
-  const list = VIDEOS[id] ?? []
+export default function VideoBox({ id, search, only }: { id?: string; search: string; only?: Video }) {
+  const list = only ? [only] : (VIDEOS[id ?? ''] ?? [])
   const [i, setI] = useState(0)
   const [play, setPlay] = useState(false)
   const url = youtubeSearch(`${search} French lesson for beginners`)

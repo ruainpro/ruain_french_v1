@@ -189,7 +189,7 @@ export default function HowToLearnPage() {
         ))}
       </div>
       <CopyPrompt />
-      <Link to="/learn/links" className="btn btn-primary my-2">🔗 <Bi en="All tutorial links by section »" np="खण्ड अनुसार सबै ट्युटोरियल लिङ्क »" /></Link>
+      <Link to="/my" className="btn btn-primary my-2">🔗 <Bi en="My learning: links and videos by section »" np="मेरो सिकाइ: खण्ड अनुसार लिङ्क र भिडियो »" /></Link>
 
       <H2 id="mistakes" t={{ en: 'Mistakes that slow you down', np: 'ढिलो बनाउने गल्ती' }} />
       <UL items={MISTAKES} />

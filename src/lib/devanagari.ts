@@ -123,6 +123,8 @@ const WORDS: Record<string, string> = {
   chien: 'shyan', tiens: 'tyan', combien: 'kom-byan', moins: 'mwan', loin: 'lwan', juin: 'zhwan',
   rupesh: 'roo-pesh', marie: 'ma-ree', sophie: 'so-fee', momo: 'mo-mo',
   soixante: 'swa-sont', dixième: 'dee-zyem', sixième: 'see-zyem', second: 'suh-gon', examen: 'eg-za-man', exemple: 'eg-zonpl',
+  bus: 'büs', médecin: 'mayd-san', médecins: 'mayd-san', payé: 'pay-yay', payer: 'pay-yay', samedi: 'samm-dee', peutêtre: 'puh-tetr', weekend: 'wee-kend', coïncidence: 'ko-an-see-dons',
+  acheter: 'ash-tay', achetez: 'ash-tay', acheté: 'ash-tay', achetons: 'ash-ton',
 }
 
 const VOWEL_LETTERS = 'aeiouyàâäéèêëîïôöûüùœ'
@@ -197,6 +199,8 @@ function frWord(w: string): Tok[] {
     if (ch === 'h') { i++; continue }
     if (ch === 'ç') { C('s'); i++; continue }
     if (ch === 'c') { if (next && 'eiyéèê'.includes(next)) C('s'); else if (!(i === n - 1 && n > 4 && w.endsWith('nc'))) C('k'); i += next === 'c' ? 2 : 1; continue }
+    // mangeons, Georges: the e only keeps the g soft
+    if (ch === 'g' && next === 'e' && /[aoâô]/.test(w[i + 2] ?? '')) { C('zh'); i += 2; continue }
     if (ch === 'g') { if (next && 'eiyéèê'.includes(next)) C('zh'); else if (!silentEnd(i)) C('g'); i += next === 'g' ? 2 : 1; continue }
     if (ch === 'j') { C('zh'); i++; continue }
     if (ch === 'x') { if (i !== n - 1) { C('k'); C('s') } i++; continue }
@@ -225,12 +229,30 @@ const startsWithVowelSound = (w: string) => /^[aeiouyhàâéèêëîïôûùüœ
 
 function linkConsonant(word: string, next: string): string | null {
   if (!LINK_AFTER.has(word) || !startsWithVowelSound(next)) return null
+  // « deux L », « deux N »: letter names are kept apart
+  if (word === 'deux' && /^(effe|elle|emme|enne|erre|esse|ixe)$/.test(next)) return null
   if (word === 'neuf') return /^(ans|heures?)$/.test(next) ? 'v' : null
   return LINK_SOUND[word.slice(-1)] ?? null
 }
 
+/** A letter or digit standing alone is read by its name: « un G » → « un gé », « 4 » → « quatre » */
+const ALONE: Record<string, string> = {
+  A: 'a', B: 'bé', C: 'cé', D: 'dé', E: 'eu', F: 'effe', G: 'gé', H: 'ache', I: 'i', J: 'ji', K: 'ka', L: 'elle', M: 'emme', N: 'enne', O: 'o', P: 'pé', Q: 'ku', R: 'erre',
+  S: 'esse', T: 'té', U: 'u', V: 'vé', W: 'double vé', X: 'ixe', Y: 'i grec', Z: 'zède',
+  0: 'zéro', 1: 'un', 2: 'deux', 3: 'trois', 4: 'quatre', 5: 'cinq', 6: 'six', 7: 'sept', 8: 'huit', 9: 'neuf',
+}
+const nameAlone = (fr: string) =>
+  // « e accent aigu », « c cédille »: the small letter is read by its name too
+  fr.replace(/(?<![\p{L}\d'’])([aeiouc])(?= (accent|tréma|cédille))/gu, (c) => c.toUpperCase()).replace(/(?<![\p{L}\d'’])([A-Z]|\d)(?![\p{L}\d'’])/gu, (c, _g, at: number, all: string) => {
+    const after = all.slice(at + 1)
+    // « Y a-t-il », « A bientôt » and « M. Roy » are words, not letters
+    if (/[AYO]/.test(c) && at === 0 && /^ \p{Ll}/u.test(after) && !/^ (accent|tréma)/.test(after)) return c
+    if (c === 'M' && /^\. \p{Lu}/u.test(after)) return 'monsieur'
+    return ALONE[c]
+  })
+
 export function frToDev(fr: string): string {
-  const text = fr.toLowerCase().replace(/’/g, "'").replace(/est-ce/g, 'esse').replace(/-/g, ' ')
+  const text = nameAlone(fr).toLowerCase().replace(/’/g, "'").replace(/est-ce/g, 'esse').replace(/peut-être/g, 'peutêtre').replace(/week-end/g, 'weekend').replace(/compt/g, 'cont').replace(/cc(?=[eéèêi])/g, 'ks').replace(/maïs(?![a-zà-ÿ])/g, 'maïsse').replace(/-/g, ' ')
   const parts = text.split(/(\s+|[,.!?;:…«»"()/])/).filter((x) => x !== '')
   const toks: Tok[] = []
   let pending: string | null = null

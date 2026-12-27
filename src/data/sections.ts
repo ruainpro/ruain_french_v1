@@ -1,9 +1,11 @@
-// Site map in W3Schools-style: 4 subjects in the top bar, each with an ordered chapter list in the sidebar.
+// Site map in W3Schools-style: 5 subjects in the top bar, each with an ordered chapter list in the sidebar.
 // The order here IS the learning order: "Next ❯" on every page follows this list.
 import { course } from './course'
 import { getLesson } from './lessons'
 import { LEVELS, topicsOf } from './levels'
 import { vocabLists } from './vocab'
+import { LINK_TOPICS } from './tutorialLinks'
+import { UNITS, unitPages } from './units'
 
 export interface Chapter {
   path: string
@@ -20,11 +22,13 @@ export interface ChapterGroup {
   chapters: Chapter[]
 }
 export interface Section {
-  id: 'levels' | 'exam' | 'french' | 'tools'
+  id: 'levels' | 'my' | 'exam' | 'french' | 'tools'
   icon: string
   en: string
   np: string
   home: string
+  /** Not a tab in the top bar: reached from another menu */
+  quiet?: boolean
   /** Paths that belong to this section */
   match: string[]
   groups: ChapterGroup[]
@@ -52,6 +56,16 @@ const levelsSection: Section = {
       ]
     }),
     { en: 'Next levels', np: 'अर्का स्तर', chapters: LEVELS.filter((l) => !l.groups.length).map((l) => ({ path: `/levels/${l.id}`, en: `${l.code} plan`, np: `${l.code} योजना` })) },
+  ],
+}
+
+/** The learner's own sections are added to this menu by Layout (they are saved in the browser). */
+const mySection: Section = {
+  id: 'my', icon: '📒', en: 'My learning', np: 'मेरो सिकाइ', home: '/my', match: ['/my'],
+  groups: [
+    { en: 'Start', np: 'सुरु', chapters: [{ path: '/my', en: '🏠 Home', np: '🏠 गृहपृष्ठ' }] },
+    ...UNITS.map((u) => ({ en: `Unit ${u.id} · ${u.en}`, np: `एकाइ ${u.id} · ${u.np}`, chapters: unitPages(u) })),
+    { en: 'My notebook by skill', np: 'सीपअनुसार मेरो कापी', chapters: LINK_TOPICS.map((x) => ({ path: `/my/${x.id}`, en: `${x.icon} ${x.en}`, np: `${x.icon} ${x.np}` })) },
   ],
 }
 
@@ -111,7 +125,7 @@ export const extraLessons: ChapterGroup[] = course
   .filter((g) => g.chapters.length)
 
 const frenchSection: Section = {
-  id: 'french', icon: '📘', en: 'Extra lessons', np: 'थप पाठ', home: '/learn', match: ['/learn', '/lesson', '/lists'],
+  id: 'french', icon: '📘', en: 'Extra lessons', np: 'थप पाठ', home: '/learn', quiet: true, match: ['/learn', '/lesson', '/lists'],
   groups: [
     {
       en: 'Guides', np: 'मार्गदर्शन',
@@ -119,7 +133,6 @@ const frenchSection: Section = {
         { path: '/learn', en: 'All extra lessons', np: 'सबै थप पाठ' },
         { path: '/learn/method', en: 'How to learn French fast', np: 'फ्रेन्च छिटो कसरी सिक्ने' },
         { path: '/learn/fast-track', en: 'Fast track: NCLC 5 → NCLC 7', np: 'छिटो बाटो: NCLC 5 → NCLC 7' },
-        { path: '/learn/links', en: 'Tutorial links by section', np: 'खण्ड अनुसार ट्युटोरियल लिङ्क' },
       ],
     },
     // Only lessons that are written. The full 32-unit plan stays at /learn/units, outside the menu.
@@ -135,7 +148,7 @@ const frenchSection: Section = {
 }
 
 const toolsSection: Section = {
-  id: 'tools', icon: '🧰', en: 'Practice & Tools', np: 'अभ्यास र उपकरण', home: '/tools', match: ['/tools', '/practice', '/words', '/notes'],
+  id: 'tools', icon: '🧰', en: 'Practice', np: 'अभ्यास', home: '/tools', match: ['/tools', '/practice', '/words', '/notes'],
   groups: [
     {
       en: 'Start here', np: 'यहाँबाट सुरु',
@@ -166,10 +179,17 @@ const toolsSection: Section = {
       en: 'Notes', np: 'नोट',
       chapters: [{ path: '/notes', en: 'Notes & links', np: 'नोट र लिङ्क' }],
     },
+    {
+      en: 'Extra reading', np: 'थप पढ्ने',
+      chapters: [
+        { path: '/learn', en: 'Extra lessons', np: 'थप पाठ', aside: true },
+        { path: '/lists', en: 'Vocabulary bank', np: 'शब्द भण्डार', aside: true },
+      ],
+    },
   ],
 }
 
-export const sections: Section[] = [levelsSection, examSection, frenchSection, toolsSection]
+export const sections: Section[] = [levelsSection, mySection, examSection, frenchSection, toolsSection]
 
 export const sectionFor = (pathname: string) => sections.find((s) => s.match.some((m) => pathname === m || pathname.startsWith(`${m}/`)))
 

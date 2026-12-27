@@ -107,6 +107,9 @@ button:not(:disabled) { cursor: pointer; }
 .animate-drop { animation: drop 0.45s ease-out both; }
 @keyframes glow { 50% { transform: scale(1.12); box-shadow: 0 0 0 6px rgb(245 158 11 / 0.25); } }
 .animate-glow { animation: glow 0.9s ease-in-out 2; }
+/* A letter that disappeared from the word (old s of "forest") flies away, but stays readable as a ghost */
+@keyframes fly { from { transform: none; opacity: 1; } to { transform: translateY(-22px) rotate(18deg); opacity: 0.35; } }
+.animate-fly { animation: fly 1.1s ease-in 0.3s both; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 .animate-shake { animation: shake 0.18s linear 2; }
 .pic-live > * > * { animation: drop 0.5s ease-out both; }
@@ -117,3 +120,22 @@ button:not(:disabled) { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .animate-drop, .animate-glow, .animate-shake, .animate-pop, .animate-slide-up, .pic-live > * > * { animation: none; }
 }
+
+/* Picture summaries: lines draw themselves, accents fall into place, results pop in */
+.sum-pic * { transform-box: fill-box; transform-origin: center; }
+@keyframes sum-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.sum-draw { stroke-dasharray: 1; animation: sum-draw 0.9s ease-out 0.5s both; }
+.sum-fall { animation: drop 0.6s ease-out 0.2s both; }
+.sum-pop { animation: sum-pop 0.4s ease-out 1.2s both; }
+.sum-2 { animation-delay: 1.6s; }
+.sum-3 { animation-delay: 2s; }
+@keyframes sum-pop { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* One "Previous / Next" per page: the copy near the title is hidden when there is another one at the bottom. */
+.prev-next:has(~ .prev-next) { display: none; }
+
+/* Folded parts and menu groups */
+.fold > summary { list-style: none; cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary .fold-arrow { transition: transform 0.15s; }
+.fold[open] > summary .fold-arrow { transform: rotate(90deg); }

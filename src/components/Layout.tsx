@@ -1,11 +1,12 @@
 // W3Schools-style frame:
-//   dark top bar  → 3 subjects (TEF / TCF · French Course · Practice & Tools)
+//   dark top bar  → 5 subjects (see data/sections.ts)
 //   left sidebar  → the ordered chapter list of the current subject (drawer on phones)
 //   page          → one topic per page, with ❮ Previous / Next ❯
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useStore, type UiLang } from '../lib/store'
 import { Bi, T, useT } from '../lib/i18n'
+import type { MyData } from '../lib/my'
 import { sectionFor, sections, type Section } from '../data/sections'
 import Icon from './Icon'
 import SettingsDialog from './SettingsDialog'
@@ -18,43 +19,60 @@ const LANGS: { v: UiLang; label: string }[] = [
   { v: 'both', label: 'EN+ने' },
 ]
 
-function Sidebar({ section, onNavigate }: { section: Section; onNavigate?: () => void }) {
+/** The learner's own sections and the sub-sections of the open one, added to the fixed menu. */
+function withMine(section: Section, my: MyData, pathname: string): Section {
+  if (section.id !== 'my') return section
+  const subs = (path: string) => (pathname === path ? my.subs.filter((s) => `/my/${s.section}` === path).map((s) => ({ path: `${path}?sub=${s.id}`, en: `↳ ${s.title}`, np: `↳ ${s.title}` })) : [])
+  const fixed = section.groups.slice(0, -1)
+  const ready = section.groups[section.groups.length - 1]
+  const own = my.sections.map((s) => ({ path: `/my/${s.id}`, en: `${s.icon} ${s.title}`, np: `${s.icon} ${s.title}` }))
+  return {
+    ...section,
+    groups: [
+      ...fixed,
+      ...(own.length ? [{ en: 'My own sections', np: 'मेरा आफ्नै खण्ड', chapters: own.flatMap((c) => [c, ...subs(c.path)]) }] : []),
+      { ...ready, chapters: ready.chapters.filter((c) => !my.hidden.includes(c.path.slice(4))).flatMap((c) => [c, ...subs(c.path)]) },
+    ],
+  }
+}
+
+function Sidebar({ section: fixed, onNavigate }: { section: Section; onNavigate?: () => void }) {
   const { pathname, search } = useLocation()
+  const { my } = useStore()
+  const section = withMine(fixed, my, pathname)
   const isActive = (path: string) => (path.includes('?') ? pathname + search === path : pathname === path && (!search || !section.groups.some((g) => g.chapters.some((c) => c.path === pathname + search))))
+  // Levels: only the open level is listed topic by topic. The other levels show one line each.
+  const level = pathname.split('/')[2]?.toUpperCase()
+  const groups = section.id === 'levels' ? section.groups.filter((g) => !/^[AB]\d · /.test(g.en) || g.en.endsWith('· Start') || g.en.startsWith(`${level} · `)) : section.groups
   return (
     <nav aria-label={section.en} className="pb-10 text-[15px]">
       <Link to={section.home} onClick={onNavigate} className="block px-4 pb-2 pt-4 font-display text-lg font-bold">
         {section.icon} <Bi en={section.en} np={section.np} />
       </Link>
-      {section.groups.map((g) => (
-        <div key={g.en} className="mt-3">
-          <div className="px-4 pb-1 text-xs font-bold uppercase tracking-wide text-fr-mute"><Bi en={g.en} np={g.np} /></div>
+      {groups.map((g) => {
+        const links = (
           <ul>
             {g.chapters.map((c) => {
-              const active = !c.soon && isActive(c.path)
+              const active = isActive(c.path)
               return (
                 <li key={c.path}>
-                  {c.soon ? (
-                    <span className="flex items-center gap-2 px-4 py-1.5 text-fr-mute/70">
-                      <span className="min-w-0 flex-1 leading-snug"><Bi en={c.en} np={c.np} /></span>
-                      <span className="rounded bg-fr-line/70 px-1.5 text-[10px] font-semibold uppercase">soon</span>
-                    </span>
-                  ) : (
-                    <Link
-                      to={c.path}
-                      onClick={onNavigate}
-                      aria-current={active ? 'page' : undefined}
-                      className={`block px-4 py-1.5 leading-snug transition ${active ? 'bg-fr-blue font-semibold text-white' : 'hover:bg-fr-line/60'}`}
-                    >
-                      <Bi en={c.en} np={c.np} />
-                    </Link>
-                  )}
+                  <Link to={c.path} onClick={onNavigate} aria-current={active ? 'page' : undefined} className={`block px-4 py-2 leading-snug transition ${active ? 'bg-fr-blue font-semibold text-white' : 'hover:bg-fr-line/60'}`}>
+                    <Bi en={c.en} np={c.np} />
+                  </Link>
                 </li>
               )
             })}
           </ul>
-        </div>
-      ))}
+        )
+        if (g.chapters.length === 1) return <div key={g.en}>{links}</div>
+        const here = g.chapters.some((c) => isActive(c.path))
+        return (
+          <details key={`${g.en}${here}`} open={here} className="fold">
+            <summary className="flex items-center gap-2 px-4 py-2 font-semibold leading-snug hover:bg-fr-line/60"><span className="min-w-0 flex-1"><Bi en={g.en} np={g.np} /></span><span className="fold-arrow text-xs text-fr-mute" aria-hidden="true">❯</span></summary>
+            <div className="mb-2 ml-4 border-l-2 border-fr-line">{links}</div>
+          </details>
+        )
+      })}
     </nav>
   )
 }
@@ -81,16 +99,16 @@ export default function Layout() {
 
   const tabs = (
     <>
-      {sections.map((s) => {
+      {sections.filter((s) => !s.quiet).map((s) => {
         const active = section?.id === s.id
         return (
           <Link
             key={s.id}
             to={s.home}
             aria-current={active ? 'page' : undefined}
-            className={`flex shrink-0 items-center gap-1.5 px-3 py-2 text-sm font-semibold transition ${active ? 'bg-fr-blue text-white' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}
+            className={`flex shrink-0 items-center justify-center gap-1.5 px-3 py-2 text-sm max-sm:flex-auto max-sm:px-1.5 font-semibold transition ${active ? 'bg-fr-blue text-white' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}
           >
-            <span aria-hidden="true">{s.icon}</span>
+            <span aria-hidden="true" className="max-sm:hidden">{s.icon}</span>
             <Bi en={s.en} np={s.np} />
           </Link>
         )
@@ -112,9 +130,9 @@ export default function Layout() {
           )}
           <Link to="/" className="mr-2 flex shrink-0 items-center gap-2 pl-1">
             <span className="grid size-8 place-items-center rounded-lg bg-fr-blue font-display text-xs font-bold" aria-hidden="true">FR</span>
-            <span className="font-display font-semibold"><T k="appShort" /></span>
+            <span className="font-display font-semibold max-[419px]:hidden"><T k="appShort" /></span>
           </Link>
-          <nav className="hidden items-stretch self-stretch md:flex" aria-label="Subjects">
+          <nav className="hidden items-stretch self-stretch lg:flex" aria-label="Subjects">
             <span className="flex items-stretch [&>a]:px-4">{tabs}</span>
           </nav>
           <div className="ml-auto flex items-center gap-1">
@@ -144,8 +162,8 @@ export default function Layout() {
             </button>
           </div>
         </div>
-        {/* Phone: subjects on their own row */}
-        <nav className="scrollbar-none flex overflow-x-auto border-t border-white/10 md:hidden" aria-label="Subjects">{tabs}</nav>
+        {/* Phone and tablet: subjects on their own row */}
+        <nav className="scrollbar-none flex overflow-x-auto border-t border-white/10 lg:hidden" aria-label="Subjects">{tabs}</nav>
       </header>
 
       <div className="flex">
@@ -161,10 +179,9 @@ export default function Layout() {
             <Outlet />
           </ErrorBoundary>
           <footer className="border-t border-fr-line px-4 py-8 text-center text-xs text-fr-mute print:hidden">
-            <p><T k="voiceHelp" stack /></p>
-            <p className="mt-3">
+            <p>
               <Link to="/exam" className="hover:underline">TEF / TCF</Link> · <Link to="/learn" className="hover:underline"><T k="course" /></Link> ·{' '}
-              <Link to="/tools" className="hover:underline"><Bi en="Practice & Tools" np="अभ्यास र उपकरण" /></Link>
+              <Link to="/tools" className="hover:underline"><Bi en="Practice" np="अभ्यास" /></Link>
             </p>
           </footer>
         </div>

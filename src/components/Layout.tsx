@@ -11,6 +11,7 @@ import { sectionFor, sections, type Section } from '../data/sections'
 import Icon from './Icon'
 import SettingsDialog from './SettingsDialog'
 import ErrorBoundary from './ErrorBoundary'
+import SoundPop from './SoundPop'
 import WritingPad from './WritingPad'
 
 const LANGS: { v: UiLang; label: string }[] = [
@@ -203,6 +204,7 @@ export default function Layout() {
       )}
 
       <SettingsDialog open={settings} onClose={() => setSettings(false)} />
+      <SoundPop />
       <WritingPad />
     </div>
   )

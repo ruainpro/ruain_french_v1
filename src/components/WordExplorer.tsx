@@ -2,20 +2,22 @@
 // see the pattern → hear the word → syllables one by one → silent letters → your turn.
 import { useEffect, useMemo, useState } from 'react'
 import { SIGNS, signWords, type BankWord, type Pattern, type Sign } from '../data/units/wordbank'
-import { frToDev } from '../lib/devanagari'
 import { Bi } from '../lib/i18n'
 import { speak } from '../lib/speech'
 import { useStore } from '../lib/store'
 import { BT, Note, More } from './Doc'
 import MyPractice from './MyPractice'
 import SayCheck from './SayCheck'
+import { SoundText } from './Sound'
 
 type Bit = { t: string; s?: 'hot' | 'mute' }
 /** "é·col(e)" → syllables, each cut into plain, taught (hot) and silent (mute) pieces */
 function syllables(syl: string, hot: string): Bit[][] {
+  // An apostrophe or a link is coloured with the letter before it: l' d' qu' s‿
+  const cut = hot === "'" ? /((?:qu|\p{L})')/u : hot === '‿' ? /(\p{L}‿)/u : new RegExp(hot ? `([${hot}])` : '\0')
   return syl.split('·').map((part) => part.split(/(\([^)]*\))/).filter(Boolean).flatMap((p): Bit[] => {
     const mute = p[0] === '('
-    return p.replace(/[()]/g, '').split(new RegExp(`([${hot}])`)).filter(Boolean).map((t) => ({ t, s: hot.includes(t) ? 'hot' : mute ? 'mute' : undefined }))
+    return p.replace(/[()]/g, '').split(cut).filter(Boolean).map((t) => ({ t, s: cut.test(t) ? 'hot' : mute ? 'mute' : undefined }))
   }))
 }
 function Bits({ bits }: { bits: Bit[] }) {
@@ -75,7 +77,7 @@ function Tutor({ sign, pattern, at, setAt }: { sign: Sign; pattern: Pattern; at:
           ))}
         </div>
         <div className={`min-h-20 transition ${stage > parts.length ? '' : 'invisible'}`}>
-          <div className="font-np text-xl">🗣️ {frToDev(w.fr)}</div>
+          <div className="text-xl">🗣️ <SoundText fr={w.fr} /></div>
           <div className="mt-1 text-lg">{w.en} · <span className="font-np">{w.np}</span></div>
           {muted && <div className="mt-1 text-sm text-fr-mute"><Bi en="Crossed-out letters are written but not spoken." np="काटिएका अक्षर लेखिन्छन् तर बोलिँदैनन्।" /></div>}
         </div>
@@ -100,16 +102,17 @@ function WordCard({ w, hot, on, onPick }: { w: BankWord; hot: string; on: boolea
   return (
     <button data-word={w.fr} onClick={onPick} aria-pressed={on} className={`min-w-0 rounded-xl border-2 p-3 text-left transition hover:-translate-y-0.5 ${on ? 'border-fr-blue bg-fr-blue/10' : 'border-fr-line hover:border-fr-blue'}`}>
       <span lang="fr" className="block break-words font-display text-lg font-bold"><Bits bits={syllables(w.syl, hot).flat()} />{progress.known.includes(w.fr) && <span className="ml-1 text-sm">✅</span>}</span>
-      <span className="block font-np text-sm text-fr-mute">{frToDev(w.fr)}</span>
+      <SoundText fr={w.fr} className="block text-sm" />
       <span className="block text-sm">{w.en} · <span className="font-np">{w.np}</span></span>
     </button>
   )
 }
 
-/** `ids`: only these signs (inside a lesson). Without it: everything, with search and the full overview. */
-export default function WordExplorer({ ids }: { ids?: string[] }) {
+/** `ids`: only these signs (inside a lesson). `signs`: another word bank. Without them: everything, with search. */
+export default function WordExplorer({ ids: only, signs }: { ids?: string[]; signs?: Sign[] }) {
+  const ids = signs?.map((x) => x.id) ?? only
   const { progress } = useStore()
-  const list = useMemo(() => (ids ? SIGNS.filter((s) => ids.includes(s.id)) : SIGNS), [ids])
+  const list = useMemo(() => signs ?? (only ? SIGNS.filter((s) => only.includes(s.id)) : SIGNS), [signs, only])
   const [signId, setSignId] = useState(list[0].id)
   const [patId, setPatId] = useState(list[0].patterns[0].id)
   const [at, setAt] = useState(0)
@@ -135,7 +138,7 @@ export default function WordExplorer({ ids }: { ids?: string[] }) {
     const accent = s.kind === 'accent'
     return (
       <button key={s.id} data-sign={s.id} aria-pressed={s.id === sign.id} aria-label={s.name.en} onClick={() => open(s)} className={`rounded-xl border-2 text-center transition hover:-translate-y-0.5 ${accent ? 'px-4 py-2' : 'py-1.5'} ${s.id === sign.id ? 'border-fr-blue bg-fr-blue text-white' : k === ws.length ? 'border-green-600 bg-green-600/10' : 'border-fr-line hover:border-fr-blue'}`}>
-        <span lang="fr" className={`block font-display font-bold ${accent ? 'text-3xl' : 'text-xl'}`}>{s.sign}</span>
+        <span lang="fr" className={`block font-display font-bold ${accent ? (s.sign.length > 3 ? 'text-lg' : 'text-3xl') : 'text-xl'}`}>{s.sign}</span>
         <span className="block text-xs">{k ? `${k}/` : ''}{ws.length}</span>
       </button>
     )

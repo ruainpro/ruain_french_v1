@@ -29,8 +29,8 @@ export const SUMMARY: Record<string, SumCard> = {
     ex: ['le garçon', 'the boy', 'केटा'],
   },
   epeler: {
-    rule: t('Say the letter first, then its accent.', 'पहिले अक्षर, अनि accent भन्नुहोस्।'),
-    trick: t('Not clear? « B comme banque ».', 'स्पष्ट भएन? « B comme banque »।'),
+    rule: t('Letter first, then its accent. Same letter twice: « deux ».', 'पहिले अक्षर, अनि accent। एउटै अक्षर दुईपटक: « deux »।'),
+    trick: t('Deux L = deux ailes: a bird has two wings, and belle has two L.', 'Deux L = deux ailes: चराका दुई पखेटा, belle का दुई L।'),
     ex: ["Ça s'écrit Z, O, E accent aigu.", 'It is written Z, O, É.', 'यो Z, O, É लेखिन्छ।'],
   },
 }

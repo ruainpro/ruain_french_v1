@@ -8,6 +8,7 @@ import SpeakButton from './SpeakButton'
 import SayCheck from './SayCheck'
 import SaveWordButton from './SaveWordButton'
 import { EntryPicture, LiaisonText, WordMeta, hasPicture } from './Visual'
+import { sayFor } from '../lib/devanagari'
 
 export default function VocabTable({ items, lessonId, liaison = false }: { items: Entry[]; lessonId?: string; liaison?: boolean }) {
   const { prefs } = useStore()
@@ -71,7 +72,7 @@ export default function VocabTable({ items, lessonId, liaison = false }: { items
                 {built(x)}
                 {memo(x)}
               </td>
-              {prefs.showSay && <td className="px-3 py-2.5 text-fr-mute">{x.say}</td>}
+              {prefs.showSay && <td className="px-3 py-2.5 text-fr-mute">{sayFor(x)}</td>}
               {dev && <td className="px-3 py-2.5 font-np text-fr-mute">{devOf(x)}</td>}
               {prefs.showEn && <td className="px-3 py-2.5">{x.en}</td>}
               {prefs.showNp && <td className="px-3 py-2.5 font-np">{x.np}</td>}
@@ -97,7 +98,7 @@ export default function VocabTable({ items, lessonId, liaison = false }: { items
               <WordMeta e={x} className="mt-1" />
               {(prefs.showSay || dev) && (
                 <div className="mt-0.5 text-sm text-fr-mute">
-                  {prefs.showSay && x.say}
+                  {prefs.showSay && sayFor(x)}
                   {dev && <span className="font-np">{prefs.showSay ? ' · ' : ''}{devOf(x)}</span>}
                 </div>
               )}

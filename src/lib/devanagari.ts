@@ -9,7 +9,7 @@
 // "measure") → ज; the French u (ü) → यु. Always confirm with the 🔊 audio.
 
 type Vowel = 'a' | 'e' | 'i' | 'o' | 'u' | 'uh' | 'ü'
-type Tok = { t: 'C'; c: string } | { t: 'V'; v: Vowel; nasal?: boolean } | { t: 'S'; s: string }
+type Tok = { t: 'C'; c: string } | { t: 'V'; v: Vowel; nasal?: boolean; /** è, ê, ai: the open e, written "eh" in English letters */ wide?: boolean } | { t: 'S'; s: string }
 
 const CONS: Record<string, string> = {
   b: 'ब', d: 'द', f: 'फ', g: 'ग', k: 'क', l: 'ल', m: 'म', n: 'न', p: 'प', r: 'र', s: 'स', t: 'त',
@@ -48,6 +48,56 @@ function render(toks: Tok[]): string {
   }
   flush()
   return out.replace(/\s+/g, ' ').trim()
+}
+
+/* ───────── The same sounds in English letters ───────── */
+
+const SAY: Record<Vowel, string> = { a: 'a', e: 'ay', i: 'ee', o: 'o', u: 'oo', uh: 'uh', ü: 'ü' }
+type Sound = Exclude<Tok, { t: 'S' }>
+
+/** One word, cut into syllables with hyphens */
+function sayWord(w: Sound[]): string {
+  const vowels = w.flatMap((x, i) => (x.t === 'V' ? [i] : []))
+  if (!vowels.length) return w.map((x) => (x.t === 'C' ? x.c : '')).join('')
+  // Where each syllable starts: "tr", "bl", "bw", "sy" stay together, other consonant pairs are split
+  const starts = [0]
+  for (let k = 1; k < vowels.length; k++) {
+    const at = vowels[k]
+    const c = (j: number) => { const x = w[j]; return x?.t === 'C' ? x.c : '' }
+    let from = at - vowels[k - 1] > 1 ? at - 1 : at
+    if (at - vowels[k - 1] > 2 && ((/^[lr]$/.test(c(at - 1)) && /^[bdfgkptv]$/.test(c(at - 2))) || (/^[wy]$/.test(c(at - 1)) && c(at - 2) !== 'y'))) from = at - 2
+    if (from === at - 2 && at - vowels[k - 1] > 3 && /^[wy]$/.test(c(at - 1)) && /^[lr]$/.test(c(at - 2)) && /^[bdfgkptv]$/.test(c(at - 3))) from = at - 3
+    starts.push(from)
+  }
+  return starts.map((from, k) => {
+    const to = starts[k + 1] ?? w.length
+    return w.slice(from, to).map((x, j, syl) => {
+      if (x.t === 'C') {
+        const before = syl[j - 1]
+        const after = syl[j + 1]
+        // "nn", "mm": a real n or m, not the nose sound
+        const real = (x.c === 'n' || x.c === 'm') && before?.t === 'V' && !before.nasal && /^(a|o|uh)$/.test(before.v) && !(after?.t === 'C' && after.c === 'y')
+        return real ? x.c + x.c : x.c
+      }
+      if (x.nasal) return { a: 'an', o: 'on', uh: 'uhn' }[x.v as 'a'] ?? SAY[x.v] + 'n'
+      const next = syl[j + 1]
+      if (x.v === 'e') return x.wide || next ? 'eh' : 'ay'
+      if (x.v === 'a' && next?.t === 'C' && next.c === 'y') return 'ah'
+      if (x.v === 'o' && !next && k === starts.length - 1) return 'oh'
+      return SAY[x.v]
+    }).join('')
+  }).join('-')
+}
+
+function renderSay(toks: Tok[]): string {
+  let out = ''
+  let word: Sound[] = []
+  for (const x of toks) {
+    if (x.t !== 'S') { word.push(x); continue }
+    out += sayWord(word) + x.s
+    word = []
+  }
+  return (out + sayWord(word)).replace(/\s+/g, ' ').trim()
 }
 
 const isLetter = (ch: string | undefined) => !!ch && /[a-zü]/.test(ch)
@@ -90,7 +140,7 @@ function sayParse(say: string): Tok[] {
           i++
         }
       }
-      toks.push({ t: 'V', v: vm[1], nasal })
+      toks.push({ t: 'V', v: vm[1], nasal, wide: vm[1] === 'e' && vm[0] !== 'ay' })
       continue
     }
     if (s.startsWith('zh', i)) { toks.push({ t: 'C', c: 'zh' }); i += 2; continue }
@@ -115,7 +165,7 @@ const WORDS: Record<string, string> = {
   // irregular or very common words, written in the "say" scheme
   est: 'eh', et: 'ay', les: 'lay', des: 'day', mes: 'may', tes: 'tay', ses: 'say', ces: 'say', cet: 'set',
   je: 'zhuh', le: 'luh', de: 'duh', ne: 'nuh', me: 'muh', te: 'tuh', se: 'suh', que: 'kuh', ce: 'suh',
-  un: 'uhn', une: 'ün', six: 'sees', dix: 'dees', huit: 'weet', sept: 'set', neuf: 'nuhf', cinq: 'sank', vingt: 'van',
+  un: 'uhn', une: 'ün', six: 'sees', dix: 'dees', huit: 'weet', sept: 'set', neuf: 'nuhf', cinq: 'sank', vingt: 'van', vingts: 'van', étions: 'ay-tyon',
   cent: 'son', oui: 'wee', femme: 'fam', fils: 'fees', ville: 'veel', mille: 'meel', plus: 'plü', août: 'oot',
   monsieur: 'muh-syuh', eux: 'uh', deux: 'duh', mars: 'mars', hier: 'yair', mer: 'mair', cher: 'shair', chère: 'shair',
   fier: 'fyair', hiver: 'ee-vair', sur: 'sür', tu: 'tü', du: 'dü', vu: 'vü', ou: 'oo', où: 'oo', quoi: 'kwa', qui: 'kee',
@@ -125,6 +175,9 @@ const WORDS: Record<string, string> = {
   soixante: 'swa-sont', dixième: 'dee-zyem', sixième: 'see-zyem', second: 'suh-gon', examen: 'eg-za-man', exemple: 'eg-zonpl',
   bus: 'büs', médecin: 'mayd-san', médecins: 'mayd-san', payé: 'pay-yay', payer: 'pay-yay', samedi: 'samm-dee', peutêtre: 'puh-tetr', weekend: 'wee-kend', coïncidence: 'ko-an-see-dons',
   acheter: 'ash-tay', achetez: 'ash-tay', acheté: 'ash-tay', achetons: 'ash-ton',
+  // last letters that break the usual rule, or hidden silent letters
+  porc: 'por', estomac: 'es-to-ma', tabac: 'ta-ba', gentil: 'zhon-tee', gentils: 'zhon-tee', outil: 'oo-tee', outils: 'oo-tee', automne: 'o-tonn', montréal: 'mon-ray-al', boulangerie: 'boo-lonzh-ree',
+  gaz: 'gaz', sud: 'süd', ouest: 'west', club: 'kluhb', hockey: 'o-kay', internet: 'an-tair-net', tennis: 'tay-nees', autobus: 'o-to-büs', épicerie: 'ay-pees-ree',
 }
 
 const VOWEL_LETTERS = 'aeiouyàâäéèêëîïôöûüùœ'
@@ -135,7 +188,7 @@ function frWord(w: string): Tok[] {
   if (WORDS[w]) return sayTokens(WORDS[w])
   const out: Tok[] = []
   const C = (c: string) => out.push({ t: 'C', c })
-  const V = (v: Vowel, nasal = false) => out.push({ t: 'V', v, nasal })
+  const V = (v: Vowel, nasal = false, wide = false) => out.push({ t: 'V', v, nasal, wide })
   const n = w.length
   // nasal if the n / m is followed by a consonant (not n / m) or ends the word
   const nasalAt = (j: number) => (w[j] === 'n' || w[j] === 'm') && (j + 1 >= n || (isC(w[j + 1]) && w[j + 1] !== 'n' && w[j + 1] !== 'm' && w[j + 1] !== 'h'))
@@ -157,7 +210,7 @@ function frWord(w: string): Tok[] {
     if (at('ou') || at('où') || at('oû')) { V('u'); i += 2; continue }
     if (at('ui') && i > 0 && isC(w[i - 1])) { C('w'); V('i'); i += 2; continue }
     if ((at('ain') || at('aim') || at('ein')) && nasalAt(i + 2)) { V('a', true); i += 3; continue }
-    if (at('ai') || at('aî') || at('ei')) { V('e'); i += 2; continue }
+    if (at('ai') || at('aî') || at('ei')) { V('e', false, true); i += 2; continue }
     if (at('ien') && nasalAt(i + 2)) { C('y'); V('a', true); i += 3; continue }
     if (at('eu') || at('œu')) { V('uh'); i += 2; continue }
     if (at('œ')) { V('uh'); i += 1; continue }
@@ -166,9 +219,9 @@ function frWord(w: string): Tok[] {
     if ((at('un') || at('um')) && nasalAt(i + 1)) { V('uh', true); i += 2; continue }
     if ((at('in') || at('im') || at('yn') || at('ym')) && nasalAt(i + 1)) { V('a', true); i += 2; continue }
     if (at('é')) { V('e'); i++; continue }
-    if (at('è') || at('ê') || at('ë')) { V('e'); i++; continue }
+    if (at('è') || at('ê') || at('ë')) { V('e', false, true); i++; continue }
     if (at('er') && i === n - 2) { V('e'); i += 2; continue }
-    if ((at('ez') || at('et')) && i === n - 2) { V('e'); i += 2; continue }
+    if ((at('ez') || at('et')) && i === n - 2) { V('e', false, at('et')); i += 2; continue }
     if (w[i] === 'e') {
       if (i === n - 1 || (i === n - 2 && w[n - 1] === 's' && n > 3)) { i++; continue } // silent final e / plural -es
       const n1 = w[i + 1], n2 = w[i + 2]
@@ -188,9 +241,12 @@ function frWord(w: string): Tok[] {
     if ('uûüù'.includes(w[i])) { V('ü'); i++; continue }
     if (w[i] === 'y') { if (isV(w[i + 1])) C('y'); else V('i'); i++; continue }
     // consonants
+    if (at('ck')) { C('k'); i += 2; continue }
     if (at('ch')) { C('sh'); i += 2; continue }
     if (at('ph')) { C('f'); i += 2; continue }
     if (at('th')) { C('t'); i += 2; continue }
+    // station, attention: t says s (but question keeps its t)
+    if (at('tion') && w[i - 1] !== 's') { C('s'); i++; continue }
     if (at('gn')) { C('n'); C('y'); i += 2; continue }
     if (at('qu')) { C('k'); i += 2; continue }
     if (at('gu') && isV(w[i + 2])) { C('g'); i += 2; continue }
@@ -218,17 +274,23 @@ function frWord(w: string): Tok[] {
 
 const sayTokens = (say: string): Tok[] => sayParse(say)
 
-const ELIDED: Record<string, string[]> = { l: ['l'], d: ['d'], j: ['zh'], m: ['m'], t: ['t'], s: ['s'], n: ['n'], c: ['s'], qu: ['k'], lorsqu: ['l', 'o', 'r', 's', 'k'], jusqu: ['zh', 'ü', 's', 'k'] }
+const ELIDED: Record<string, string[]> = { l: ['l'], d: ['d'], j: ['zh'], m: ['m'], t: ['t'], s: ['s'], n: ['n'], c: ['s'], z: ['z'], qu: ['k'], lorsqu: ['l', 'o', 'r', 's', 'k'], jusqu: ['zh', 'ü', 's', 'k'] }
 
 // Liaison: a silent last letter joins the next word when it starts with a vowel sound (les‿amis = ले जामी).
 // Only after words where French always links (articles, pronouns, numbers, a few short words), so nouns never get false links.
 const LINK_AFTER = new Set('les des ces mes tes ses nos vos leurs aux un aucun mon ton son nous vous ils elles on en dans chez sans sous très plus tout quand est deux trois six dix huit vingt cent petit grand gros bon premier dernier neuf'.split(' '))
-const NO_LINK_BEFORE = /^(huit|onze|onzième|héros|haricots?|hibou|hache|haut|hollande|hockey|hamster|handicap|huitième)$/
+const NO_LINK_BEFORE = /^(huit|onze|onzième|héros|haricots?|hibou|hache|haut|hollande|hockey|hamsters?|handicap|huitième|oui|yaourts?|yoga)$/
 const LINK_SOUND: Record<string, string> = { s: 'z', x: 'z', z: 'z', t: 't', d: 't', n: 'n', f: 'v', r: 'r' }
 const startsWithVowelSound = (w: string) => /^[aeiouyhàâéèêëîïôûùüœ]/.test(w) && !NO_LINK_BEFORE.test(w)
 
+// These always say their last consonant. Before a vowel it moves to the next word (avec‿elle = आभे केल)
+const SLIDE = /^(avec|cinq|sept|pour|leur)$/
+
 function linkConsonant(word: string, next: string): string | null {
+  if (word === 'comment') return next === 'allez' ? 't' : null
   if (!LINK_AFTER.has(word) || !startsWithVowelSound(next)) return null
+  if (word === 'cent' && /^une?$/.test(next)) return null
+  if (next === 'et') return word === 'vingt' ? 't' : null
   // « deux L », « deux N »: letter names are kept apart
   if (word === 'deux' && /^(effe|elle|emme|enne|erre|esse|ixe)$/.test(next)) return null
   if (word === 'neuf') return /^(ans|heures?)$/.test(next) ? 'v' : null
@@ -251,8 +313,17 @@ const nameAlone = (fr: string) =>
     return ALONE[c]
   })
 
-export function frToDev(fr: string): string {
-  const text = nameAlone(fr).toLowerCase().replace(/’/g, "'").replace(/est-ce/g, 'esse').replace(/peut-être/g, 'peutêtre').replace(/week-end/g, 'weekend').replace(/compt/g, 'cont').replace(/cc(?=[eéèêi])/g, 'ks').replace(/maïs(?![a-zà-ÿ])/g, 'maïsse').replace(/-/g, ' ')
+// The verb ending -ent is silent: ils parlent = il parle. It is a verb after ils / elles, when it ends in -aient, or when the form is in this list.
+const ENT_VERBS = new Set('parlent mangent regardent chantent dansent finissent partent habitent coûtent travaillent aiment viennent prennent veulent peuvent doivent savent arrivent jouent étudient écoutent boivent lisent écrivent disent commencent ferment'.split(' '))
+const muteEnt = (text: string) => text
+  .replace(/(?<!\p{L})((?:ils|elles) (?:(?:ne|se|me|te|y|en|les|nous|vous|leur) |[nsmtl]')*\p{L}{2,})ent(?!\p{L})/gu, '$1e')
+  .replace(/(?<!\p{L})\p{L}+ent(?!\p{L})/gu, (w) => (ENT_VERBS.has(w) || w.endsWith('aient') ? w.slice(0, -2) : w))
+
+function frTokens(fr: string): Tok[] {
+  const text = muteEnt(nameAlone(fr).toLowerCase().replace(/’/g, "'")).replace(/aujourd'hui/g, 'aujourdhui').replace(/est-ce/g, 'esse')
+    // dit-on = dee ton, a-t-il = a teel, allez-y = a-lay zee: the last letter moves over
+    .replace(/(?:-t-|(?<=[td])-)(?=(ils?|elles?|on)(?!\p{L}))/gu, " t'").replace(/(?<=[sz])-(?=(y|en)(?!\p{L}))/gu, " z'")
+    .replace(/peut-être/g, 'peutêtre').replace(/week-end/g, 'weekend').replace(/compt/g, 'cont').replace(/cc(?=[eéèêi])/g, 'ks').replace(/maïs(?![a-zà-ÿ])/g, 'maïsse').replace(/-/g, ' ')
   const parts = text.split(/(\s+|[,.!?;:…«»"()/])/).filter((x) => x !== '')
   const toks: Tok[] = []
   let pending: string | null = null
@@ -287,10 +358,15 @@ export function frToDev(fr: string): string {
       if (last === 'bon' && end?.t === 'V') wt[wt.length - 1] = { ...end, nasal: false }
       pending = link
     }
+    else if (nextWord && SLIDE.test(last) && startsWithVowelSound(nextWord) && wt.at(-1)?.t === 'C') pending = (wt.pop() as { c: string }).c
     toks.push(...wt)
   })
-  return render(toks)
+  return toks
 }
+
+export const frToDev = (fr: string) => render(frTokens(fr))
+/** The same sound in English letters: Bonjour → bon-zhoor, les amis → lay za-mee */
+export const frToSay = (fr: string) => renderSay(frTokens(fr))
 
 /** Best Nepali-letter pronunciation for a word entry. */
 export function devFor(e: { dev?: string; say?: string; fr: string }): string {
@@ -298,3 +374,6 @@ export function devFor(e: { dev?: string; say?: string; fr: string }): string {
   if (e.say) return sayToDev(e.say)
   return frToDev(e.fr)
 }
+
+/** Best English-letter pronunciation for a word entry. */
+export const sayFor = (e: { say?: string; fr: string }) => e.say || frToSay(e.fr)

@@ -7,6 +7,7 @@ import { speak, speechSupported } from '../lib/speech'
 import { useStore } from '../lib/store'
 import { Bi } from '../lib/i18n'
 import { BT } from './Doc'
+import { Fr, SoundText } from './Sound'
 
 export const GAMES = ['sprint', 'match', 'build', 'bug'] as const
 type Game = (typeof GAMES)[number]
@@ -135,7 +136,7 @@ function Sprint({ topic, win, again }: P) {
       <div className="mt-3 min-h-11" aria-live="polite">
         {picked && (
           <div className="flex flex-wrap items-center gap-3">
-            <span className="flex-1">{picked === q.answer ? '✅' : '❌'} {q.why ? <BT t={q.why} /> : q.row && <><b lang="fr">{q.row[0]}</b> = {q.row[1]} · <span className="font-np">{q.row[2]}</span></>}</span>
+            <span className="flex-1">{picked === q.answer ? '✅' : '❌'} {q.why ? <BT t={q.why} /> : q.row && <><Fr fr={q.row[0]} className="font-bold" under={false} /> = {q.row[1]} · <span className="font-np">{q.row[2]}</span></>}</span>
             <button onClick={next} data-next className="btn btn-primary"><Bi en="Next" np="अर्को" /> ❯</button>
           </div>
         )}
@@ -180,7 +181,7 @@ function Match({ topic, win, again }: P) {
             <span className={`relative block size-full transition-transform duration-300 [transform-style:preserve-3d] ${up ? '[transform:rotateY(180deg)]' : ''}`}>
               <span className="absolute inset-0 grid place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-fr-blue text-3xl text-white [backface-visibility:hidden]">⚜️</span>
               <span className={`absolute inset-0 grid place-items-center overflow-hidden rounded-xl border-2 p-1 text-[13px] font-semibold leading-tight [backface-visibility:hidden] [transform:rotateY(180deg)] ${found.includes(c.k) ? 'border-green-600 bg-green-600/15' : 'border-violet-600 bg-surface'}`}>
-                {up && (c.fr ? <span lang="fr">🇫🇷 {c.r[0]}</span> : <BT t={{ en: c.r[1], np: c.r[2] }} />)}
+                {up && (c.fr ? <span lang="fr">🇫🇷 {c.r[0]}<SoundText fr={c.r[0]} className="block text-[11px]" /></span> : <BT t={{ en: c.r[1], np: c.r[2] }} />)}
               </span>
             </span>
           </button>
@@ -225,6 +226,7 @@ function Build({ topic, win, again }: P) {
         {tiles.map((w, k) => <button key={k} data-tile={w} onClick={() => add(k)} disabled={put.includes(k)} className="rounded-lg border-2 border-fr-line bg-fr-soft px-3 py-2 font-semibold hover:border-violet-600 disabled:opacity-20">{w}</button>)}
       </div>
       <div className="mt-3 min-h-11" aria-live="polite">
+        {ok && <div className="mb-3"><Fr fr={row[0]} className="font-semibold" /></div>}
         {ok && <button data-next onClick={() => { if (i + 1 >= rows.length) win(); setPut([]); setI(i + 1) }} className="btn btn-primary">✅ <Bi en="Next" np="अर्को" /> ❯</button>}
         {full && !ok && <span className="font-semibold text-fr-red"><Bi en="Not this order. Tap a word above to take it out." np="यो क्रम होइन। माथिको शब्द थिचेर निकाल्नुहोस्।" /></span>}
       </div>
@@ -257,6 +259,7 @@ function Bug({ topic, win, again }: P) {
       ) : (
         <div aria-live="polite" className="animate-slide-up space-y-3">
           <p className="font-semibold">{right ? '👏' : '❌'} {!x.ok && <span lang="fr" className="text-green-700 dark:text-green-400">→ {x.fix}</span>}</p>
+          <Fr fr={x.fix} />
           <p><BT t={x.why} /></p>
           <button data-next onClick={() => { if (i + 1 >= items.length && good >= pass) win(); setSaid(null); setI(i + 1) }} className="btn btn-primary"><Bi en="Next" np="अर्को" /> ❯</button>
         </div>

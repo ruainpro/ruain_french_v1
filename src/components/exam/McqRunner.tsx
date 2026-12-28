@@ -9,6 +9,7 @@ import { Bi } from '../../lib/i18n'
 import { BT } from '../Doc'
 import Icon from '../Icon'
 import { Clock, ExamShell, NclcBadge, useCountdown } from './common'
+import { Fr } from '../Sound'
 
 export interface McqResult {
   pct: number
@@ -146,7 +147,7 @@ export default function McqRunner({ kind, items, exam, title, onDone, onQuit, on
 
   return (
     <ExamShell title={title} progress={i / items.length} onExit={onQuit} right={exam ? <Clock left={left} total={total} /> : <span className="text-sm font-semibold text-fr-mute">{i + 1}/{items.length}</span>}>
-      <div key={i} className="animate-pop space-y-4">
+      <div key={i} data-nopop={exam || undefined} className="animate-pop space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="rounded-md bg-fr-blue px-2 py-0.5 font-bold text-white">{i + 1}/{items.length}</span>
           <span className="rounded-md bg-fr-soft px-2 py-0.5 font-bold">{item.level}</span>
@@ -199,6 +200,7 @@ export default function McqRunner({ kind, items, exam, title, onDone, onQuit, on
               {picked === item.answer ? '✅ ' : '❌ '}
               {picked === item.answer ? <Bi en="Correct" np="सही" /> : <><Bi en="The answer is" np="सही उत्तर" /> {LETTERS[item.answer]} : <span lang="fr">{item.options[item.answer]}</span></>}
             </p>
+            <Fr fr={item.options[item.answer]} />
             <div className="text-[15px]"><span className="font-semibold">💡 <Bi en="Why" np="किन" />: </span><BT t={item.why} /></div>
             <div className="border-l-4 border-amber-400 pl-3 text-[15px]"><span className="font-semibold">🪤 <Bi en="The trap" np="जाल" />: </span><BT t={item.trap} /></div>
             {item.audio && (

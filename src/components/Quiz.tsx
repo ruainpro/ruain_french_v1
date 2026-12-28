@@ -4,6 +4,8 @@ import type { QuizQuestion } from '../types'
 import { useStore } from '../lib/store'
 import { T } from '../lib/i18n'
 import SpeakButton from './SpeakButton'
+import { Fr } from './Sound'
+import { isFrench } from '../lib/french'
 
 const shuffle = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((x) => x[1])
 
@@ -87,6 +89,7 @@ export default function Quiz({ lessonId, questions, onFinish, onAnswer }: { less
       {picked && (
         <div className="mt-4 flex flex-wrap items-center gap-3" aria-live="polite">
           <span>{picked === q.answer ? <>✅ <T k="correct" /></> : <>❌ <T k="theAnswerIs" />: <b><LT en={q.answer} inline /></b></>}</span>
+          {q.options.filter(isFrench).length * 2 > q.options.length && isFrench(q.answer) && <Fr fr={q.answer} />}
           <button onClick={next} className="min-h-11 rounded-xl bg-fr-blue px-4 font-semibold text-white"><T k="next" /> ›</button>
           {q.why && <div className="w-full rounded-xl bg-fr-soft/70 p-3 text-[15px]">💡 <LT en={q.why} np={q.whyNp} /></div>}
         </div>

@@ -82,8 +82,11 @@ export function onVoicesChange(f: () => void) {
 }
 
 /** Speak French text. `slow` uses a slower rate. `onEnd` fires when finished. */
+/** Counts every sound, so a list can tell that a newer one has started */
+let turn = 0
 export function speak(text: string, slow = false, onEnd?: () => void) {
   if (!speechSupported()) return
+  turn++
   speechSynthesis.cancel()
   const u = new SpeechSynthesisUtterance(text)
   u.lang = voice?.lang ?? 'fr-FR'
@@ -99,8 +102,12 @@ export function speak(text: string, slow = false, onEnd?: () => void) {
 /** Speak several lines one after another (for dialogues). */
 export function speakAll(lines: string[], slow = false) {
   let i = 0
+  let mine = turn
   const next = () => {
-    if (i < lines.length) speak(lines[i++], slow, next)
+    // Another button was pressed: stop here, do not cut the new sound off
+    if (mine !== turn || i >= lines.length) return
+    speak(lines[i++], slow, next)
+    mine = turn
   }
   next()
 }

@@ -1,11 +1,11 @@
 // Practice made from the learner's own lines in a section: flashcards, choose the meaning, listen and type.
 import { useMemo, useState, type FormEvent } from 'react'
-import { frToDev } from '../lib/devanagari'
 import { Bi } from '../lib/i18n'
 import type { Line } from '../lib/my'
 import { speak } from '../lib/speech'
 import { BT } from './Doc'
 import { compareWords } from './TypeCheck'
+import { SoundText } from './Sound'
 
 const MODES = [
   { id: 'cards', icon: '🃏', en: 'Flashcards', np: 'फ्ल्यासकार्ड' },
@@ -48,7 +48,7 @@ function Round({ lines, mode, again }: { lines: Line[]; mode: Mode; again: (only
   const right = marks.length > 0 && marks.every((m) => m.s === 'ok' || m.s === 'accent')
   const check = (e: FormEvent) => { e.preventDefault(); if (text.trim()) setShown(true) }
   const listen = <button type="button" onClick={() => speak(l.fr)} className="btn btn-secondary">🔊 <Bi en="Listen" np="सुन्नुहोस्" /></button>
-  const answer = <p className="mt-3"><span lang="fr" className="font-display text-xl font-bold text-fr-link">{l.fr}</span> <span className="font-np text-fr-mute">{frToDev(l.fr)}</span><span className="block">{meaning(l)}</span></p>
+  const answer = <p className="mt-3"><span lang="fr" className="font-display text-xl font-bold text-fr-link">{l.fr}</span> <SoundText fr={l.fr} /><span className="block">{meaning(l)}</span></p>
 
   return (
     <div>

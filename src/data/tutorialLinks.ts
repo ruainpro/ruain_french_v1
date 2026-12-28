@@ -39,6 +39,7 @@ export const LINK_TOPICS: LinkTopic[] = [
     lessons: [
       { path: '/lesson/a1-alphabet', en: 'Alphabet and sounds', np: 'वर्णमाला र उच्चारण' },
       { path: '/lesson/a1-sons-nepalais', en: 'Pronunciation for Nepali speakers', np: 'नेपालीभाषीका लागि उच्चारण' },
+      { path: '/my/unit/0.2', en: 'Reading rules: silent letters, contractions, linking', np: 'पढ्ने नियम: मौन अक्षर, छोट्याउने, जोड्ने' },
       { path: '/lesson/a1-liaison', en: 'Linking sounds (liaison)', np: 'आवाज जोड्ने (liaison)' },
       { path: '/practice/sounds', en: 'Pronunciation Lab (drills)', np: 'उच्चारण प्रयोगशाला (अभ्यास)' },
     ],

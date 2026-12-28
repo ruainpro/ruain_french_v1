@@ -65,7 +65,7 @@ ils sont for "they have" | ils‿ont | "z" = have (ont), "s" = are (sont). | "�
         quiz: quiz(`In "les enfants", the s sounds like… | "les enfants" मा s को आवाज… | z | s | silent | s between two vowel sounds links as z. | स्वरअघि जोडिँदा s = "ज" (z)।
 Which final letter do you hear? | कुन शब्दको अन्तिम अक्षर बोलिन्छ? | avec | petit | Paris | beaucoup | C is one of the CaReFuL letters. | C, CaReFuL अक्षरमध्ये एक हो।
 Where is the t spoken? | t कहाँ बोलिन्छ? | petite | petit | et | The final e lets the t sound. | अन्तिम e ले t बोल्न दिन्छ।`),
-        more: '/lesson/a1-liaison',
+        more: '/my/unit/0.2',
       },
       {
         id: 'saluer', emoji: '👋', fr: 'Saluer et être poli', en: 'Greetings and polite words', np: 'अभिवादन र शिष्ट शब्द',

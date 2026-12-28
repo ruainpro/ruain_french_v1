@@ -2,11 +2,13 @@
 import type { ReactNode } from 'react'
 import type { Pic } from '../data/levels/types'
 import { useStore } from '../lib/store'
+import { isFrench } from '../lib/french'
 import { speak } from '../lib/speech'
 import { Bi } from '../lib/i18n'
 import { BT } from './Doc'
 import { BridgeRow } from './LinkGuide'
 import { PICTURE_LINKS } from '../data/links'
+import { SoundText, spoken } from './Sound'
 
 export const ROLE: Record<string, { cls: string; en: string; np: string }> = {
   s: { cls: 'border-sky-500 bg-sky-500/10', en: 'who', np: 'को' },
@@ -15,6 +17,18 @@ export const ROLE: Record<string, { cls: string; en: string; np: string }> = {
   a: { cls: 'border-emerald-600 bg-emerald-600/10', en: 'describes / result', np: 'वर्णन / नतिजा' },
   x: { cls: 'border-amber-500 bg-amber-500/10', en: 'small word', np: 'सानो शब्द' },
   o: { cls: 'border-fr-line bg-fr-soft', en: 'the rest', np: 'बाँकी' },
+}
+
+/** A block with a real French word can be heard; endings and labels stay plain. */
+function Tile({ text, className }: { text: string; className: string }) {
+  const { prefs } = useStore()
+  if (!isFrench(text)) return <span className={className}>{text}</span>
+  return (
+    <button type="button" data-fr onClick={() => speak(spoken(text), prefs.slow)} aria-label={`Listen: ${text}`} className={`${className} text-left hover:brightness-95`}>
+      <span lang="fr">{text}</span>
+      <SoundText fr={text} className="block font-sans text-sm opacity-90" />
+    </button>
+  )
 }
 
 /** "je#s + suis#v" → coloured blocks. */
@@ -37,7 +51,7 @@ export function Formula({ lines }: { lines: string[] }) {
               'op' in p ? (
                 <span key={j} className="font-display text-xl font-bold text-fr-mute">{p.op}</span>
               ) : (
-                <span key={j} lang="fr" className={`rounded-lg border-2 px-3 py-1.5 font-display text-lg font-semibold ${ROLE[p.role].cls}`}>{p.text}</span>
+                <Tile key={j} text={p.text} className={`rounded-lg border-2 px-3 py-1.5 font-display text-lg font-semibold ${ROLE[p.role].cls}`} />
               ),
             )}
           </div>
@@ -59,6 +73,7 @@ function Say({ fr, className = '', children }: { fr: string; className?: string;
   return (
     <button lang="fr" onClick={() => speak(fr.replace(/\(.*?\)|[↗🔇]/gu, ''), prefs.slow)} className={`hover:underline ${className}`}>
       {children ?? fr}
+      <SoundText fr={fr.replace(/^-\S+:\s*/, '')} className="block font-sans text-sm no-underline" />
     </button>
   )
 }
@@ -171,11 +186,11 @@ export default function PicView({ pic }: { pic: Pic }) {
         <div className="space-y-2">
           {pic.rows.map(([a, b, out]) => (
             <div key={a + b} className="flex flex-wrap items-center gap-2 font-display text-lg font-semibold">
-              <span className="rounded-lg border-2 border-sky-500 bg-sky-500/10 px-3 py-1.5">{a}</span>
+              <Tile text={a} className="rounded-lg border-2 border-sky-500 bg-sky-500/10 px-3 py-1.5" />
               <span>+</span>
-              <span className="rounded-lg border-2 border-violet-500 bg-violet-500/10 px-3 py-1.5">{b}</span>
+              <Tile text={b} className="rounded-lg border-2 border-violet-500 bg-violet-500/10 px-3 py-1.5" />
               <span aria-hidden="true">⚙️ ➜</span>
-              <span className="rounded-lg bg-emerald-700 px-3 py-1.5 text-white">{out}</span>
+              <Tile text={out} className="rounded-lg bg-emerald-700 px-3 py-1.5 text-white [&_[data-sound]]:text-white" />
             </div>
           ))}
         </div>
@@ -246,7 +261,7 @@ export default function PicView({ pic }: { pic: Pic }) {
             {pic.branches.map((b, i) => (
               <div key={i} className="rounded-xl border border-fr-line border-t-4 border-t-fr-blue bg-surface p-3 text-center">
                 <div className="text-sm"><BT t={b.on} /></div>
-                <div className="my-1 font-display text-2xl font-bold text-fr-link" lang="fr">↓ {b.fr}</div>
+                <div className="my-1 text-fr-link">↓ <Say fr={b.fr} className="font-display text-2xl font-bold" /></div>
                 <Say fr={b.ex} className="text-sm italic" />
               </div>
             ))}

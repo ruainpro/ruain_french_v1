@@ -4,12 +4,13 @@ import { useState, type ReactNode } from 'react'
 import { FIRSTS, LINK_GROUPS, LINK_QUIZ, LINK_SENTENCES, NUMBER_LINKS, SECONDS, TRAFFIC, type LinkKind, type WordLink } from '../data/links'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
-import { frToDev } from '../lib/devanagari'
+import { frToDev, frToSay } from '../lib/devanagari'
 import { recognitionSupported } from '../lib/listen'
 import { Bi } from '../lib/i18n'
 import { BT, H2, Note, P } from './Doc'
 import Quiz from './Quiz'
 import SayCheck from './SayCheck'
+import { Fr, SoundText } from './Sound'
 
 const KIND: Record<LinkKind, { icon: string; en: string; np: string; tile: string; solid: string }> = {
   liaison: { icon: '😴➜😃', en: 'wakes up', np: 'ब्युँझिन्छ', tile: 'border-amber-500 bg-amber-500/10', solid: 'bg-amber-400 text-amber-950' },
@@ -45,7 +46,7 @@ export function BridgeRow({ link: l }: { link: WordLink }) {
   const both = l.written ?? `${plain(l.a)} ${l.b}`
   const { prefs } = useStore()
   const word = (text: string, body: ReactNode) => (
-    <button lang="fr" onClick={() => speak(text, prefs.slow)} aria-label={`Listen: ${text}`} className={`rounded-xl border-2 px-3 py-2 font-display text-xl font-semibold ${k.tile}`}>{body}</button>
+    <button lang="fr" onClick={() => speak(text, prefs.slow)} aria-label={`Listen: ${text}`} className={`rounded-xl border-2 px-3 py-2 font-display text-xl font-semibold ${k.tile}`}>{body}<SoundText fr={text} className="block font-sans text-sm" /></button>
   )
   return (
     <div className="rounded-xl border border-fr-line bg-surface p-4" data-bridge>
@@ -89,7 +90,10 @@ function Combos() {
   )
 }
 
-function Mixer() {
+/** six, huit, dix lose their last sound before a consonant */
+const CLOSED: Record<string, string> = { six: 'see', huit: 'wee', dix: 'dee' }
+
+export function Mixer() {
   const [a, setA] = useState(6)
   const [b, setB] = useState(0)
   const f = FIRSTS[a]
@@ -112,7 +116,7 @@ function Mixer() {
           <span className={`rounded-full px-3 py-1 text-xl ${links ? KIND.liaison.solid : 'bg-fr-line text-ink'}`}>{links ? `‿${f.sound}‿` : s.type === 'wall' ? '🧱' : '😴'}</span>
           {noun}
         </div>
-        <div className="mt-2 font-np text-2xl font-bold">🗣 {dev}</div>
+        <div className="mt-2 text-2xl">🗣 <SoundText fr={`${f.w} ${noun}`} dev={dev} say={!links && f.closed ? `${CLOSED[f.w] ?? frToSay(f.w)} ${frToSay(noun)}` : undefined} /></div>
         <div className="text-sm">{boyfriend ? 'boyfriend' : `${f.en} ${s.en[f.many ? 1 : 0]}`} · <span className="font-np">{np}</span></div>
         <div className="mx-auto mt-3 max-w-md text-[15px]">
           <BT t={
@@ -130,12 +134,12 @@ function Mixer() {
   )
 }
 
-function Numbers() {
+export function Numbers() {
   const { prefs } = useStore()
   const cell = (fr: string, dev: string) => (
     <td className="px-3 py-2">
       <button lang="fr" onClick={() => speak(fr, prefs.slow)} className="text-left font-semibold text-fr-link hover:underline">🔊 {fr}</button>
-      <div className="font-np text-sm">{dev}</div>
+      <SoundText fr={fr} dev={dev} className="block text-sm" />
     </td>
   )
   return (
@@ -158,7 +162,7 @@ function Numbers() {
 
 const LIGHT = { go: ['🟢', 'border-green-600 bg-green-600/5'], maybe: ['🟡', 'border-amber-500 bg-amber-500/5'], stop: ['🔴', 'border-red-500 bg-red-500/5'] } as const
 
-function Traffic() {
+export function Traffic() {
   const { prefs } = useStore()
   return (
     <div className="grid gap-3">
@@ -169,6 +173,7 @@ function Traffic() {
             {b.items.map(([fr, en, np]) => (
               <button key={fr} onClick={() => speak(fr.replace(/\(‿\)|✕|‿/g, ' ').replace(/\s+/g, ' '), prefs.slow)} className="rounded-lg bg-surface p-2 text-left">
                 <span lang="fr" className="block font-display text-lg font-semibold">🔊 {fr}</span>
+                <SoundText fr={fr.replace(/\(‿\)|✕/g, ' ')} className="block text-sm" />
                 <span className="block text-sm text-fr-mute">{en}<span className="block font-np">{np}</span></span>
               </button>
             ))}
@@ -187,7 +192,7 @@ function Sentence({ row: [marked, dev, en, np] }: { row: (typeof LINK_SENTENCES)
         {marked.split(/\s*(\[\w+\]|\{\w+\})\s*/).map((x, i) =>
           i % 2 ? <span key={i} className={`mx-1 rounded-full px-2 py-0.5 text-base font-bold ${KIND[x[0] === '[' ? 'liaison' : 'slide'].solid}`}>‿{x.slice(1, -1)}‿</span> : <span key={i}>{x.replace(' ?', '\u00a0?')}</span>)}
       </div>
-      <div className="font-np text-lg font-semibold">🗣 {dev}</div>
+      <div className="text-lg">🗣 <SoundText fr={fr} dev={dev} /></div>
       <div className="text-sm">{en} · <span className="font-np">{np}</span></div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Play text={fr} primary>🔊 <Bi en="Listen" np="सुन्नुहोस्" /></Play>
@@ -213,7 +218,7 @@ export default function LinkGuide() {
           <div key={k} className={`rounded-xl border-2 p-3 ${KIND[k].tile}`}>
             <div className="text-2xl" aria-hidden="true">{KIND[k].icon}</div>
             <div className="font-semibold"><BT t={{ en, np }} /></div>
-            <div lang="fr" className="mt-1 font-display text-xl font-bold">{ex}</div>
+            <div className="mt-1"><Fr fr={ex} className="font-display text-xl font-bold" /></div>
           </div>
         ))}
       </div>

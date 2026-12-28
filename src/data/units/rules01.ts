@@ -7,7 +7,7 @@ export interface RuleGroup { id: string; icon: string; en: string; np: string; l
 
 const two = (s: string): Text => { const [en, np] = s.split(' | '); return { en, np } }
 /** Lines: name / rule / how to tell / examples … / ? question | Nepali or = | answer | wrong | wrong */
-const r = (kind: Rule['kind'], id: string, block: string): Rule => {
+export const r = (kind: Rule['kind'], id: string, block: string): Rule => {
   const [name, rule, tell, ...rest] = block.trim().split('\n').map((l) => l.trim())
   const q = rest.pop()!.slice(2).split(' | ')
   const t = two(rule)

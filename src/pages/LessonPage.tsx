@@ -167,6 +167,7 @@ export default function LessonPage() {
         <button onClick={() => setPanel('notes')} className="btn btn-secondary min-h-9 text-sm">📝 <T k="notes" />{noteCount > 0 && <span className="rounded-full bg-fr-blue px-1.5 text-xs text-white">{noteCount}</span>}</button>
         <button onClick={() => setPanel('links')} className="btn btn-secondary min-h-9 text-sm">🔗 <T k="links" />{lessonLinks.length > 0 && <span className="rounded-full bg-fr-blue px-1.5 text-xs text-white">{lessonLinks.length}</span>}</button>
         <Link to={`/practice?scope=lesson&id=${lesson.id}`} className="btn btn-secondary min-h-9 text-sm">🎯 <T k="practice" /></Link>
+        {lesson.id === 'a1-liaison' && <Link to="/my/unit/0.2/liaison?step=4" className="btn btn-secondary min-h-9 text-sm">🎮 <Bi en="Linking games" np="जोड्ने खेल" /></Link>}
         <span className="ml-auto text-sm font-semibold text-fr-mute">{complete ? '✅ ' : ''}{Math.round(ratio * 100)}%</span>
       </div>
       <PrevNext />

@@ -2,7 +2,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { topicOfKey } from '../data/levels'
-import { frToDev } from '../lib/devanagari'
 import { Bi } from '../lib/i18n'
 import { KINDS, kindOf, linesOf, youtubeId, type MyItem, type MyKind } from '../lib/my'
 import { speak } from '../lib/speech'
@@ -13,6 +12,7 @@ import { AccentBar } from './exam/common'
 import Icon from './Icon'
 import { Formula } from './LevelPics'
 import Markdown from './Markdown'
+import { SoundText } from './Sound'
 
 const TONE: Record<MyKind, string> = {
   note: 'border-fr-blue', tip: 'border-green-600', remember: 'border-amber-500', words: 'border-violet-600', video: 'border-fr-red', link: 'border-sky-600', lesson: 'border-emerald-600',
@@ -115,7 +115,7 @@ export function Lines({ ex }: { ex: string }) {
         <li key={i} className="flex items-start gap-3 px-3 py-2">
           <button onClick={() => speak(l.fr)} aria-label={`Listen: ${l.fr}`} className="grid size-9 shrink-0 place-items-center rounded-lg bg-fr-soft hover:bg-fr-blue hover:text-white"><Icon name="sound" className="size-4" /></button>
           <span className="min-w-0 flex-1 break-words">
-            <span lang="fr" className="font-semibold text-fr-link">{l.fr}</span> <span className="font-np text-sm text-fr-mute">{frToDev(l.fr)}</span>
+            <span lang="fr" className="font-semibold text-fr-link">{l.fr}</span> <SoundText fr={l.fr} className="text-sm" />
             <span className="block text-[15px]">{l.en}{l.en && l.np && ' · '}<span className="font-np">{l.np}</span></span>
           </span>
         </li>

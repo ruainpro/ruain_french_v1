@@ -1,17 +1,18 @@
-// Interactive tools for letters and accents: A-Z board, accent mixer, name speller and three games.
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+// Interactive tools for letters and accents: A-Z board, accent mixer, name speller and two games.
+import { useEffect, useMemo, useState } from 'react'
 import { BASES, COMBOS, CONFUSED, FAMILIES, LETTERS, MARKS, comboOf, spellOut, type Letter, type MarkId } from '../data/units/letters'
 import { SIGNS, signWords } from '../data/units/wordbank'
 import { speak } from '../lib/speech'
+import { bare, shuffle } from '../lib/spelling'
 import { useStore } from '../lib/store'
 import { Bi } from '../lib/i18n'
 import { BT } from './Doc'
 import SayCheck from './SayCheck'
+import { Recorder } from './PracticeKit'
+import { Fr, SoundText } from './Sound'
 
-const shuffle = <X,>(a: readonly X[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((x) => x[1])
 /** Voices read « qu » as a word, so ask for the same sound written « ku » */
 const sayName = (name: string) => speak(name === 'qu' ? 'ku' : name)
-const bare = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
 export function LetterBoard() {
   const [on, setOn] = useState<Letter>(LETTERS[0])
@@ -55,8 +56,8 @@ export function LetterBoard() {
       <div key={on.c} className="animate-pop mt-4 flex flex-wrap items-center gap-4 rounded-xl bg-fr-soft p-4">
         <span className="font-display text-6xl font-bold text-fr-link">{on.c}{on.c.toLowerCase()}</span>
         <span className="min-w-0 flex-1">
-          <span className="block text-lg"><Bi en="Its name:" np="यसको नाम:" /> <b lang="fr">« {on.name} »</b> <span className="font-np">{on.dev}</span></span>
-          <span className="block"><span lang="fr" className="font-semibold text-fr-link">{on.word}</span> · {on.en} · <span className="font-np">{on.np}</span></span>
+          <span className="block text-lg"><Bi en="Its name:" np="यसको नाम:" /> <b lang="fr">« {on.name} »</b> <SoundText fr={on.name} dev={on.dev} /></span>
+          <span className="block"><Fr fr={on.word} className="font-semibold text-fr-link" under={false} /> · {on.en} · <span className="font-np">{on.np}</span></span>
         </span>
         <button onClick={() => sayName(on.name)} className="btn btn-secondary">🔊 {on.c}</button>
         <button onClick={() => speak(on.word)} className="btn btn-secondary">🔊 <Bi en="Word" np="शब्द" /></button>
@@ -92,7 +93,7 @@ export function AccentMixer({ start = 'aigu' }: { start?: MarkId }) {
           <div className="mt-4">
             <p className="text-lg"><b className="font-np">{combo.dev}</b></p>
             <BT t={combo} />
-            <button onClick={() => speak(combo.word)} className="btn btn-secondary mt-3">🔊 <span lang="fr">{combo.word}</span> · {combo.wEn} · <span className="font-np">{combo.wNp}</span></button>
+            <button onClick={() => speak(combo.word)} className="btn btn-secondary mt-3">🔊 <span lang="fr">{combo.word}</span> <SoundText fr={combo.word} /> · {combo.wEn} · <span className="font-np">{combo.wNp}</span></button>
           </div>
         ) : (
           <div className="mt-4"><BT t={{ en: `French does not use this one. The ${m.en} goes on: ${others.map((c) => c.base).join(', ')}.`, np: `फ्रेन्चमा यो हुँदैन। ${m.en} यी अक्षरमा मात्र: ${others.map((c) => c.base).join(', ')}।` }} /></div>
@@ -133,6 +134,7 @@ export function SpellTool() {
             <button onClick={() => { setPlaying(false); setAt(i); speak(p.say === 'qu' ? 'ku' : p.say) }} className={`rounded-xl border-2 px-3 py-2 text-center transition ${i === at ? 'scale-110 border-amber-500 bg-amber-400/25' : 'border-fr-line hover:border-fr-blue'}`}>
               <span className="block font-display text-2xl font-bold">{p.shown}</span>
               <span lang="fr" className="block text-sm">{p.say}</span>
+              <SoundText fr={p.say === 'qu' ? 'ku' : p.say} className="block text-xs" />
             </button>
           </li>
         ))}
@@ -144,6 +146,7 @@ export function SpellTool() {
             <button onClick={() => play(true)} className="btn btn-secondary">🐢 <Bi en="Slowly" np="बिस्तारै" /></button>
           </div>
           <p data-sentence className="mt-4 rounded-xl bg-fr-soft p-3"><Bi en="Now you say:" np="अब तपाईं भन्नुहोस्:" /> <b lang="fr">« Ça s'écrit {parts.map((p) => p.say).join(', ')}. »</b></p>
+          <Recorder key={text} />
         </>
       )}
     </div>
@@ -212,48 +215,9 @@ const accentRound = (): Choice[] => shuffle(ACCENTED).slice(0, 10).map(([fr, en,
   return { prompt: `${fr.slice(0, at)}_${fr.slice(at + 1)}`, hint: `${en} · ${np}`, answer, options: shuffle([answer, ...shuffle(all.filter((x) => x !== answer)).slice(0, 3)]), full: fr }
 })
 
-const NAMES = ['Zoé', 'Léa', 'Hugo', 'Joël', 'Gigi', 'Ella', 'Noémie', 'Hélène', 'François', 'Jérôme', 'Québec', 'Gatineau', 'Lévis', 'Tremblay', 'Gagné', 'Bouchard', 'Côté', 'Pelletier']
-function Dictation() {
-  const [round, setRound] = useState(() => shuffle(NAMES).slice(0, 5))
-  const [i, setI] = useState(0)
-  const [ok, setOk] = useState(0)
-  const [text, setText] = useState('')
-  const [shown, setShown] = useState(false)
-  const name = round[i]
-  if (!name) return <Score ok={ok} total={round.length} again={() => { setRound(shuffle(NAMES).slice(0, 5)); setI(0); setOk(0) }} />
-  const spelled = spellOut(name)
-  const say = (slow: boolean) => speak(spelled.map((p) => p.say).join(', '), slow)
-  const norm = (s: string) => s.trim().normalize('NFC').toLocaleLowerCase('fr')
-  const right = norm(text) === norm(name)
-  const nearly = !right && bare(norm(text)) === bare(norm(name))
-  const check = (e: FormEvent) => {
-    e.preventDefault()
-    if (!text.trim() || shown) return
-    setShown(true)
-    if (right) setOk(ok + 1)
-  }
-  return (
-    <form onSubmit={check} data-game="dictation" data-name={name}>
-      <div className="text-sm text-fr-mute">{i + 1} / {round.length} · ⭐ {ok}</div>
-      <div className="my-3 flex flex-wrap gap-2"><button type="button" onClick={() => say(false)} className="btn btn-primary">🔊 <Bi en="Hear the spelling" np="हिज्जे सुन्नुहोस्" /></button><button type="button" onClick={() => say(true)} className="btn btn-secondary">🐢 <Bi en="Slowly" np="बिस्तारै" /></button></div>
-      <input name="heard" value={text} disabled={shown} onChange={(e) => setText(e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false} aria-label="Type the name you hear" className="w-full rounded-lg border border-fr-line bg-surface px-3 py-3 text-xl outline-none focus:border-fr-blue" />
-      <div className="mt-2 flex flex-wrap gap-1">{COMBOS.filter((c) => !['ü', 'ÿ', 'ù'].includes(c.out)).map((c) => <button key={c.out} type="button" disabled={shown} onClick={() => setText(text + c.out)} className="min-h-9 min-w-9 rounded-lg border border-fr-line font-display hover:border-fr-blue">{c.out}</button>)}</div>
-      {!shown ? <button className="btn btn-primary mt-3"><Bi en="Check" np="जाँच्नुहोस्" /></button> : (
-        <div role="status" className="mt-3">
-          <p className="text-lg">{right ? '✅' : nearly ? '🟡' : '❌'} <BT t={right ? { en: 'Correct!', np: 'सही!' } : nearly ? { en: 'Right letters. Now add the accent.', np: 'अक्षर ठिक छन्। accent मिलाउनुहोस्।' } : { en: 'Compare with the answer.', np: 'उत्तरसँग तुलना गर्नुहोस्।' }} /></p>
-          <p className="font-display text-2xl font-bold text-fr-link">{name}</p>
-          <p lang="fr">{spelled.map((p) => p.say).join(', ')}</p>
-          <button type="button" data-next onClick={() => { setI(i + 1); setText(''); setShown(false) }} className="btn btn-primary mt-3"><Bi en="Next" np="अर्को" /> ❯</button>
-        </div>
-      )}
-    </form>
-  )
-}
-
 const GAMES = [
   { id: 'letters', icon: '👂', en: 'Which letter?', np: 'कुन अक्षर?', t: { en: 'Hear a letter name and choose it. The wrong answers are the ones people mix up.', np: 'अक्षरको नाम सुनेर छान्नुहोस्। गलत विकल्पहरू प्रायः झुक्याउने अक्षर हुन्।' } },
   { id: 'accents', icon: '🎯', en: 'Put the accent back', np: 'accent राख्नुहोस्', t: { en: 'One letter is missing. Choose it with the right accent.', np: 'एउटा अक्षर हराएको छ। सही accent सहित छान्नुहोस्।' } },
-  { id: 'dictation', icon: '✍️', en: 'Write the name', np: 'नाम लेख्नुहोस्', t: { en: 'Someone spells a name or a city. Write it, like a clerk at the counter.', np: 'कसैले नाम वा सहर हिज्जे गर्छ। काउन्टरको कर्मचारीजस्तै लेख्नुहोस्।' } },
 ] as const
 export function LetterGames({ storeKey }: { storeKey: string }) {
   const { progress, markMemo } = useStore()
@@ -263,13 +227,12 @@ export function LetterGames({ storeKey }: { storeKey: string }) {
   const done = (id: string) => (ok: number, total: number) => { if (ok / total >= 0.8) markMemo(storeKey, 0, id) }
   return (
     <div data-games className="my-4 rounded-2xl border-2 border-fr-blue p-4">
-      <div className="mb-3 grid gap-2 sm:grid-cols-3" role="group" aria-label="Games">
+      <div className="mb-3 grid gap-2 sm:grid-cols-2" role="group" aria-label="Games">
         {GAMES.map((x) => <button key={x.id} data-pick={x.id} aria-pressed={x.id === g} onClick={() => setG(x.id)} className={`min-h-12 rounded-xl border-2 px-3 font-bold ${x.id === g ? 'border-fr-blue bg-fr-blue text-white' : 'border-fr-line hover:border-fr-blue'}`}>{x.icon} <Bi en={x.en} np={x.np} /> {won.includes(x.id) && '⭐'}</button>)}
       </div>
       <div className="mb-4"><BT t={game.t} /></div>
       {g === 'letters' && <ChoiceGame key="l" name="letters" make={letterRound} onDone={done('letters')} />}
       {g === 'accents' && <ChoiceGame key="a" name="accents" make={accentRound} onDone={done('accents')} />}
-      {g === 'dictation' && <Dictation />}
     </div>
   )
 }
@@ -290,7 +253,7 @@ export function CounterDialog() {
         <div key={fr} className={`flex items-end gap-2 ${who === 'b' ? 'flex-row-reverse' : ''}`}>
           <span className="text-3xl" aria-hidden="true">{who === 'a' ? '👩‍⚕️' : '🙋'}</span>
           <div className={`max-w-[80%] rounded-2xl border-2 bg-surface p-3 ${who === 'a' ? 'border-sky-600' : 'border-green-600'}`}>
-            <button onClick={() => speak(fr)} lang="fr" className="text-left font-semibold text-fr-link">🔊 {fr}</button>
+            <button onClick={() => speak(fr)} lang="fr" className="text-left font-semibold text-fr-link">🔊 {fr}<SoundText fr={fr} className="block text-sm" /></button>
             <div className="text-[15px]"><BT t={{ en, np }} /></div>
           </div>
           {who === 'b' && <SayCheck text={fr} />}

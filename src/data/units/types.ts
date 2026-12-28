@@ -28,7 +28,7 @@ export interface UnitLesson {
   wrong: { no: string; yes: string; why: Text }[]
   quiz: QuizQuestion[]
   /** Extra interactive part of this lesson */
-  tool?: 'board' | 'spell'
+  tool?: 'board' | 'spell' | 'silent' | 'elision' | 'liaison'
 }
 export interface Unit {
   id: string
@@ -37,8 +37,15 @@ export interface Unit {
   np: string
   stage: Text
   goal: Text
+  /** Number of the first lesson in the learner's syllabus (default 1) */
+  first?: number
   lessons: UnitLesson[]
+  /** Unit test. Empty = the unit has no separate test yet */
   test: QuizQuestion[]
+  /** This unit teaches letters and accents: adds the Practise page and the accent finder */
+  letters?: true
+  /** Topic of the level course that this unit covers: passing the unit test counts it as learned */
+  topic: [level: string, topic: string]
   checks: { id: string; t: Text }[]
 }
 

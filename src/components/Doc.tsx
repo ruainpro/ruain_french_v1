@@ -5,10 +5,10 @@ import { Link, useLocation } from 'react-router-dom'
 import { neighboursOf } from '../data/sections'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
-import { frToDev } from '../lib/devanagari'
 import { npOf } from '../data/np'
 import { Bi, T, type Key } from '../lib/i18n'
 import Icon from './Icon'
+import { SoundText } from './Sound'
 
 export interface Text {
   en: string
@@ -120,7 +120,7 @@ export function FrTag({ text, className = '' }: { text: string; className?: stri
   return (
     <button onClick={() => speak(text, prefs.slow)} className={`inline-flex max-w-full items-center gap-1.5 rounded-md bg-fr-soft px-2 py-1 text-left text-sm ${className}`}>
       <span className="rounded bg-surface px-1 text-[10px] font-bold text-fr-mute">FR</span>
-      <span className="min-w-0 break-words font-medium">{text}{prefs.showDev && <span className="font-np font-normal text-fr-mute"> · {frToDev(text)}</span>}</span>
+      <span className="min-w-0 break-words font-medium">{text} <SoundText fr={text} className="block" /></span>
       <Icon name="sound" className="size-4 shrink-0 text-fr-link" />
     </button>
   )
@@ -162,8 +162,8 @@ export function ExLine({ fr, t }: { fr: string; t: Text }) {
         <Icon name="sound" className="size-4" />
       </button>
       <div className="min-w-0">
-        <div className="font-semibold text-fr-link">{fr}</div>
-        {prefs.showDev && <div className="font-np text-sm text-fr-mute">🗣 {frToDev(fr)}</div>}
+        <div lang="fr" className="font-semibold text-fr-link">{fr}</div>
+        <SoundText fr={fr} className="block text-sm" />
         {t.en && <div className="text-sm"><BT t={t} /></div>}
       </div>
     </div>

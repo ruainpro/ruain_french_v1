@@ -4,6 +4,7 @@ import type { Scene } from '../data/units/types'
 import { speak } from '../lib/speech'
 import { Bi } from '../lib/i18n'
 import { BT } from './Doc'
+import { SoundText } from './Sound'
 
 export default function FrameStory({ scenes }: { scenes: Scene[] }) {
   const [s, setS] = useState(0)
@@ -46,15 +47,16 @@ export default function FrameStory({ scenes }: { scenes: Scene[] }) {
             <span key={k} className={p.s === 'hot' ? 'animate-drop mx-0.5 inline-block rounded-xl border-2 border-amber-500 bg-amber-400/25 px-2' : p.s === 'gone' ? 'animate-fly inline-block text-fr-red line-through' : ''}>{p.t}</span>
           ))}
         </div>
+        {frame.say && <SoundText key={`say-${s}-${f}`} fr={frame.say} className="text-lg" />}
         <div className="min-h-16 max-w-xl text-[17px]" aria-live="polite"><BT t={frame.cap} /></div>
       </div>
       <div className="flex items-center gap-2 p-3">
         <button onClick={play} className="btn btn-primary">{playing ? <>⏸ <Bi en="Pause" np="रोक्नुहोस्" /></> : <>▶ <Bi en="Play" np="चलाउनुहोस्" /></>}</button>
-        <span className="mx-auto flex gap-2" role="group" aria-label="Stories">
-          {scenes.map((x, k) => <button key={x.title.en} data-story={k} aria-label={x.title.en} aria-pressed={k === s} onClick={() => { setPlaying(false); show(k, 0) }} className="grid size-9 place-items-center"><span className={`block size-3.5 rounded-full ${k === s ? 'bg-fr-blue' : 'bg-fr-line hover:bg-fr-mute'}`} /></button>)}
+        <span className="mx-auto flex min-w-0 sm:gap-2" role="group" aria-label="Stories">
+          {scenes.map((x, k) => <button key={x.title.en} data-story={k} aria-label={x.title.en} aria-pressed={k === s} onClick={() => { setPlaying(false); show(k, 0) }} className="grid h-9 w-7 place-items-center"><span className={`block size-3.5 rounded-full ${k === s ? 'bg-fr-blue' : 'bg-fr-line hover:bg-fr-mute'}`} /></button>)}
         </span>
         <button disabled={!f && !s} onClick={back} aria-label="Back one step" className="btn btn-secondary disabled:opacity-40">❮</button>
-        <button data-stepnext disabled={last && s === scenes.length - 1} onClick={next} aria-label="Next step" className="btn btn-secondary disabled:opacity-40">❯</button>
+        <button data-stepnext disabled={last && s === scenes.length - 1} onClick={next} aria-label="Next step" className="btn btn-secondary shrink-0 disabled:opacity-40">❯</button>
       </div>
     </div>
   )

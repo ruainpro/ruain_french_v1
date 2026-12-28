@@ -6,6 +6,7 @@ import { Bi } from '../lib/i18n'
 import { BT } from './Doc'
 import { ROLE } from './LevelPics'
 import { gapOf } from './TypeCheck'
+import { SoundText } from './Sound'
 
 interface Block { text: string; cls: string; op?: boolean; hot?: boolean }
 interface Scene { blocks: Block[]; say?: string; en?: string; np?: string }
@@ -76,7 +77,7 @@ export default function StoryPlay({ topic }: { topic: Topic }) {
             ? <span key={`${i}-${k}`} className="animate-drop text-fr-mute">{b.text}</span>
             : <span key={`${i}-${k}`} className={`animate-drop rounded-xl border-2 px-3 py-1.5 ${b.cls} ${b.hot && full ? 'animate-glow' : ''}`}>{b.text}</span>)}
         </div>
-        <div className="min-h-12">{full && s.en && <div className="animate-slide-up"><BT t={{ en: s.en, np: s.np ?? '' }} /></div>}</div>
+        <div className="min-h-12">{full && s.say && <SoundText fr={s.say} className="mb-1 block text-base sm:text-lg" />}{full && s.en && <div className="animate-slide-up"><BT t={{ en: s.en, np: s.np ?? '' }} /></div>}</div>
       </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-fr-line p-3">
         <button onClick={toggle} className="btn btn-primary">{playing ? <>⏸ <Bi en="Pause" np="रोक्नुहोस्" /></> : <>▶ <Bi en="Play" np="चलाउनुहोस्" /></>}</button>

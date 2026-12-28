@@ -10,6 +10,7 @@ import { speak } from '../lib/speech'
 import { npOf } from '../data/np'
 import { Bi } from '../lib/i18n'
 import { BT } from './Doc'
+import { SoundText } from './Sound'
 
 interface Ex {
   /** Sentence with ___ for the gap, or null for "write in French" */
@@ -113,10 +114,10 @@ export default function FillExercise({ lesson }: { lesson: Lesson }) {
         </div>
 
         <div className="mt-3 min-h-6 text-[15px] font-semibold" aria-live="polite">
-          {result === 'right' && <span className="text-green-700 dark:text-green-400">✅ <Bi en="Correct!" np="सही!" /> 🔊 {ex.full}</span>}
+          {result === 'right' && <span className="text-green-700 dark:text-green-400">✅ <Bi en="Correct!" np="सही!" /> 🔊 {ex.full} <SoundText fr={ex.full} /></span>}
           {result === 'accents' && <span className="text-amber-700 dark:text-amber-400">🟡 <Bi en={`Almost: check the accents → ${ex.answer}`} np={`लगभग: एक्सेन्ट जाँच्नुहोस् → ${ex.answer}`} /></span>}
           {result === 'wrong' && <span className="text-fr-red">❌ <Bi en="Not yet. Try again or show the answer." np="अझै भएन। फेरि प्रयास गर्नुहोस् वा उत्तर हेर्नुहोस्।" /></span>}
-          {result === 'shown' && <span>👀 {ex.full}</span>}
+          {result === 'shown' && <span>👀 {ex.full} <SoundText fr={ex.full} /></span>}
           {result && result !== 'wrong' && ex.why && <p className="mt-1 font-normal text-fr-mute">💡 <BT t={ex.why} /></p>}
         </div>
 

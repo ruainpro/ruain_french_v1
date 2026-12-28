@@ -8,6 +8,7 @@ import { Bi } from '../lib/i18n'
 import { BT } from './Doc'
 import { AccentBar } from './exam/common'
 import { openWritingPad } from './UnitBlocks'
+import { Fr, SoundText } from './Sound'
 
 type Mode = 'listen' | 'gap' | 'translate' | 'free'
 const MODES: { id: Mode; icon: string; en: string; np: string }[] = [
@@ -181,7 +182,7 @@ function Drill({ topic, mode }: { topic: Topic; mode: Exclude<Mode, 'free'> }) {
             {mode === 'translate' && <p className="text-sm text-fr-mute"><BT t={{ en: "Another translation can also be correct. This box compares with one model answer.", np: "अर्को अनुवाद पनि सही हुन सक्छ। यहाँ एउटा नमुना उत्तरसँग मात्र तुलना हुन्छ।" }} /></p>}
           </>
         )}
-        {(shown || right) && <p className="text-lg"><button type="button" lang="fr" onClick={() => speak(row[0])} className="font-semibold text-fr-link hover:underline">🔊 {row[0]}</button> <span className="text-[15px]">= {row[1]} · <span className="font-np">{row[2]}</span></span></p>}
+        {(shown || right) && <p className="text-lg"><button type="button" lang="fr" onClick={() => speak(row[0])} className="font-semibold text-fr-link hover:underline">🔊 {row[0]}</button> <SoundText fr={row[0]} className="text-[15px]" /> <span className="text-[15px]">= {row[1]} · <span className="font-np">{row[2]}</span></span></p>}
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -206,7 +207,7 @@ function Free({ topic, level }: { topic: Topic; level: string }) {
   return (
     <div className="p-4 sm:p-5">
       <p className="mb-2 font-semibold"><BT t={{ en: `Write 3 true sentences using: ${topic.en}.`, np: `"${topic.np}" प्रयोग गरेर ३ साँचो वाक्य लेख्नुहोस्।` }} /></p>
-      <p className="mb-2 text-sm text-fr-mute"><Bi en="Model:" np="नमुना:" /> <span lang="fr" className="font-semibold">{topic.ex[0][0]}</span></p>
+      <p className="mb-2 text-sm text-fr-mute"><Bi en="Model:" np="नमुना:" /> <Fr fr={topic.ex[0][0]} className="font-semibold" under={false} /></p>
       <textarea
         ref={ref} lang="fr" value={text} onChange={(e) => change(e.target.value)} rows={4} spellCheck={false}
         aria-label="Write your own French sentences" placeholder="Écrivez ici…"

@@ -13,6 +13,7 @@ import { Bi } from '../lib/i18n'
 import { BT, DocPage, DocTitle, Note, PrevNext } from '../components/Doc'
 import SayCheck from '../components/SayCheck'
 import Icon from '../components/Icon'
+import { SoundText } from '../components/Sound'
 
 type Scores = Record<string, { best: number; last: number; tries: number }>
 const KEY = 'sound-lab'
@@ -262,7 +263,8 @@ function SpeakTest({ set, onDone }: { set: SoundSet; onDone: () => void }) {
   return (
     <div className="rounded-2xl border border-fr-line p-4 text-center sm:p-6">
       <div className="text-sm text-fr-mute"><Bi en={`Word ${i + 1} of ${rounds.length}`} np={`शब्द ${i + 1} / ${rounds.length}`} /> · ✅ {right}</div>
-      <div className="mt-4 font-display text-4xl font-bold text-fr-link">{r.w.fr}</div>
+      <div lang="fr" className="mt-4 font-display text-4xl font-bold text-fr-link">{r.w.fr}</div>
+      <SoundText fr={r.w.fr} className="block text-lg" />
       <div className="mt-1 text-fr-mute"><Bi en={r.w.en} np={r.w.np} /> · <SoundBadge set={set} s={r.w.s} /></div>
       <p className="mx-auto mt-3 max-w-md text-sm"><BT t={{ en: set.sounds[r.w.s].en, np: set.sounds[r.w.s].np }} /></p>
       <div className="mt-5 flex flex-wrap justify-center gap-2">

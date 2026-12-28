@@ -15,6 +15,7 @@ import Icon from '../components/Icon'
 import PageHeader from '../components/PageHeader'
 import { allListWords } from '../data/vocab'
 import { ListCards } from './ListsPage'
+import { sayFor } from '../lib/devanagari'
 
 const TABS: { id: string; k: Key }[] = [
   { id: 'review', k: 'review' },
@@ -76,7 +77,7 @@ function Review({ due }: { due: SavedWord[] }) {
         <div className="mt-4 flex justify-center"><SpeakButton text={w.fr} label /></div>
         {shown ? (
           <div className="animate-pop mt-6 space-y-1 border-t border-fr-line pt-6">
-            <div className="text-fr-mute">{w.say}<span className="font-np"> · {entryDev(w)}</span></div>
+            <div className="text-fr-mute">{sayFor(w)}<span className="font-np"> · {entryDev(w)}</span></div>
             <div className="text-xl font-semibold">{w.en}</div>
             <div className="font-np text-xl font-semibold">{w.np}</div>
             <div className="mt-6 grid grid-cols-2 gap-3">
@@ -107,7 +108,7 @@ function WordRow({ e, lessonId, extra }: { e: Entry; lessonId?: string; extra?: 
     <li className="flex items-center gap-3 p-4">
       <div className="min-w-0 flex-1">
         <div className="font-display text-lg font-semibold text-fr-link">{e.fr}</div>
-        {(prefs.showSay || prefs.showDev) && <div className="text-sm text-fr-mute">{prefs.showSay && e.say}{prefs.showDev && <span className="font-np">{prefs.showSay ? ' · ' : ''}{entryDev(e)}</span>}</div>}
+        {(prefs.showSay || prefs.showDev) && <div className="text-sm text-fr-mute">{prefs.showSay && sayFor(e)}{prefs.showDev && <span className="font-np">{prefs.showSay ? ' · ' : ''}{entryDev(e)}</span>}</div>}
         <div className="text-sm">
           {prefs.showEn && e.en}
           {prefs.showEn && prefs.showNp && ' · '}

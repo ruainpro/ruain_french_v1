@@ -5,10 +5,10 @@ import { stages, weeklyRhythm, type SyllabusItem } from '../data/syllabus'
 import { findPath } from '../data/course'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
-import { frToDev } from '../lib/devanagari'
 import { Bi, T } from '../lib/i18n'
 import { BT, DocPage, DocTitle, H2, Note, P, PrevNext } from '../components/Doc'
 import Icon from '../components/Icon'
+import { SoundText } from '../components/Sound'
 
 function Check({ it }: { it: SyllabusItem }) {
   const { progress, toggleSyllabus, prefs } = useStore()
@@ -31,7 +31,7 @@ function Check({ it }: { it: SyllabusItem }) {
           <button onClick={() => speak(it.fr!, prefs.slow)} className="mt-1 inline-flex max-w-full items-center gap-1.5 rounded bg-fr-soft px-2 py-0.5 text-left text-sm no-underline">
             <span className="text-[10px] font-bold text-fr-mute">FR</span>
             <span className="truncate italic">{it.fr}</span>
-            {prefs.showDev && <span className="hidden truncate font-np not-italic text-fr-mute sm:inline">· {frToDev(it.fr)}</span>}
+            <SoundText fr={it.fr} className="hidden truncate not-italic sm:inline" />
             <Icon name="sound" className="size-3.5 shrink-0 text-fr-link" />
           </button>
         )}

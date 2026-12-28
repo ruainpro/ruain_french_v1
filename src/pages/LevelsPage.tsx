@@ -10,9 +10,8 @@ import { WHY } from '../data/levels/why'
 import type { Row, Topic } from '../data/levels/types'
 import { useStore } from '../lib/store'
 import { youtubeSearch } from '../data/tutorialLinks'
-import { speak } from '../lib/speech'
+import { speak, speakAll } from '../lib/speech'
 import { recognitionSupported } from '../lib/listen'
-import { frToDev } from '../lib/devanagari'
 import { Bi } from '../lib/i18n'
 import { BT, DocPage, DocTitle, Example, ExLine, H2, More, Note, P, PrevNext, Tabs, UL } from '../components/Doc'
 import PicView, { Formula } from '../components/LevelPics'
@@ -27,6 +26,8 @@ import LinkGuide from '../components/LinkGuide'
 import Icon from '../components/Icon'
 import Quiz from '../components/Quiz'
 import SayCheck from '../components/SayCheck'
+import { Fr, SoundText, spoken } from '../components/Sound'
+import a0Poster from '../data/posters/a0.json'
 
 /** Questions in the final test: 30 for a big level, 20 for a small one */
 const testSize = (l: LevelInfo) => (topicsOf(l).length >= 30 ? 30 : 20)
@@ -68,7 +69,7 @@ function RowTable({ rows }: { rows: Row[] }) {
                 <button lang="fr" onClick={() => speak(fr.replace(/[→/]/g, ','), prefs.slow)} className="inline-flex items-start gap-1.5 text-left font-semibold text-fr-link hover:underline">
                   <Icon name="sound" className="mt-1 size-4 shrink-0" /> {fr}
                 </button>
-                {prefs.showDev && <div className="pl-5 font-np text-sm text-fr-mute">{frToDev(fr)}</div>}
+                <SoundText fr={fr} className="block pl-5 text-sm" />
               </td>
               <td className="px-3 py-2">{en}</td>
               <td className="px-3 py-2 font-np">{np}</td>
@@ -173,7 +174,7 @@ function LevelHome({ level }: { level: LevelInfo }) {
         <ul className="my-4 space-y-3">
           {(level.plan ?? []).map(([fr, en, np]) => (
             <li key={fr} className="card p-4">
-              <div lang="fr" className="font-display text-lg font-bold">{fr}</div>
+              <Fr fr={fr} className="font-display text-lg font-bold" />
               <div><BT t={{ en, np }} /></div>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
                 {(VIDEOS[fr] ?? []).map((v) => <a key={v.id} href={`https://youtu.be/${v.id}`} target="_blank" rel="noreferrer" className="text-fr-link hover:underline">🎬 {v.title} ↗</a>)}
@@ -195,7 +196,7 @@ function LevelHome({ level }: { level: LevelInfo }) {
       <Bar value={topics.filter((x) => isDone(x.id)).length} max={topics.length} />
       <div className="my-4 flex flex-wrap gap-2">
         {next && <Link to={`/levels/${level.id}/${next.id}`} className="btn btn-primary">{next.emoji} <Bi en={`Next: ${next.en}`} np={`अर्को: ${next.np}`} /> ❯</Link>}
-        <Link to={`/levels/${level.id}/pictures`} className="btn btn-secondary">🖼️ <Bi en="Memory pictures" np="सम्झने चित्र" /></Link>
+        <Link to={`/levels/${level.id}/pictures`} className="btn btn-secondary">🖼️ {level.id in POSTERS ? <Bi en="One-page poster" np="एक पानाको पोस्टर" /> : <Bi en="Memory pictures" np="सम्झने चित्र" />}</Link>
         <Link to={`/levels/${level.id}/test`} className="btn btn-secondary">🏁 <Bi en="Final test" np="अन्तिम परीक्षा" />{best !== undefined && ` · ${best}/${testSize(level)}`}</Link>
       </div>
       {level.groups.map((g) => (
@@ -206,6 +207,7 @@ function LevelHome({ level }: { level: LevelInfo }) {
                 <span className="text-3xl" aria-hidden="true">{x.emoji}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold text-fr-link" lang="fr">{topics.indexOf(x) + 1}. {x.fr}</span>
+                  <SoundText fr={x.fr} className="block text-sm" />
                   <span className="block text-sm"><BT t={x} /></span>
                 </span>
                 <span className="shrink-0 text-right text-sm">
@@ -295,7 +297,7 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
           {why && (
             <div className={`my-4 rounded-xl border-l-8 bg-fr-soft p-4 ${TONE[level.id].soft}`}>
               <div className="text-sm font-bold text-fr-mute"><Bi en="See it in an example" np="उदाहरणमा हेर्नुहोस्" /></div>
-              <div lang="fr" className="my-1 font-display text-xl font-bold sm:text-2xl">{why[0]}</div>
+              <div className="my-1"><Fr fr={why[0]} className="font-display text-xl font-bold sm:text-2xl" /></div>
               <BT t={{ en: why[1], np: why[2] }} />
             </div>
           )}
@@ -315,6 +317,7 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
               <button key={row[0]} onClick={() => speak(row[0])} className="card p-4 text-left transition hover:-translate-y-1 hover:border-fr-blue">
                 <span className="flex items-center gap-2 text-sm font-bold text-fr-mute"><span className="text-3xl" aria-hidden="true">{PLACES[place].icon}</span> <Bi en={PLACES[place].en} np={PLACES[place].np} /></span>
                 <span lang="fr" className="mt-2 block font-display text-lg font-bold text-fr-link">🔊 {row[0]}</span>
+                <SoundText fr={row[0]} className="block text-sm" />
                 <span className="mt-1 block text-[15px]"><BT t={{ en: row[1], np: row[2] }} /></span>
               </button>
             ))}
@@ -369,6 +372,7 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
                   <span className="text-fr-red">❌ {w.no}</span>
                   <span className="text-green-700 dark:text-green-400">✅ {w.yes}</span>
                 </div>
+                <Fr fr={w.yes} />
                 <div className="mt-1 text-[15px]"><BT t={w.why} /></div>
               </div>
             ))}
@@ -420,22 +424,75 @@ function Review() {
   )
 }
 
+/** The whole level in one picture. The picture and the place of every word come from posters/<level>.html (node posters/render.mjs a0) */
+interface PosterMap { height: number; cut: number; boxes: { n: string; en: string; np: string; words: { fr: string; x: number; y: number; w: number; h: number }[] }[] }
+const POSTERS: Partial<Record<LevelInfo['id'], PosterMap & { alt: string }>> = {
+  a0: { ...a0Poster, alt: 'A0 poster with 14 boxes: four faces of E, vowels, nose sounds, accents, c and g, letter teams, silent letters, vowels that crash, linking, rhythm, the polite order, tu or vous, numbers, rescue phrases. Below: a 10-minute daily plan and five common mistakes.' },
+}
+const askSound = (fr: string) => window.dispatchEvent(new CustomEvent('sound-pop', { detail: fr }))
+
+function Poster({ level, height, cut, boxes, alt }: { level: LevelInfo; alt: string } & PosterMap) {
+  const src = `${import.meta.env.BASE_URL}posters/${level.id}.png`
+  const [at, setAt] = useState(0)
+  const box = boxes[at]
+  return (
+    <section data-poster className="my-6 print:my-0">
+      <div className="mb-4 flex flex-wrap gap-2 print:hidden">
+        <a href={src} download={`French-${level.code}-poster.png`} className="btn btn-primary">⬇️ <Bi en="Download" np="डाउनलोड" /></a>
+        <a href={src} target="_blank" rel="noreferrer" className="btn btn-secondary">🔍 <Bi en="Full size" np="ठूलो" /></a>
+        <button onClick={() => window.print()} className="btn btn-secondary">🖨️ <Bi en="Print" np="प्रिन्ट" /></button>
+      </div>
+      <p className="mb-3 print:hidden">👆 <Bi en="Tap any French word on the picture to hear it." np="चित्रको कुनै पनि फ्रेन्च शब्द थिचेर सुन्नुहोस्।" /></p>
+      <div className="relative overflow-hidden rounded-2xl border border-fr-line print:hidden">
+        <img src={src} alt={alt} width={2400} height={height} className="block h-auto w-full" />
+        {boxes.flatMap((b) => b.words.map((x, k) => (
+          <button key={`${b.en}${k}`} type="button" data-asks data-spot={x.fr} onClick={() => askSound(x.fr)} aria-label={`Listen: ${x.fr}`} style={{ left: `${x.x}%`, top: `${x.y}%`, width: `${x.w}%`, height: `${x.h}%` }} className="absolute rounded hover:bg-amber-400/30 focus-visible:outline-2 focus-visible:outline-fr-blue" />
+        )))}
+      </div>
+      {[[0, cut], [cut, height]].map(([from, to]) => (
+        <div key={from} aria-hidden="true" className="hidden overflow-hidden print:block print:break-inside-avoid" style={{ aspectRatio: `2400 / ${to - from}`, breakBefore: from ? 'page' : undefined }}>
+          <img src={src} alt="" className="w-full max-w-none" style={{ marginTop: `${(-from / 2400) * 100}%` }} />
+        </div>
+      ))}
+
+      <div data-poster-words className="mt-6 print:hidden">
+        <h2 className="mb-3 font-display text-2xl font-bold">🔊 <Bi en="Hear the words, box by box" np="बाकसअनुसार शब्द सुन्नुहोस्" /></h2>
+        <div role="group" aria-label="Boxes" className="flex flex-wrap gap-2">
+          {boxes.map((b, k) => <button key={b.en} type="button" data-box={k} aria-pressed={k === at} aria-label={b.en} onClick={() => setAt(k)} className={`size-11 rounded-full font-display text-lg font-bold ${k === at ? 'bg-fr-blue text-white' : 'bg-fr-soft hover:text-fr-link'}`}>{b.n || (/^\p{Extended_Pictographic}/u.exec(b.en)?.[0] ?? '•')}</button>)}
+        </div>
+        <div key={at} className="animate-slide-up mt-4 rounded-2xl bg-fr-soft p-4">
+          <div className="mb-3 flex flex-wrap items-center gap-3"><b className="min-w-0 flex-1 text-lg"><Bi en={box.en} np={box.np} /></b><button type="button" onClick={() => speakAll(uniqueWords(box.words).map(spoken))} className="btn btn-primary">▶ <Bi en="Play all" np="सबै बजाउनुहोस्" /></button></div>
+          <div className="grid gap-2 sm:grid-cols-2">{uniqueWords(box.words).map((fr) => <div key={fr} className="rounded-xl bg-surface px-3 py-2"><Fr fr={fr} className="text-lg font-semibold text-fr-link" /></div>)}</div>
+        </div>
+      </div>
+    </section>
+  )
+}
+const uniqueWords = (list: { fr: string }[]) => [...new Set(list.map((x) => x.fr))]
+
 function Pictures({ level }: { level: LevelInfo }) {
   const { notes } = useStore()
   const noteOf = (id: string) => notes.find((n) => n.lessonId === topicKey(level.id, id))?.body
+  const poster = POSTERS[level.id]
+  const pictures = topicsOf(level).map((x) => (
+    <section key={x.id} className="my-6 border-t border-fr-line pt-6">
+      <h2 className="mb-3 font-display text-xl font-bold"><Link to={`/levels/${level.id}/${x.id}`} className="hover:underline">{x.emoji} <Bi en={x.en} np={x.np} /></Link></h2>
+      <PicView pic={x.pic} />
+      <Formula lines={x.formula} />
+      <p className="mt-3 text-[15px]">💡 <BT t={x.memo} /></p>
+      {noteOf(x.id) && <p className="mt-2 whitespace-pre-wrap rounded-lg border-l-4 border-amber-400 bg-amber-50 p-3 dark:bg-amber-400/10">📝 {noteOf(x.id)}</p>}
+    </section>
+  ))
   return (
     <DocPage>
-      <DocTitle eyebrow={level.code} title={{ en: '🖼️ Memory pictures and my notes', np: '🖼️ सम्झने चित्र र मेरा नोट' }} lead={{ en: 'All pictures of this level on one page. Look at a picture, say the rule aloud, then read the trick to check.', np: 'यो स्तरका सबै चित्र एउटै पानामा। चित्र हेर्नुहोस्, नियम ठूलो स्वरमा भन्नुहोस्, अनि जुक्ति पढेर जाँच्नुहोस्।' }} />
+      <div className={poster && 'print:hidden'}><DocTitle eyebrow={level.code} title={poster ? { en: `🖼️ ${level.code} on one page`, np: `🖼️ ${level.code} एउटै पानामा` } : { en: '🖼️ Memory pictures and my notes', np: '🖼️ सम्झने चित्र र मेरा नोट' }} lead={poster ? { en: 'Cover a box with your hand, say the rule aloud, then look.', np: 'एउटा बाकस हातले छोप्नुहोस्, नियम ठूलो स्वरमा भन्नुहोस्, अनि हेर्नुहोस्।' } : { en: 'All pictures of this level on one page. Look at a picture, say the rule aloud, then read the trick to check.', np: 'यो स्तरका सबै चित्र एउटै पानामा। चित्र हेर्नुहोस्, नियम ठूलो स्वरमा भन्नुहोस्, अनि जुक्ति पढेर जाँच्नुहोस्।' }} /></div>
       <PrevNext />
-      {topicsOf(level).map((x) => (
-        <section key={x.id} className="my-6 border-t border-fr-line pt-6">
-          <h2 className="mb-3 font-display text-xl font-bold"><Link to={`/levels/${level.id}/${x.id}`} className="hover:underline">{x.emoji} <Bi en={x.en} np={x.np} /></Link></h2>
-          <PicView pic={x.pic} />
-          <Formula lines={x.formula} />
-          <p className="mt-3 text-[15px]">💡 <BT t={x.memo} /></p>
-          {noteOf(x.id) && <p className="mt-2 whitespace-pre-wrap rounded-lg border-l-4 border-amber-400 bg-amber-50 p-3 dark:bg-amber-400/10">📝 {noteOf(x.id)}</p>}
-        </section>
-      ))}
+      {poster ? (
+        <>
+          <Poster level={level} {...poster} />
+          <div className="print:hidden"><More t={{ en: `🖼️ The ${pictures.length} pictures one by one, with my notes`, np: `🖼️ ${pictures.length} चित्र एक-एक गरी, मेरा नोटसहित` }}>{pictures}</More></div>
+        </>
+      ) : pictures}
     </DocPage>
   )
 }

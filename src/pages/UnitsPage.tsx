@@ -7,6 +7,7 @@ import { useStore } from '../lib/store'
 import { lessonRatio } from '../lib/progress'
 import { Bi } from '../lib/i18n'
 import { BT, DocPage, DocTitle, H2, Note, P, PrevNext } from '../components/Doc'
+import { Fr } from '../components/Sound'
 
 function Status({ u }: { u: Unit }) {
   const { progress } = useStore()
@@ -79,7 +80,7 @@ export default function UnitsPage() {
                 <header className="flex flex-wrap items-center gap-2 border-b border-fr-line bg-fr-soft px-3 py-2">
                   <span className="grid size-8 place-items-center rounded-full bg-fr-blue text-sm font-bold text-white">{u.num}</span>
                   <div className="min-w-0 flex-1">
-                    <div className="font-display font-bold" lang="fr">{u.fr}</div>
+                    <Fr fr={u.fr} className="font-display font-bold" />
                     <div className="text-sm"><Bi en={u.en} np={u.np} /></div>
                   </div>
                   <span className="flex gap-1">
@@ -92,7 +93,7 @@ export default function UnitsPage() {
                     {u.topics.map(([fr, en, np], i) => (
                       <li key={fr} className="flex gap-2">
                         <span className="w-9 shrink-0 font-semibold text-fr-mute">{u.num}.{i + 1}</span>
-                        <span><span lang="fr" className="font-semibold">{fr}</span> · <Bi en={en} np={np} /></span>
+                        <span><Fr fr={fr} className="font-semibold" under={false} /> · <Bi en={en} np={np} /></span>
                       </li>
                     ))}
                   </ol>

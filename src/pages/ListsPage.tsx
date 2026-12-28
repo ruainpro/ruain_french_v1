@@ -6,7 +6,7 @@ import { getList, vocabLists } from '../data/vocab'
 import type { VocabWord } from '../data/vocab/animals'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
-import { devFor } from '../lib/devanagari'
+import { devFor, sayFor } from '../lib/devanagari'
 import { normalize } from '../lib/progress'
 import { T, useT, type Key } from '../lib/i18n'
 import type { Mode, Pool } from '../lib/practice'
@@ -305,7 +305,7 @@ export default function ListsPage() {
                           </button>
                         )}
                         <FrenchWord w={w} className={`${w.emoji ? 'mt-3' : 'mt-5'} text-lg leading-tight`} />
-                        <span className="text-xs text-fr-mute">{prefs.showSay && w.say}</span>
+                        <span className="text-xs text-fr-mute">{prefs.showSay && sayFor(w)}</span>
                         {prefs.showDev && <span className="font-np text-xs text-fr-mute">{devFor(w)}</span>}
                         <span className="mt-1.5 text-sm">{prefs.showEn && w.en}</span>
                         {prefs.showNp && <span className="font-np text-sm text-fr-mute">{w.np}</span>}
@@ -331,7 +331,7 @@ export default function ListsPage() {
                         <span className="min-w-0">
                           <FrenchWord w={w} className="text-lg" />
                           <span className="ml-1.5 text-[10px]">{STARS[w.p]}</span>
-                          <span className="block truncate text-xs text-fr-mute">{prefs.showSay && w.say}{prefs.showDev && <span className="font-np"> · {devFor(w)}</span>}{w.pl && <> · pl. {w.pl}</>}</span>
+                          <span className="block truncate text-xs text-fr-mute">{prefs.showSay && sayFor(w)}{prefs.showDev && <span className="font-np"> · {devFor(w)}</span>}{w.pl && <> · pl. {w.pl}</>}</span>
                           <span className="block truncate text-sm sm:hidden">{w.en} · <span className="font-np">{w.np}</span></span>
                           {w.memo && <span className="block text-xs text-fr-mute">💡 {prefs.uiLang === 'np' ? w.memoNp ?? w.memo : w.memo}</span>}
                         </span>

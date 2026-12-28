@@ -1,9 +1,10 @@
 // Unit 0.1: alphabet and accents. Follows the learner's syllabus (stage 0, pronunciation lessons 1-6). Text written for this site.
 import { quiz, rows, t, texts, wrong } from '../levels/types'
+import { SPELL_QUIZ } from './spelling'
 import { scene, type Unit } from './types'
 
 export const u01: Unit = {
-  id: '0.1', fr: "L'alphabet et les accents", en: 'Alphabet and accents', np: 'वर्णमाला र accent',
+  id: '0.1', fr: "L'alphabet et les accents", en: 'Alphabet and accents', np: 'वर्णमाला र accent', letters: true,
   stage: t('Stage 0 · Sounds (before A1)', 'चरण ० · आवाज (A1 अघि)'),
   goal: t('Say the 26 letters, understand every accent, and spell your own name aloud at a bank, clinic or office.', '२६ अक्षर भन्ने, हरेक accent बुझ्ने, र बैंक, क्लिनिक वा कार्यालयमा आफ्नो नाम हिज्जे गरेर भन्ने।'),
   lessons: [
@@ -242,9 +243,9 @@ What do two dots tell you? | दुई थोप्लाले के भन्
 nous commen…ons | = | ç | c | s | o follows, so ç keeps the "s" sound. | पछि o छ, ç ले "स" जोगाउँछ।`),
     },
     {
-      id: 'epeler', icon: '🗣️', sign: 'S-I-T-A', fr: 'Épeler son nom', en: 'How to spell your name', np: 'आफ्नो नाम कसरी हिज्जे गर्ने', tool: 'spell',
+      id: 'epeler', icon: '🗣️', sign: 'S-I-T-A', fr: 'Comment épeler en français', en: 'How to spell in French', np: 'फ्रेन्चमा कसरी हिज्जे गर्ने', tool: 'spell',
       video: { id: 'SIUx1OF0zIY', title: 'How to spell in French' },
-      what: t('Now put the letters and the accents together: spell your name, email and postal code.', 'अब अक्षर र accent सँगै मिलाउनुहोस्: नाम, इमेल र पोस्टल कोड हिज्जे गर्नुहोस्।'),
+      what: t('Put letters and accents together. Learn what to say for an accent, a double letter, a hyphen or an @, then spell any name, city or email.', 'अक्षर र accent सँगै मिलाउनुहोस्। accent, दोहोरो अक्षर, हाइफन वा @ लाई के भन्ने सिकेर जुनसुकै नाम, सहर वा इमेल हिज्जे गर्नुहोस्।'),
       scenes: [
         scene(`Letter, then accent | अक्षर, अनि accent
 [Z] O É | zède | Say each letter by its name. | हरेक अक्षर नामले भन्नुहोस्।
@@ -252,43 +253,45 @@ Z [O] É | o | One at a time, with a small pause. | एक-एक गरी, स
 Z O [É] | e accent aigu | For é say: « e accent aigu ». | é का लागि: « e accent aigu »।
 [Zoé] | Zoé | Then say the full name again. | अनि पूरा नाम फेरि भन्नुहोस्।`),
         scene(`Two of the same letter | एउटै अक्षर दुईपटक
-E [L L] A | - | Two L together. | दुई L सँगै।
-E [LL] A | deux elle | Say « deux L »: two L. | « deux L » भन्नुहोस्: दुई L।
-[Ella] | e, deux elle, a | E, deux L, A. | E, deux L, A।`),
+be[l l]e | - | Two L together. | दुई L सँगै।
+be[ll]e | deux elle | Say « deux L »: two L. | « deux L » भन्नुहोस्: दुई L।
+[belle] | bé, e, deux elle, e | B, E, deux L, E. | B, E, deux L, E।`),
+        scene(`One letter changes the word | एउटा अक्षरले शब्द बदल्छ
+poi[s]on | poison | One S between vowels sounds like ज़. This is poison! | स्वरबीच एउटा S = ज़। यो विष हो!
+poi[ss]on | poisson | Two S sound like स. This is fish. | दुई S = स। यो माछा हो।
+poi[ss]on | pé, o, i, deux esse, o, enne | So say « deux S » clearly. | त्यसैले « deux S » स्पष्ट भन्नुहोस्।`),
         scene(`An email address | इमेल ठेगाना
 sita[@]exemple.ca | arobase | @ is « arobase ». | @ = « arobase »।
 sita@exemple[.]ca | point | The dot is « point ». | थोप्ला = « point »।
 anne[-]marie | trait d'union | The hyphen is « trait d'union ». In emails many people say « tiret ». | हाइफन = « trait d'union »। इमेलमा धेरैले « tiret » भन्छन्।`),
       ],
-      how: texts(`Start with « Ça s'écrit… » (it is written…), then the letters. | « Ça s'écrit… » (यसरी लेखिन्छ…) बाट सुरु गरी अक्षर भन्नुहोस्।
-Letter first, accent after: é = « e accent aigu », ç = « c cédille », ë = « e tréma ». | पहिले अक्षर, अनि accent: é = « e accent aigu », ç = « c cédille », ë = « e tréma »।
-Same letter twice: « deux L », « deux S ». | एउटै अक्षर दुईपटक: « deux L », « deux S »।
+      how: texts(`Start with « Ça s'écrit… » (it is written…), then say the letters. | « Ça s'écrit… » (यसरी लेखिन्छ…) बाट सुरु गरी अक्षर भन्नुहोस्।
+Letter first, accent after: é = « e accent aigu », ç = « c cédille ». | पहिले अक्षर, अनि accent: é = « e accent aigu », ç = « c cédille »।
+Same letter twice? Say « deux » once: belle = b, e, deux L, e. | एउटै अक्षर दुईपटक? « deux » भन्नुहोस्: belle = b, e, deux L, e।
 Not clear? Add a word: « B comme banque », « V comme ville ». | स्पष्ट भएन? शब्द थप्नुहोस्: « B comme banque », « V comme ville »।`),
-      why: t('Many French names are written with silent letters: Hébert, Renault, Thibault. Nobody can guess the spelling from the sound, so asking « Comment ça s’écrit ? » is normal and polite. With a Nepali name it will happen every week, so it is worth learning by heart.', 'धेरै फ्रेन्च नाममा नबोलिने अक्षर हुन्छन्: Hébert, Renault, Thibault। आवाजबाट हिज्जे अनुमान गर्न सकिँदैन, त्यसैले « Comment ça s’écrit ? » सोध्नु सामान्य र विनम्र हो। नेपाली नाममा यो हरेक हप्ता सोधिन्छ, त्यसैले कण्ठ गर्नु राम्रो।'),
+      why: t('French has many silent letters: Hébert, Renault, Thibault. Nobody can guess the spelling from the sound, so « Comment ça s’écrit ? » is a normal, polite question. Accents and double letters are part of the spelling. If you skip one, the clerk writes another name, or even another word: poisson (fish), poison (poison).', 'फ्रेन्चमा नबोलिने अक्षर धेरै छन्: Hébert, Renault, Thibault। आवाजबाट हिज्जे अनुमान गर्न सकिँदैन, त्यसैले « Comment ça s’écrit ? » सामान्य र विनम्र प्रश्न हो। accent र दोहोरो अक्षर हिज्जेकै भाग हुन्। छुट्यो भने अर्कै नाम, वा अर्कै शब्द लेखिन्छ: poisson (माछा), poison (विष)।'),
       words: rows(`épeler | to spell | हिज्जे गर्नु
 le nom de famille | the family name | थर
 le prénom | the first name | नाम
 le code postal | the postal code | पोस्टल कोड
 le courriel | the email (Québec) | इमेल
 en majuscule | in capital letters | ठूलो अक्षरमा
-l'accent | the accent | accent चिन्ह`),
+en minuscule | in small letters | सानो अक्षरमा`),
       ex: rows(`Comment ça s'écrit ? | How is that written? | यो कसरी लेखिन्छ?
 Pouvez-vous épeler votre nom ? | Can you spell your name? | तपाईंको नाम हिज्जे गर्न सक्नुहुन्छ?
-Avec un accent aigu. | With an acute accent. | accent aigu सहित।
-V comme ville. | V as in "ville". | ville को V।
-Plus lentement, s'il vous plaît. | More slowly, please. | अलि बिस्तारै, कृपया।`),
-      trick: t('Make your name a song. Tap one finger for each letter and always in the same rhythm. After ten times your mouth does it without thinking.', 'आफ्नो नामलाई गीत बनाउनुहोस्। हरेक अक्षरमा एउटा औंला, सधैँ उही तालमा। दश पटकपछि नसोची आउँछ।'),
-      tips: texts(`Write your full name and practise the hard letters first: usually E, G, H, I, J and R. | पूरा नाम लेखेर गाह्रा अक्षर पहिले: प्रायः E, G, H, I, J, R।
+Ça prend un accent ? | Does it take an accent? | यसमा accent लाग्छ?
+Avec deux L ou un seul L ? | With two L or only one L? | दुई L कि एउटा मात्र L?
+Pouvez-vous répéter, s'il vous plaît ? | Can you repeat, please? | फेरि भन्न सक्नुहुन्छ, कृपया?`),
+      trick: t('A bird needs two wings to fly. « Deux L » sounds like « deux ailes » (two wings). So give belle, elle and ville two wings: LL.', 'चरालाई उड्न दुई पखेटा चाहिन्छ। « Deux L » र « deux ailes » (दुई पखेटा) उस्तै सुनिन्छ। त्यसैले belle, elle, ville लाई दुई पखेटा दिनुहोस्: LL।'),
+      tips: texts(`Many people link « deux » to L, M, N, R and S with a z sound: deux‿L = दु ज़ेल. Both ways are fine. | धेरैले « deux » लाई L, M, N, R, S सँग ज़ ले जोड्छन्: deux‿L = दु ज़ेल। दुवै ठिक।
+A Canadian postal code is always letter, number, letter, then number, letter, number. If you hear « deux » in the first half, it is the number 2: H2X. | क्यानडाको पोस्टल कोड सधैँ अक्षर, अंक, अक्षर, अनि अंक, अक्षर, अंक हुन्छ। पहिलो भागमा « deux » सुनिए त्यो अंक 2 हो: H2X।
+Write your full name and practise its hard letters first: usually E, G, H, I, J and R. | पूरा नाम लेखेर गाह्रा अक्षर पहिले अभ्यास गर्नुहोस्: प्रायः E, G, H, I, J, R।
 Group long names by three letters, as you do with a phone number. | लामो नाम तीन-तीन अक्षरमा टुक्र्याउनुहोस्, फोन नम्बरजस्तै।`),
       wrong: wrong(`é = "accent aigu e" | é = « e accent aigu » | Letter first, then the accent. | पहिले अक्षर, अनि accent।
 LL = "L L" too fast | LL = « deux L » | Two quick L sound like one. | छिटो भनेका दुई L एउटै सुनिन्छ।
+address, apartment, carrot | adresse, appartement, carotte | French and English double different letters. | फ्रेन्च र अंग्रेजीमा दोहोरो अक्षर फरक हुन्छ।
 J'épelle mon nom est Sita. | Mon nom s'écrit S, I, T, A. | Use « s'écrit » before the letters. | अक्षरअघि « s'écrit » प्रयोग गर्नुहोस्।`),
-      quiz: [
-        ...quiz(`How do you spell é aloud? | é कसरी हिज्जे गर्ने? | e accent aigu | accent aigu e | e accent grave | Letter first, then the accent. | पहिले अक्षर, अनि accent।
-What is « arobase »? | « arobase » के हो? | @ | . | - | You need it for your email. | इमेलमा चाहिन्छ।
-« deux S » means… | « deux S » को अर्थ… | SS | S2 | two people | The same letter twice. | एउटै अक्षर दुईपटक।
-The clerk asks « Comment ça s'écrit ? » You… | कर्मचारीले « Comment ça s'écrit ? » सोधे। तपाईं… | spell your name | say your age | say goodbye | "How is that written?" | "यो कसरी लेखिन्छ?"`),
-      ],
+      quiz: SPELL_QUIZ.slice(0, 10),
     },
   ],
   test: [
@@ -305,8 +308,10 @@ Mon p…re est cuisinier. | = | è | é | ê | Silent e at the end, so è opens.
 Which pair has the same sound? | कुन जोडीको आवाज एउटै हो? | ou / où | mais / maïs | parle / parlé | The accent on où is only for the eye. | où को accent आँखाका लागि मात्र।
 « une île » is… | « une île » को अर्थ… | an island | an aisle | oil | The hat hides the s of "isle". | टोपीले "isle" को s लुकाउँछ।
 Which word is correct? | कुन शब्द सही? | merci | merçi | mérci | c before i is already "s". | i अघि c आफैँ "स"।
+Which word is « b, e, deux L, e »? | « b, e, deux L, e » कुन शब्द हो? | belle | bele | bell | deux L = LL. | deux L = LL।
 How do you say « LL » when you spell? | हिज्जे गर्दा « LL » कसरी? | deux L | L plus L | double vé | Two of the same letter: deux. | एउटै अक्षर दुई: deux।`),
   ],
+  topic: ['a0', 'alphabet'],
   checks: [
     { id: 'u0.1-name', t: t('I can spell my name aloud in French', 'म आफ्नो नाम फ्रेन्चमा हिज्जे गरेर भन्न सक्छु') },
     { id: 'u0.1-abc', t: t('I can say all 26 letters without mixing G and J, or E and I', 'म G र J, E र I नझुक्किई २६ अक्षर भन्न सक्छु') },

@@ -118,7 +118,7 @@ export const SOUND_SETS: SoundSet[] = [
     ],
   },
   {
-    id: 's-z', icon: '🐝', en: 's or z?', np: 's कि z?', lesson: '/lesson/a1-sons-nepalais',
+    id: 's-z', icon: '🐝', en: 's or z?', np: 's कि z?', lesson: '/my/unit/0.2/liaison',
     why: { en: 'One s between vowels = z. « ils sont » (they are) vs « ils ont » (they have) is a classic exam trap.', np: 'दुई स्वरबीच एउटा s = z। « ils sont » (उनीहरू हुन्) र « ils ont » (उनीहरूसँग छ) परीक्षाको पुरानो जाल।' },
     sounds: [
       { label: 's', en: 'Hissing स, no voice.', np: 'स्, आवाजबिना।' },

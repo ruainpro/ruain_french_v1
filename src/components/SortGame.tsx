@@ -7,6 +7,7 @@ import { useStore } from '../lib/store'
 import { Bi, T } from '../lib/i18n'
 import { shuffle } from '../lib/practice'
 import SpeakButton from './SpeakButton'
+import { SoundText } from './Sound'
 
 interface Group {
   id: string
@@ -71,6 +72,7 @@ export default function SortGame({ groups, items, onFinish }: { groups: Group[];
               <span className="font-display text-3xl font-bold text-fr-link">{item.fr}</span>
               <SpeakButton text={item.fr} />
             </div>
+            <SoundText fr={item.fr} className="block" />
             <Bi en={item.en} np={item.np} stack className="text-fr-mute" />
           </div>
         </div>
@@ -94,7 +96,8 @@ export default function SortGame({ groups, items, onFinish }: { groups: Group[];
               className={`flex min-h-28 flex-col items-center justify-start gap-1 rounded-2xl border-2 p-3 text-center transition ${state}`}
             >
               <span className="text-3xl" aria-hidden="true">{g.emoji}</span>
-              <span className="font-display font-semibold">{g.fr}</span>
+              <span lang="fr" className="font-display font-semibold">{g.fr}</span>
+              <SoundText fr={g.fr} className="text-xs" />
               <Bi en={g.en} np={g.np} className="text-xs text-fr-mute" />
               {(placed[g.id]?.length ?? 0) > 0 && (
                 <span className="mt-1 flex flex-wrap justify-center gap-0.5 text-xl" aria-label={placed[g.id]!.map((x) => x.fr).join(', ')}>

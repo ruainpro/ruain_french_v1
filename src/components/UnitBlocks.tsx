@@ -6,11 +6,11 @@ import type { ExplainBlock, Task } from '../types'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
 import { checkSpelling } from '../lib/practice'
-import { frToDev } from '../lib/devanagari'
 import { Bi } from '../lib/i18n'
 import { BT, Example, ExLine, Note } from './Doc'
 import SayCheck from './SayCheck'
 import Icon from './Icon'
+import { Fr, SoundText } from './Sound'
 
 /** Ask the floating Writing pad to open with a task as its topic. */
 export function openWritingPad(task: { fr?: string; en: string; np: string; level?: string }) {
@@ -35,6 +35,7 @@ function Table({ rows }: { rows: string[][] }) {
                     <button onClick={() => speak(c.replace(/\(.*?\)/g, ''), prefs.slow)} className="inline-flex items-center gap-1.5 text-left font-semibold text-fr-link hover:underline" lang="fr">
                       <Icon name="sound" className="size-4 shrink-0" /> {c}
                     </button>
+                    <SoundText fr={c} className="block pl-5 text-sm" />
                   </td>
                 ) : (
                   <td key={j} className={`px-3 py-2 ${/[\u0900-\u097F]/.test(c) ? 'font-np' : ''}`}>{c}</td>
@@ -72,6 +73,7 @@ export function ExplainView({ blocks }: { blocks: ExplainBlock[] }) {
                 {b.mistakes.map((m) => (
                   <li key={m.wrong}>
                     <span className="font-display"><s className="text-fr-red">✗ {m.wrong}</s> → <b className="text-green-700">✓ {m.right}</b></span>
+                    <div><Fr fr={m.right} /></div>
                     <div className="text-sm"><BT t={{ en: m.en, np: m.np }} /></div>
                   </li>
                 ))}
@@ -82,7 +84,7 @@ export function ExplainView({ blocks }: { blocks: ExplainBlock[] }) {
             <div className="my-4 rounded-lg border-2 border-fr-blue bg-fr-blue/5 px-4 py-3">
               <div className="mb-1 text-sm font-bold uppercase tracking-wide text-fr-blue">🔑 <Bi en="Key rule" np="मुख्य नियम" /></div>
               {b.key.fr && (
-                <button onClick={() => speak(b.key!.fr!)} className="mb-1 block text-left font-display text-lg font-bold" lang="fr">{b.key.fr} 🔊</button>
+                <button onClick={() => speak(b.key!.fr!)} className="mb-1 block text-left font-display text-lg font-bold" lang="fr">{b.key.fr} 🔊<SoundText fr={b.key.fr} className="block font-sans text-sm" /></button>
               )}
               <BT t={b.key} className="text-[16px] leading-7" />
             </div>
@@ -120,10 +122,10 @@ function FillTask({ t }: { t: Extract<Task, { type: 'fill' }> }) {
         <button type="button" onClick={() => { setV(t.answer); setRes('shown'); speak(full) }} className="rounded border border-fr-line px-2 py-0.5 text-sm"><Bi en="Answer" np="उत्तर" /></button>
       </form>
       <div className="text-sm text-fr-mute"><BT t={{ en: t.en, np: t.np }} />{t.hint && <> · 💡 {t.hint}</>}</div>
-      {res === 'right' && <div className="text-sm font-semibold text-green-700">✓ Correct ! <span lang="fr">{full}</span></div>}
+      {res === 'right' && <div className="text-sm font-semibold text-green-700">✓ Correct ! <span lang="fr">{full}</span> <SoundText fr={full} /></div>}
       {res === 'accents' && <div className="text-sm font-semibold text-amber-700">≈ <Bi en="Right word, check the accents:" np="शब्द ठीक, एक्सेन्ट हेर्नुहोस्:" /> <b lang="fr">{t.answer}</b></div>}
       {res === 'wrong' && <div className="text-sm font-semibold text-fr-red">✗ <Bi en="Not yet. Try again or tap Answer." np="अझै होइन। फेरि प्रयास गर्नुहोस् वा उत्तर हेर्नुहोस्।" /></div>}
-      {res === 'shown' && <div className="text-sm text-fr-mute" lang="fr">→ {full}</div>}
+      {res === 'shown' && <div className="text-sm text-fr-mute" lang="fr">→ {full} <SoundText fr={full} /></div>}
     </div>
   )
 }
@@ -133,7 +135,7 @@ function WriteTask({ t }: { t: Extract<Task, { type: 'write' }> }) {
   return (
     <div>
       <BT t={{ en: t.en, np: t.np }} className="text-[16px]" />
-      {t.fr && <div className="mt-1 font-display font-semibold" lang="fr">« {t.fr} »</div>}
+      {t.fr && <div className="mt-1 font-display font-semibold" lang="fr">« {t.fr} » <SoundText fr={t.fr} className="block font-sans text-sm" /></div>}
       {t.words && <div className="text-xs text-fr-mute">📏 {t.words}</div>}
       <div className="mt-2 flex flex-wrap gap-2">
         <button onClick={() => openWritingPad({ fr: t.fr ?? t.en, en: t.en, np: t.np })} className="btn btn-primary !min-h-9 !py-1 text-sm">✍️ <Bi en="Write it in the pad (with Check)" np="प्याडमा लेख्नुहोस् (जाँचसहित)" /></button>
@@ -172,7 +174,7 @@ export function TasksView({ tasks }: { tasks: Task[] }) {
                     <div className="flex items-center gap-2">
                       <div className="min-w-0 flex-1">
                         <button onClick={() => speak(t.fr, prefs.slow)} className="text-left font-display text-[17px] font-semibold text-fr-link" lang="fr">{t.fr} 🔊</button>
-                        {prefs.showDev && <div className="font-np text-sm text-fr-mute">🗣 {frToDev(t.fr)}</div>}
+                        <SoundText fr={t.fr} className="block text-sm" />
                         <div className="text-sm"><BT t={{ en: t.en, np: t.np }} /></div>
                       </div>
                       <SayCheck text={t.fr} />

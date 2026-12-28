@@ -1,15 +1,18 @@
 // The unit in pictures: one small animated drawing per lesson, the rule, a trick and an example with sound.
 import { useState, type ReactNode } from 'react'
 import type { Unit, UnitLesson } from '../data/units/types'
+import { lessonNo } from '../data/units'
 import { SUMMARY } from '../data/units/summary01'
-import { frToDev } from '../lib/devanagari'
+import { SUMMARY02 } from '../data/units/summary02'
 import { Bi } from '../lib/i18n'
 import { speak } from '../lib/speech'
 import { BT } from './Doc'
+import { SoundText } from './Sound'
 
 const big = { fontSize: 54, fontWeight: 800, textAnchor: 'middle' as const }
 const small = { fontSize: 20, fontWeight: 700, textAnchor: 'middle' as const }
 const HOT = '#d97706'
+const CARDS = { ...SUMMARY, ...SUMMARY02 }
 
 function Face({ open }: { open?: boolean }) {
   return (
@@ -69,10 +72,37 @@ const PICS: Record<string, { alt: string; art: ReactNode }> = {
       <g fontSize="34" fontWeight="800" textAnchor="middle"><text className="sum-pop" x="92" y="53">Z</text><text className="sum-pop sum-2" x="140" y="53">O</text><text className="sum-pop sum-3" x="188" y="53">É</text></g>
     </>,
   },
+  muettes: {
+    alt: 'petit: the t sleeps. petite: the e is an alarm clock and the t wakes up',
+    art: <>
+      <g fontSize="42" fontWeight="800"><text x="22" y="62">peti</text><text x="108" y="62" opacity="0.3">t</text><text x="22" y="130">peti</text><text x="146" y="130" opacity="0.3">e</text></g>
+      <text className="sum-pop" x="108" y="130" fontSize="42" fontWeight="800" fill={HOT}>t</text>
+      <g fontWeight="800" fill={HOT}><text className="sum-pop" x="130" y="42" fontSize="20">z</text><text className="sum-pop sum-2" x="146" y="30" fontSize="26">z</text><text className="sum-pop sum-3" x="166" y="18" fontSize="32">z</text></g>
+      <text className="sum-fall" x="176" y="132" fontSize="40">⏰</text><text x="232" y="62" fontSize="34">😴</text><text className="sum-pop sum-3" x="232" y="132" fontSize="34">😃</text>
+    </>,
+  },
+  elision: {
+    alt: 'le and ami crash. The e falls out and an apostrophe takes its place: l’ami',
+    art: <>
+      <g fontSize="42" fontWeight="800"><text x="34" y="58">l</text><text x="46" y="58" fill={HOT}>e</text><text x="136" y="58">ami</text></g>
+      <text className="sum-pop" x="82" y="58" fontSize="38">💥</text>
+      <g fontSize="50" fontWeight="800"><text x="34" y="128">l</text><text className="sum-fall" x="49" y="128" fill={HOT}>’</text><text x="66" y="128">ami</text></g>
+      <text className="sum-fall" x="200" y="132" fontSize="34" fontWeight="800" opacity="0.35">e</text><text className="sum-pop sum-3" x="226" y="132" fontSize="34">👋</text>
+    </>,
+  },
+  liaison: {
+    alt: 'les and amis stand apart. A bridge with the sound z joins them: les‿amis',
+    art: <>
+      <g fontSize="42" fontWeight="800"><text x="24" y="98">le</text><text x="68" y="98" fill={HOT}>s</text><text x="164" y="98">amis</text></g>
+      <path className="sum-draw" pathLength="1" d="M84 108 Q128 146 176 108" fill="none" stroke={HOT} strokeWidth="6" strokeLinecap="round" />
+      <g className="sum-pop"><circle cx="128" cy="78" r="19" fill={HOT} /><text x="128" y="87" fontSize="26" fontWeight="800" textAnchor="middle" fill="#fff">z</text></g>
+      <text className="sum-fall" x="62" y="50" fontSize="26">😴</text><text className="sum-pop sum-2" x="196" y="50" fontSize="26">🔔</text>
+    </>,
+  },
 }
 
 export function LessonCard({ lesson, n }: { lesson: UnitLesson; n: number }) {
-  const s = SUMMARY[lesson.id]
+  const s = CARDS[lesson.id]
   const p = PICS[lesson.id]
   const [run, setRun] = useState(0)
   if (!s || !p) return null
@@ -85,12 +115,12 @@ export function LessonCard({ lesson, n }: { lesson: UnitLesson; n: number }) {
         <h3 className="font-display text-lg font-bold">{n}. <Bi en={lesson.en} np={lesson.np} /></h3>
         <p className="mt-1"><BT t={s.rule} /></p>
         <p className="mt-2 text-[15px]">💡 <BT t={s.trick} /></p>
-        <button onClick={() => speak(s.ex[0])} className="mt-2 text-left"><b lang="fr" className="text-fr-link">🔊 {s.ex[0]}</b> <span className="font-np text-sm text-fr-mute">{frToDev(s.ex[0])}</span><span className="block text-sm">{s.ex[1]} · <span className="font-np">{s.ex[2]}</span></span></button>
+        <button onClick={() => speak(s.ex[0])} className="mt-2 text-left"><b lang="fr" className="text-fr-link">🔊 {s.ex[0]}</b> <SoundText fr={s.ex[0]} className="text-sm" /><span className="block text-sm">{s.ex[1]} · <span className="font-np">{s.ex[2]}</span></span></button>
       </div>
     </article>
   )
 }
 
 export default function UnitPoster({ unit }: { unit: Unit }) {
-  return <div data-poster className="my-5 grid gap-4 sm:grid-cols-2">{unit.lessons.map((l, i) => <LessonCard key={l.id} lesson={l} n={i + 1} />)}</div>
+  return <div data-poster className="my-5 grid gap-4 sm:grid-cols-2">{unit.lessons.map((l, i) => <LessonCard key={l.id} lesson={l} n={lessonNo(unit, i)} />)}</div>
 }

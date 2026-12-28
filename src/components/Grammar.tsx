@@ -8,6 +8,7 @@ import { speak } from '../lib/speech'
 import { Bi } from '../lib/i18n'
 import { BT } from './Doc'
 import Icon from './Icon'
+import { SoundText } from './Sound'
 
 /** Name of each part of speech in French, English and Nepali, with its colour. */
 export const POS: Record<Pos, { fr: string; en: string; np: string; cls: string; dot: string }> = {
@@ -107,10 +108,10 @@ export function ParseView({ sentences, onDone }: { sentences: ParsedSentence[]; 
                   const k = `${si}-${wi}`
                   if (!test)
                     return (
-                      <span key={wi} className={`inline-flex flex-col items-center rounded-lg border px-2 pb-0.5 pt-1 ${POS[p].cls}`}>
+                      <button key={wi} type="button" data-fr onClick={() => speak(w, prefs.slow)} className={`inline-flex flex-col items-center rounded-lg border px-2 pb-0.5 pt-1 hover:brightness-95 ${POS[p].cls}`}>
                         <span className="font-display text-lg font-semibold leading-tight">{w}</span>
                         <span className="text-[10px] font-semibold uppercase tracking-wide opacity-80"><PosLabel p={p} /></span>
-                      </span>
+                      </button>
                     )
                   const sel = picked.has(k)
                   const state = checked
@@ -126,7 +127,7 @@ export function ParseView({ sentences, onDone }: { sentences: ParsedSentence[]; 
                 })}
               </div>
             </div>
-            <div className="mt-2 pl-10 text-sm text-fr-mute"><BT t={s} /></div>
+            <div className="mt-2 pl-10 text-sm text-fr-mute"><SoundText fr={sentenceText(s)} className="block" /><BT t={s} /></div>
           </div>
         ))}
       </div>
@@ -169,7 +170,7 @@ export function CompareView({ rows, onDone }: { rows: CompareRow[]; onDone?: () 
           <div key={r.fr} className="border-t border-fr-line first:border-0 sm:first:border-t">
             <div className="grid gap-1 px-3 py-2.5 sm:grid-cols-3 sm:gap-0 sm:px-0">
               <button onClick={() => speak(r.fr, prefs.slow)} className="flex items-start gap-2 text-left font-semibold text-fr-link sm:px-3" lang="fr">
-                <Icon name="sound" className="mt-1 size-4 shrink-0" /> {r.fr}
+                <Icon name="sound" className="mt-1 size-4 shrink-0" /> <span>{r.fr}<SoundText fr={r.fr} className="block text-sm" /></span>
               </button>
               <div className="pl-6 text-[15px] sm:px-3"><span className="mr-1 text-xs sm:hidden">🇬🇧</span>{r.en}</div>
               <div className="pl-6 font-np text-[15px] sm:px-3"><span className="mr-1 text-xs sm:hidden">🇳🇵</span>{r.np}</div>

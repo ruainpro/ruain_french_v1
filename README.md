@@ -160,6 +160,13 @@ The site is published at `https://ruainpro.github.io/ruain_french_v1/`.
 
 Open the site in **Safari**, tap **Share**, then **Add to Home Screen**. It opens full-screen like an app and works offline after the first visit.
 
+The phone view is made for iPhone 17 Pro Max (440 × 956) and also works on smaller phones:
+
+- **Bar at the bottom:** Levels, Quick read, Words, My learning, More (`PhoneBar` in `src/components/Layout.tsx`).
+- **⚡ Quick read** (`/pocket`): swipe cards for a 5, 10, 15 or 30 minute break. The place is saved on the device. Code: `src/lib/pocket.ts`, `src/pages/PocketPage.tsx`.
+- **Styles:** `--topbar`, `--tabbar`, `.stack-phone` (tables become blocks) in `src/index.css`.
+- **Progress is per device.** Move it with Settings → Download backup / Restore backup.
+
 ## Your own PDF book
 
 "Learn by level → My book (PDF)" shows a PDF you own.

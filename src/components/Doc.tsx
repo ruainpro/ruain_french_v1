@@ -82,6 +82,11 @@ export function H2({ t, id }: { t: Text; id?: string }) {
   )
 }
 
+/** A table cell that shows its column name when the table is stacked on a phone (see .stack-phone in index.css). */
+export function Cell({ label, children }: { label?: ReactNode; children: ReactNode }) {
+  return <>{label && <span className="cell-label">{label}</span>}<span className="min-w-0">{children}</span></>
+}
+
 /** Extra material, folded away until the learner wants it. */
 export function More({ t, children, open = false }: { t: Text; children: ReactNode; open?: boolean }) {
   const [seen, setSeen] = useState(open)
@@ -119,7 +124,7 @@ export function FrTag({ text, className = '' }: { text: string; className?: stri
   const { prefs } = useStore()
   return (
     <button onClick={() => speak(text, prefs.slow)} className={`inline-flex max-w-full items-center gap-1.5 rounded-md bg-fr-soft px-2 py-1 text-left text-sm ${className}`}>
-      <span className="rounded bg-surface px-1 text-[10px] font-bold text-fr-mute">FR</span>
+      <span className="rounded bg-surface px-1 text-xs font-bold text-fr-mute">FR</span>
       <span className="min-w-0 break-words font-medium">{text} <SoundText fr={text} className="block" /></span>
       <Icon name="sound" className="size-4 shrink-0 text-fr-link" />
     </button>

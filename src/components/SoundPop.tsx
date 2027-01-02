@@ -81,7 +81,7 @@ export default function SoundPop() {
   const m = meaningOf(pop.word)
   const item = findItem(pop.word)
   return (
-    <div data-soundpop role="status" className="animate-slide-up fixed bottom-4 left-3 right-20 z-30 mx-auto max-w-lg rounded-2xl border-2 border-fr-blue bg-surface p-4 shadow-2xl print:hidden">
+    <div data-soundpop role="status" className="animate-slide-up fixed bottom-[calc(var(--tabbar)+0.75rem)] left-3 right-3 z-30 lg:right-20 mx-auto max-w-lg rounded-2xl border-2 border-fr-blue bg-surface p-4 shadow-2xl print:hidden">
       <button type="button" onClick={() => setPop(null)} aria-label="Close" className="float-right grid size-9 place-items-center rounded-lg text-fr-mute hover:bg-fr-soft">✕</button>
       <div lang="fr" className="break-words font-display text-2xl font-bold text-fr-link">{pop.word}</div>
       <SoundText fr={pop.word} className="block text-lg" />

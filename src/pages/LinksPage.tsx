@@ -61,7 +61,7 @@ function AddOwn({ onAdd }: { onAdd: (url: string, title: string) => void }) {
   return (
     <form onSubmit={submit} className="mt-3 flex flex-col gap-2 sm:flex-row">
       <input value={url} onChange={(e) => { setUrl(e.target.value); setErr(false) }} placeholder="https://… (YouTube video, website, PDF)" aria-label="Link address" className={`min-w-0 flex-[2] rounded-lg border bg-surface px-3 py-2 text-sm ${err ? 'border-fr-red' : 'border-fr-line'}`} />
-      <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Name (optional)" aria-label="Link name" className="min-w-0 flex-1 rounded-lg border border-fr-line bg-surface px-3 py-2 text-sm" />
+      <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Name (optional)" aria-label="Link name" className="min-w-0 flex-1 rounded-lg border border-fr-line bg-surface px-3 py-2 text-base lg:text-sm" />
       <button className="btn btn-primary shrink-0 justify-center"><Icon name="plus" className="size-4" /> <Bi en="Save link" np="लिङ्क राख्नुहोस्" /></button>
     </form>
   )

@@ -73,7 +73,7 @@ export default function ProgressPage() {
       </header>
       <Link to="/exam" className="flex items-center gap-4 rounded-2xl border border-fr-blue/20 bg-fr-blue/5 p-4 transition hover:border-fr-blue/40">
         <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-fr-blue font-display text-white" aria-hidden="true">
-          <span className="text-center leading-none"><span className="block text-[9px] opacity-80">NCLC</span><span className="text-xl font-bold">7</span></span>
+          <span className="text-center leading-none"><span className="block text-xs opacity-80">NCLC</span><span className="text-xl font-bold">7</span></span>
         </span>
         <span className="min-w-0 flex-1">
           <span className="eyebrow"><T k="goalLabel" /></span>

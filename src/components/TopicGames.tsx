@@ -182,7 +182,7 @@ function Match({ topic, win, again }: P) {
             <span className={`relative block size-full transition-transform duration-300 [transform-style:preserve-3d] ${up ? '[transform:rotateY(180deg)]' : ''}`}>
               <span className="absolute inset-0 grid place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-fr-blue text-3xl text-white [backface-visibility:hidden]">⚜️</span>
               <span className={`absolute inset-0 grid place-items-center overflow-hidden rounded-xl border-2 p-1 text-[13px] font-semibold leading-tight [backface-visibility:hidden] [transform:rotateY(180deg)] ${found.includes(c.k) ? 'border-green-600 bg-green-600/15' : 'border-violet-600 bg-surface'}`}>
-                {up && (c.fr ? <span lang="fr">🇫🇷 {c.r[0]}<SoundText fr={c.r[0]} className="block text-[11px]" /></span> : <BT t={{ en: c.r[1], np: c.r[2] }} />)}
+                {up && (c.fr ? <span lang="fr">🇫🇷 {c.r[0]}<SoundText fr={c.r[0]} className="block text-xs" /></span> : <BT t={{ en: c.r[1], np: c.r[2] }} />)}
               </span>
             </span>
           </button>

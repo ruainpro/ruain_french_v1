@@ -143,7 +143,9 @@ export default function WritingPad() {
   // ---- lessons can open the pad with a task (“Write it in the pad”) ----
   useEffect(() => {
     const onOpen = (e: Event) => {
-      const t = (e as CustomEvent<{ fr?: string; en: string; np: string; level?: string }>).detail
+      const t = (e as CustomEvent<{ fr?: string; en: string; np: string; level?: string } | null>).detail
+      // Opened from the phone menu, without a task: go on with the current draft
+      if (!t) return setOpen(true)
       setPrompt({ level: t.level ?? '✍️', fr: t.fr ?? t.en, en: t.en, np: t.np })
       setState((s) => {
         const cur = s.drafts.find((d) => d.id === s.current)
@@ -157,6 +159,23 @@ export default function WritingPad() {
     window.addEventListener('writing-pad:open', onOpen)
     return () => window.removeEventListener('writing-pad:open', onOpen)
   }, [])
+
+  // ---- phone: stay above the on-screen keyboard, so Check is always in reach ----
+  useEffect(() => {
+    const v = window.visualViewport
+    if (!open || !v) return
+    const root = document.documentElement.style
+    const fit = () => {
+      root.setProperty('--vv-top', `${v.offsetTop}px`)
+      root.setProperty('--vv-height', `${v.height}px`)
+      if (window.innerHeight - v.height > 120) root.setProperty('--vv-foot', '0px')
+      else root.removeProperty('--vv-foot')
+    }
+    fit()
+    v.addEventListener('resize', fit)
+    v.addEventListener('scroll', fit)
+    return () => { v.removeEventListener('resize', fit); v.removeEventListener('scroll', fit); for (const k of ['--vv-top', '--vv-height', '--vv-foot']) root.removeProperty(k) }
+  }, [open])
 
   // ---- keyboard: Alt+W toggles the pad, Esc closes ----
   useEffect(() => {
@@ -309,7 +328,7 @@ export default function WritingPad() {
           onClick={() => setOpen(true)}
           title="Writing pad (Alt+W)"
           aria-label="Open writing pad"
-          className="fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] right-4 z-30 flex items-center justify-center size-13 rounded-full bg-fr-blue text-xl font-semibold text-white shadow-lg ring-4 ring-white/60 hover:opacity-95 print:hidden"
+          className="fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] right-4 z-30 hidden items-center justify-center lg:flex size-13 rounded-full bg-fr-blue text-xl font-semibold text-white shadow-lg ring-4 ring-white/60 hover:opacity-95 print:hidden"
         >
           <span aria-hidden>✍️</span>
         </button>
@@ -319,14 +338,14 @@ export default function WritingPad() {
         <section
           role="dialog"
           aria-label="Writing pad"
-          className={`fixed z-[45] flex flex-col overflow-hidden bg-surface shadow-2xl print:hidden max-sm:inset-0 max-sm:pt-[env(safe-area-inset-top)] sm:rounded-xl sm:border sm:border-fr-line ${
+          className={`fixed z-[45] flex flex-col overflow-hidden bg-surface shadow-2xl print:hidden max-sm:inset-x-0 max-sm:top-[var(--vv-top,0px)] max-sm:h-[var(--vv-height,100dvh)] max-sm:pb-[var(--vv-foot,env(safe-area-inset-bottom))] max-sm:pt-[env(safe-area-inset-top)] sm:rounded-xl sm:border sm:border-fr-line ${
             big ? 'sm:inset-4 lg:left-auto lg:w-[min(64rem,calc(100vw-2rem))]' : 'sm:bottom-4 sm:right-4 sm:h-[min(44rem,calc(100dvh-5rem))] sm:w-[30rem]'
           }`}
         >
           {/* Title bar */}
           <header className="flex items-center gap-2 border-b border-fr-line bg-bar px-3 py-2 text-white">
             <span aria-hidden>✍️</span>
-            <select value={draft.id} onChange={(e) => setState((s) => ({ ...s, current: e.target.value }))} className="min-w-0 flex-1 truncate rounded bg-white/10 px-1 py-1 text-sm font-semibold" aria-label="Draft">
+            <select value={draft.id} onChange={(e) => setState((s) => ({ ...s, current: e.target.value }))} className="min-w-0 flex-1 truncate rounded bg-white/10 px-1 py-1 text-base lg:text-sm font-semibold" aria-label="Draft">
               {state.drafts.map((d) => (
                 <option key={d.id} value={d.id} className="text-ink">
                   {d.title || 'Sans titre'} · {d.text.trim() ? d.text.trim().split(/\s+/).length : 0} mots
@@ -476,7 +495,7 @@ export default function WritingPad() {
                                   <s className="text-red-700">{x.find || '⎵'}</s> → <b className="text-green-700">{x.fix || '∅'}</b>
                                 </span>
                               )}
-                              {x.id.startsWith('lt-') && <span className="text-[10px] uppercase text-fr-mute">LanguageTool</span>}
+                              {x.id.startsWith('lt-') && <span className="text-xs uppercase text-fr-mute">LanguageTool</span>}
                             </div>
                             <p className="mt-1">{x.id.startsWith('lt-') ? x.en : <Bi en={x.en} np={x.np} />}</p>
                             <div className="mt-1.5 flex gap-1.5">
@@ -584,7 +603,7 @@ export default function WritingPad() {
               )}
             </div>
           </div>
-          <footer className="hidden border-t border-fr-line px-3 py-1 text-[11px] text-fr-mute sm:block">Alt+W open/close · Ctrl+Z undo · Ctrl+Y redo · Ctrl+Enter check · Esc close</footer>
+          <footer className="hidden border-t border-fr-line px-3 py-1 text-xs text-fr-mute sm:block">Alt+W open/close · Ctrl+Z undo · Ctrl+Y redo · Ctrl+Enter check · Esc close</footer>
         </section>
       )}
     </>

@@ -7,13 +7,13 @@ import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
 import { checkSpelling } from '../lib/practice'
 import { Bi } from '../lib/i18n'
-import { BT, Example, ExLine, Note } from './Doc'
+import { Cell, BT, Example, ExLine, Note } from './Doc'
 import SayCheck from './SayCheck'
 import Icon from './Icon'
 import { Fr, SoundText } from './Sound'
 
 /** Ask the floating Writing pad to open with a task as its topic. */
-export function openWritingPad(task: { fr?: string; en: string; np: string; level?: string }) {
+export function openWritingPad(task?: { fr?: string; en: string; np: string; level?: string }) {
   window.dispatchEvent(new CustomEvent('writing-pad:open', { detail: task }))
 }
 
@@ -22,7 +22,7 @@ function Table({ rows }: { rows: string[][] }) {
   const [head, ...body] = rows
   return (
     <div className="my-4 overflow-x-auto rounded-lg border border-fr-line">
-      <table className="w-full min-w-[28rem] text-left text-[15px]">
+      <table className="stack-phone w-full min-w-[28rem] text-left text-[15px]">
         <thead className="bg-bar text-white">
           <tr>{head.map((c) => <th key={c} className="px-3 py-2 font-semibold">{c}</th>)}</tr>
         </thead>
@@ -38,7 +38,7 @@ function Table({ rows }: { rows: string[][] }) {
                     <SoundText fr={c} className="block pl-5 text-sm" />
                   </td>
                 ) : (
-                  <td key={j} className={`px-3 py-2 ${/[\u0900-\u097F]/.test(c) ? 'font-np' : ''}`}>{c}</td>
+                  <td key={j} className={`px-3 py-2 ${/[\u0900-\u097F]/.test(c) ? 'font-np' : ''}`}><Cell label={head[j]}>{c}</Cell></td>
                 ),
               )}
             </tr>

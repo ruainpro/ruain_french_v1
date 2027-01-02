@@ -240,7 +240,7 @@ export default function PracticePage() {
                     <span className="text-3xl" aria-hidden="true">{m.icon}</span>
                     <T k={m.k} className="mt-1 font-semibold" />
                     <T k={m.help} stack className="mt-0.5 text-xs text-fr-mute" />
-                    {best !== undefined && <span className="absolute right-2 top-2 rounded-full bg-green-600 px-1.5 text-[11px] font-bold text-white">🏆 {best}%</span>}
+                    {best !== undefined && <span className="absolute right-2 top-2 rounded-full bg-green-600 px-1.5 text-xs font-bold text-white">🏆 {best}%</span>}
                   </button>
                 )
               })}

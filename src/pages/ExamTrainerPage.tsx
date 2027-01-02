@@ -215,7 +215,7 @@ export default function ExamTrainerPage() {
                   <select
                     value={taskPick[s] ?? 'all'}
                     onChange={(e) => setTaskPick({ ...taskPick, [s]: e.target.value })}
-                    className="mt-3 min-h-10 w-full rounded-xl border border-fr-line bg-surface px-2 text-sm"
+                    className="mt-3 min-h-10 w-full rounded-xl border border-fr-line bg-surface px-2 text-base lg:text-sm"
                     aria-label="Task"
                   >
                     <option value="all">{test === 'tcf' ? 'Full section (all tasks)' : 'Full section (A + B)'}</option>
@@ -246,7 +246,7 @@ export default function ExamTrainerPage() {
                   <div className="text-2xl">{SKILL_META[s].icon}</div>
                   <div className="text-sm font-semibold"><Bi en={SKILL_META[s].en} np={SKILL_META[s].np} /></div>
                   <div className="mt-1">{latest[s] ? <NclcBadge n={latest[s]!.nclc} /> : <span className="text-sm text-fr-mute">—</span>}</div>
-                  {best[s] !== undefined && <div className="mt-1 text-[11px] text-fr-mute"><Bi en="best" np="उत्कृष्ट" /> {nclcLabel(best[s]!)}</div>}
+                  {best[s] !== undefined && <div className="mt-1 text-xs text-fr-mute"><Bi en="best" np="उत्कृष्ट" /> {nclcLabel(best[s]!)}</div>}
                 </div>
               ))}
             </div>

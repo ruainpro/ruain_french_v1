@@ -185,7 +185,7 @@ export default function LessonPage() {
         <ol className="grid gap-x-6 gap-y-1 text-[15px] sm:grid-cols-2">
           {lesson.sections.map((s, i) => (
             <li key={s.title} className="flex min-w-0 items-start gap-2">
-              <span className={`mt-1 grid size-4 shrink-0 place-items-center rounded-full text-[10px] ${done.has(i) ? 'bg-green-600 text-white' : 'bg-fr-line text-transparent'}`}><Icon name="check" className="size-2.5" /></span>
+              <span className={`mt-1 grid size-4 shrink-0 place-items-center rounded-full text-xs ${done.has(i) ? 'bg-green-600 text-white' : 'bg-fr-line text-transparent'}`}><Icon name="check" className="size-2.5" /></span>
               <a href={`#s-${i}`} onClick={(e) => { e.preventDefault(); document.getElementById(`s-${i}`)?.scrollIntoView({ behavior: 'smooth' }) }} className="min-w-0 leading-snug text-fr-link hover:underline">
                 {i + 1}. <Bi en={sectionTitle(s).en} np={sectionTitle(s).np} />
               </a>

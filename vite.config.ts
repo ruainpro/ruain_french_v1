@@ -43,6 +43,11 @@ export default defineConfig(({ mode }) => {
       workbox: {
         cleanupOutdatedCaches: true,
         // A poster opened in its own tab is a file, not a page of the app
+        // Fonts and posters are kept after the first time they are seen, for reading without internet
+        runtimeCaching: [
+          { urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\//, handler: 'CacheFirst', options: { cacheName: 'fonts', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 60, maxAgeSeconds: 31536000 } } },
+          { urlPattern: /\/posters\/.*\.(webp|png)$/, handler: 'StaleWhileRevalidate', options: { cacheName: 'posters', expiration: { maxEntries: 60 } } },
+        ],
         navigateFallbackDenylist: [/\/posters\//, ...(paid ? [/^\/(welcome|terms|api)/] : [])],
       },
 
@@ -50,7 +55,7 @@ export default defineConfig(({ mode }) => {
         name: 'Mon cours de français',
         short_name: 'Français',
         description: 'French lessons A1 → NCLC 7 with audio, English and Nepali',
-        theme_color: '#1f3fa8',
+        theme_color: '#1f2533',
         background_color: '#eef2fb',
         display: 'standalone',
         start_url: base,

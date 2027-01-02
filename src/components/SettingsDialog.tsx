@@ -27,7 +27,7 @@ function VoicePicker() {
           value={p.name}
           onChange={(e) => setVoicePrefs({ name: e.target.value })}
           aria-label="French voice"
-          className="w-full rounded-xl border border-fr-line bg-surface px-3 py-2 text-sm"
+          className="w-full rounded-xl border border-fr-line bg-surface px-3 py-2 text-base lg:text-sm"
         >
           <option value="">Automatic: {cur ? `${cur.name} (${cur.lang})` : '…'}</option>
           {voices.map((v) => <option key={v.name} value={v.name}>{v.name} ({v.lang})</option>)}

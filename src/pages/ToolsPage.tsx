@@ -2,7 +2,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { weeklyRhythm } from '../data/syllabus'
 import { Bi } from '../lib/i18n'
-import { BT, DocPage, DocTitle, Example, H2, Note, P, PrevNext, UL, type Text } from '../components/Doc'
+import { Cell, BT, DocPage, DocTitle, Example, H2, Note, P, PrevNext, UL, type Text } from '../components/Doc'
 
 function Steps({ items }: { items: (Text & { title: Text; to?: string; cta?: Text })[] }) {
   return (
@@ -32,7 +32,7 @@ function HowToUse() {
 
       <H2 t={{ en: 'The 3 parts of this site', np: 'यो साइटका ३ भाग' }} />
       <div className="my-4 overflow-x-auto rounded-lg border border-fr-line">
-        <table className="w-full min-w-[30rem] text-left text-[15px]">
+        <table className="stack-phone w-full min-w-[30rem] text-left text-[15px]">
           <thead className="bg-fr-soft">
             <tr>
               <th className="px-3 py-2.5"><Bi en="Part" np="भाग" /></th>
@@ -49,7 +49,7 @@ function HowToUse() {
               <tr key={r.to} className="border-t border-fr-line align-top">
                 <td className="whitespace-nowrap px-3 py-2.5 font-semibold"><Link to={r.to} className="text-fr-link hover:underline">{r.name}</Link></td>
                 <td className="px-3 py-2.5"><BT t={r.what} /></td>
-                <td className="px-3 py-2.5"><BT t={r.when} /></td>
+                <td className="px-3 py-2.5"><Cell label={<Bi en="When" np="कहिले" />}><BT t={r.when} /></Cell></td>
               </tr>
             ))}
           </tbody>

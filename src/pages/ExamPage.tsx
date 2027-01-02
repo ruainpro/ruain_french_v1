@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { CHECKLIST, FAQ, PHRASES, SKILL_META, STRATEGIES, TCF, TCF_NCLC, TEF, type ExamPart } from '../data/exam'
 import { ELIMINATION, GOLDEN_RULES, SKILL_TIPS, TIME_BUDGET } from '../data/examTips'
-import { BT, DocPage, DocTitle, Example, ExLine, H2, Note, P, PrevNext, TryIt, UL } from '../components/Doc'
+import { Cell, BT, DocPage, DocTitle, Example, ExLine, H2, Note, P, PrevNext, TryIt, UL } from '../components/Doc'
 import { Bi } from '../lib/i18n'
 import { EXAM_GLANCE } from '../data/glance'
 import { GlanceOf } from '../components/Glance'
@@ -30,12 +30,12 @@ function Official() {
 function Table({ head, rows, highlight }: { head: ReactNode[]; rows: ReactNode[][]; highlight?: number }) {
   return (
     <div className="my-4 overflow-x-auto rounded-lg border border-fr-line">
-      <table className="w-full min-w-[28rem] border-collapse text-left text-[15px]">
+      <table className="stack-phone w-full min-w-[28rem] border-collapse text-left text-[15px]">
         {head.some((h) => h !== '') && <thead className="bg-fr-soft"><tr>{head.map((h, i) => <th key={i} className="px-3 py-2.5 font-bold">{h}</th>)}</tr></thead>}
         <tbody>
           {rows.map((r, i) => (
             <tr key={i} className={`border-t border-fr-line ${i === highlight ? 'bg-fr-blue/10 font-semibold' : i % 2 ? 'bg-fr-soft/40' : ''}`}>
-              {r.map((c, j) => <td key={j} className="px-3 py-2.5 align-top">{c}</td>)}
+              {r.map((c, j) => <td key={j} className="px-3 py-2.5 align-top"><Cell label={head[j]}>{c}</Cell></td>)}
             </tr>
           ))}
         </tbody>

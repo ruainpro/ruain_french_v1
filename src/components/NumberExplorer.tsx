@@ -136,7 +136,7 @@ export default function NumberExplorer({ min, max }: { min: number; max: number 
             value={variant}
             onChange={(e) => setVariant(e.target.value as Variant)}
             aria-label="Variant"
-            className="min-h-10 rounded-xl border border-fr-line bg-surface px-2 text-sm"
+            className="min-h-10 rounded-xl border border-fr-line bg-surface px-2 text-base lg:text-sm"
           >
             <option value="fr">🇫🇷🇨🇦 {t('variantFr')}</option>
             <option value="be">🇧🇪 {t('variantBe')}</option>

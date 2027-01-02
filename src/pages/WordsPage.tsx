@@ -50,7 +50,7 @@ function WordRow({ e, lessonId, extra }: { e: Entry; lessonId?: string; extra?: 
   return (
     <li className="flex items-center gap-3 p-4">
       <div className="min-w-0 flex-1">
-        {it?.fr === e.fr ? <button type="button" data-open onClick={() => openWord(e.fr)} className="text-left font-display text-lg font-semibold text-fr-link hover:underline">{e.fr} 🔎</button> : <div className="font-display text-lg font-semibold text-fr-link">{e.fr}</div>}
+        {it?.fr === e.fr ? <button type="button" data-open onClick={() => openWord(e.fr)} className="text-left font-display text-lg font-semibold text-fr-link max-lg:py-1.5 hover:underline">{e.fr} 🔎</button> : <div className="font-display text-lg font-semibold text-fr-link">{e.fr}</div>}
         {(prefs.showSay || prefs.showDev) && <div className="text-sm text-fr-mute">{prefs.showSay && sayFor(e)}{prefs.showDev && <span className="font-np">{prefs.showSay ? ' · ' : ''}{entryDev(e)}</span>}</div>}
         <div className="text-sm">
           {prefs.showEn && e.en}

@@ -30,7 +30,7 @@ export function Clock({ left, total }: { left: number; total: number }) {
 
 export function NclcBadge({ n, size = 'md' }: { n: number; size?: 'sm' | 'md' | 'lg' }) {
   const cls = n >= 7 ? 'bg-green-600 text-white' : n >= 5 ? 'bg-amber-500 text-white' : 'bg-fr-red text-white'
-  const sz = size === 'lg' ? 'px-3 py-1.5 text-lg' : size === 'sm' ? 'px-1.5 py-0.5 text-[11px]' : 'px-2 py-1 text-sm'
+  const sz = size === 'lg' ? 'px-3 py-1.5 text-lg' : size === 'sm' ? 'px-1.5 py-0.5 text-xs' : 'px-2 py-1 text-sm'
   return <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg font-bold ${cls} ${sz}`}>NCLC {nclcLabel(n)}</span>
 }
 
@@ -39,7 +39,7 @@ export function ExamShell({ title, progress, right, onExit, children }: { title:
   const t = useT()
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="sticky top-0 z-10 -mx-4 mb-4 flex items-center gap-3 bg-fr-bg/95 px-4 py-2 backdrop-blur">
+      <div className="sticky top-[var(--topbar)] z-10 -mx-4 mb-4 flex items-center gap-3 bg-fr-bg/95 px-4 py-2 backdrop-blur">
         <button onClick={onExit} aria-label={t('quit')} title={t('quit')} className="grid size-10 shrink-0 place-items-center rounded-xl bg-fr-soft hover:brightness-95">
           <Icon name="close" />
         </button>
@@ -81,7 +81,7 @@ export function Rubric({ kind, value, onChange }: { kind: 'writing' | 'speaking'
                 </button>
               ))}
             </div>
-            <div className="mt-1 grid grid-cols-3 text-[11px] leading-tight text-fr-mute">
+            <div className="mt-1 grid grid-cols-3 text-xs leading-tight text-fr-mute">
               <span><Bi en={r.levels[0].en} np={r.levels[0].np} /></span>
               <span className="text-center"><Bi en={r.levels[1].en} np={r.levels[1].np} /></span>
               <span className="text-right"><Bi en={r.levels[2].en} np={r.levels[2].np} /></span>

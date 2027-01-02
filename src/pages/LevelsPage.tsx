@@ -46,7 +46,7 @@ function RowTable({ rows }: { rows: Row[] }) {
   const { prefs } = useStore()
   return (
     <div className="my-4 overflow-x-auto rounded-lg border border-fr-line">
-      <table className="w-full min-w-[30rem] text-left text-[15px]">
+      <table className="stack-phone w-full min-w-[30rem] text-left text-[15px]">
         <thead className="bg-bar text-white"><tr><th className="px-3 py-2">Français</th><th className="px-3 py-2">English</th><th className="px-3 py-2 font-np">नेपाली</th></tr></thead>
         <tbody>
           {rows.map(([fr, en, np]) => (

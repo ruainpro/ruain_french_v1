@@ -110,7 +110,7 @@ export function ParseView({ sentences, onDone }: { sentences: ParsedSentence[]; 
                     return (
                       <button key={wi} type="button" data-fr onClick={() => speak(w, prefs.slow)} className={`inline-flex flex-col items-center rounded-lg border px-2 pb-0.5 pt-1 hover:brightness-95 ${POS[p].cls}`}>
                         <span className="font-display text-lg font-semibold leading-tight">{w}</span>
-                        <span className="text-[10px] font-semibold uppercase tracking-wide opacity-80"><PosLabel p={p} /></span>
+                        <span className="text-xs font-semibold uppercase tracking-wide opacity-80"><PosLabel p={p} /></span>
                       </button>
                     )
                   const sel = picked.has(k)

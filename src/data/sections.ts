@@ -36,9 +36,9 @@ export interface Section {
 }
 
 const levelsSection: Section = {
-  id: 'levels', icon: '🎯', en: 'Learn by level', np: 'स्तरअनुसार सिक्ने', home: '/levels', match: ['/levels'],
+  id: 'levels', icon: '🎯', en: 'Learn by level', np: 'स्तरअनुसार सिक्ने', home: '/levels', match: ['/levels', '/pocket'],
   groups: [
-    { en: 'By level', np: 'स्तरअनुसार', chapters: [{ path: '/levels', en: 'Start here: path and advice', np: 'यहाँबाट सुरु: बाटो र सल्लाह' }, { path: '/levels/review', en: '🔁 Review today', np: '🔁 आजको दोहोर्याइ', aside: true }, ...(PAID ? [] : [{ path: '/levels/book', en: '📕 My book (PDF)', np: '📕 मेरो किताब (PDF)', aside: true }])] },
+    { en: 'By level', np: 'स्तरअनुसार', chapters: [{ path: '/levels', en: 'Start here: path and advice', np: 'यहाँबाट सुरु: बाटो र सल्लाह' }, { path: '/pocket', en: '⚡ Quick read (5 to 30 min)', np: '⚡ छिटो पढाइ (५ देखि ३० मिनेट)', aside: true }, { path: '/levels/review', en: '🔁 Review today', np: '🔁 आजको दोहोर्याइ', aside: true }, ...(PAID ? [] : [{ path: '/levels/book', en: '📕 My book (PDF)', np: '📕 मेरो किताब (PDF)', aside: true }])] },
     ...LEVELS.filter((l) => l.groups.length).flatMap((l): ChapterGroup[] => {
       const topics = topicsOf(l)
       return [

@@ -406,6 +406,14 @@ export function safeUrl(raw: string): string | null {
 
 /** Save a text file to the user's device. */
 export function download(filename: string, text: string, type = 'text/plain') {
+  const file = typeof File === 'undefined' ? undefined : new File([text], filename, { type })
+  if (file && matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+    navigator.share({ files: [file] }).catch((e: Error) => { if (e.name !== 'AbortError') saveFile(filename, text, type) })
+    return
+  }
+  saveFile(filename, text, type)
+}
+function saveFile(filename: string, text: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }))
   const a = document.createElement('a')
   a.href = url

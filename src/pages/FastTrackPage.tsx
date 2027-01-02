@@ -3,7 +3,7 @@
 import { Link } from 'react-router-dom'
 import { COGNATES, FALSE_FRIENDS, FIRST, HABITS, LEVELS, SKILL_GAP, TARGETS, type Trick } from '../data/fastTrack'
 import { Bi, T } from '../lib/i18n'
-import { BT, DocPage, DocTitle, Example, ExLine, H2, Note, P, PrevNext, UL } from '../components/Doc'
+import { Cell, BT, DocPage, DocTitle, Example, ExLine, H2, Note, P, PrevNext, UL } from '../components/Doc'
 
 const SKILLS = [
   { en: 'Listening', np: 'सुनाइ' },
@@ -63,7 +63,7 @@ export default function FastTrackPage() {
       <P t={{ en: 'Minimum score in EACH skill. Your NCLC level is the LOWEST of your four skills, so a weak skill holds everything back.', np: 'हरेक सीपमा न्यूनतम अंक। तपाईंको NCLC चार सीपमध्ये सबैभन्दा कमको हुन्छ, त्यसैले एउटा कमजोर सीपले सबै रोक्छ।' }} />
       {TARGETS.map((t) => (
         <div key={t.nclc} className="my-4 overflow-x-auto rounded-lg border border-fr-line">
-          <table className="w-full min-w-[30rem] text-left text-[15px]">
+          <table className="stack-phone w-full min-w-[30rem] text-left text-[15px]">
             <thead className="bg-fr-soft">
               <tr>
                 <th className="px-3 py-2.5 font-display text-lg">{t.nclc}</th>
@@ -71,8 +71,8 @@ export default function FastTrackPage() {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-t border-fr-line"><td className="px-3 py-2.5 font-semibold">TEF Canada</td>{t.tef.map((x, i) => <td key={i} className="px-3 py-2.5">≥ {x}</td>)}</tr>
-              <tr className="border-t border-fr-line"><td className="px-3 py-2.5 font-semibold">TCF Canada</td>{t.tcf.map((x, i) => <td key={i} className="px-3 py-2.5">≥ {x}{i > 1 ? ' / 20' : ''}</td>)}</tr>
+              <tr className="border-t border-fr-line"><td className="px-3 py-2.5 font-semibold">TEF Canada</td>{t.tef.map((x, i) => <td key={i} className="px-3 py-2.5"><Cell label={<Bi en={SKILLS[i].en} np={SKILLS[i].np} />}>≥ {x}</Cell></td>)}</tr>
+              <tr className="border-t border-fr-line"><td className="px-3 py-2.5 font-semibold">TCF Canada</td>{t.tcf.map((x, i) => <td key={i} className="px-3 py-2.5"><Cell label={<Bi en={SKILLS[i].en} np={SKILLS[i].np} />}>≥ {x}{i > 1 ? ' / 20' : ''}</Cell></td>)}</tr>
             </tbody>
           </table>
           <div className="border-t border-fr-line bg-fr-soft/40 px-3 py-2.5 text-[15px]">🔓 <BT t={t.unlocks} /></div>
@@ -132,7 +132,7 @@ export default function FastTrackPage() {
       {/* Gap */}
       <H2 id="gap" t={{ en: 'What changes from NCLC 5 to NCLC 7', np: 'NCLC 5 बाट NCLC 7 मा के बदलिन्छ' }} />
       <div className="my-4 overflow-x-auto rounded-lg border border-fr-line">
-        <table className="w-full min-w-[34rem] text-left text-[15px]">
+        <table className="stack-phone w-full min-w-[34rem] text-left text-[15px]">
           <thead className="bg-fr-soft">
             <tr>
               <th className="px-3 py-2.5" />
@@ -144,8 +144,8 @@ export default function FastTrackPage() {
             {SKILL_GAP.map((g) => (
               <tr key={g.skill.en} className="border-t border-fr-line align-top">
                 <td className="px-3 py-2.5 font-semibold whitespace-nowrap">{g.icon} <Bi en={g.skill.en} np={g.skill.np} /></td>
-                <td className="px-3 py-2.5"><BT t={g.n5} /></td>
-                <td className="px-3 py-2.5"><BT t={g.n7} /></td>
+                <td className="px-3 py-2.5"><Cell label="NCLC 5"><BT t={g.n5} /></Cell></td>
+                <td className="px-3 py-2.5"><Cell label="NCLC 7"><BT t={g.n7} /></Cell></td>
               </tr>
             ))}
           </tbody>

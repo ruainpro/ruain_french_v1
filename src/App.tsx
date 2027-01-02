@@ -25,6 +25,7 @@ import PracticePage from './pages/PracticePage'
 import ExamTrainerPage from './pages/ExamTrainerPage'
 import WordsPage from './pages/WordsPage'
 import VocabularyPage from './pages/VocabularyPage'
+import PocketPage from './pages/PocketPage'
 import NotebookPage from './pages/NotebookPage'
 import AboutPage from './pages/AboutPage'
 
@@ -42,6 +43,7 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
+            <Route path="/pocket" element={<PocketPage />} />
             <Route path="/levels" element={<LevelsPage />} />
             <Route path="/levels/:level" element={<LevelsPage />} />
             <Route path="/levels/:level/:topic" element={<LevelsPage />} />

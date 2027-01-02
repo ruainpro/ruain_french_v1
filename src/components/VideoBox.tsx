@@ -1,15 +1,24 @@
 // Video lessons of a topic. Nothing is loaded from YouTube until the learner presses play.
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { CHANNEL, VIDEOS, type Video } from '../data/levels/videos'
 import { youtubeSearch } from '../data/tutorialLinks'
 import { Bi } from '../lib/i18n'
 import { PAID } from '../lib/paid'
 
+const watch = (f: () => void) => {
+  window.addEventListener('online', f)
+  window.addEventListener('offline', f)
+  return () => { window.removeEventListener('online', f); window.removeEventListener('offline', f) }
+}
+const useOnline = () => useSyncExternalStore(watch, () => navigator.onLine)
+
 export default function VideoBox({ id, search, only }: { id?: string; search: string; only?: Video }) {
   const list = only ? [only] : (VIDEOS[id ?? ''] ?? [])
   const [i, setI] = useState(0)
   const [play, setPlay] = useState(false)
+  const online = useOnline()
   const url = youtubeSearch(`${search} French lesson for beginners`)
+  if (!online) return <p data-novideo className="my-4 rounded-xl bg-fr-soft p-4">📴 <Bi en="Videos need internet. The lesson below works without it." np="भिडियोलाई इन्टरनेट चाहिन्छ। तलको पाठ इन्टरनेटबिना चल्छ।" /></p>
   if (!list.length) return <a href={url} target="_blank" rel="noreferrer" className="btn btn-secondary my-3">🔎 <Bi en="Find a video on YouTube" np="YouTube मा भिडियो खोज्नुहोस्" /> ↗</a>
   const v = list[i]
   // YouTube does not allow charging for its player, so the paid site links to YouTube itself

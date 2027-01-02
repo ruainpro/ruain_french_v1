@@ -378,7 +378,7 @@ function QuizRunner({ pool, mode, count, timed, title, onExit, onComplete }: { p
               const state = !answered ? 'border-fr-line hover:border-fr-blue/50' : o.key === q.answer ? 'border-green-600 bg-green-50 dark:bg-green-500/15' : o.key === picked ? 'border-fr-red bg-red-50 dark:bg-red-500/15' : 'border-fr-line opacity-50'
               return (
                 <button key={o.key} onClick={() => choose(o.key)} className={`relative min-h-14 rounded-xl border-2 bg-surface px-3 py-2 text-lg font-semibold ${state}`}>
-                  <span className="absolute left-2 top-1.5 hidden text-[10px] font-bold text-fr-mute sm:block" aria-hidden="true">{n + 1}</span>
+                  <span className="absolute left-2 top-1.5 hidden text-xs font-bold text-fr-mute sm:block" aria-hidden="true">{n + 1}</span>
                   {q.type === 'meaning' && o.item ? <Meaning it={o.item} className="text-base" /> : q.given ? <LT en={o.key} /> : o.key}
                 </button>
               )

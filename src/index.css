@@ -80,6 +80,26 @@ textarea:focus-visible {
 
 button:not(:disabled) { cursor: pointer; }
 
+/* ── Phone and tablet (made for iPhone 17 Pro Max, 440 × 956) ──
+   --topbar / --tabbar: height of the bars, with the camera island and the home line. */
+:root { --topbar: calc(3.5rem + env(safe-area-inset-top)); --tabbar: 0px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (max-width: 1023px) {
+  :root { --tabbar: calc(3.75rem + env(safe-area-inset-bottom)); }
+  /* Small round buttons keep their look, but the finger gets a larger area */
+  :is(button, a).grid:is(.size-7, .size-8, .size-9, .size-10):not(.absolute, .fixed) { position: relative; }
+  :is(button, a).grid:is(.size-7, .size-8, .size-9, .size-10):not(.absolute, .fixed)::after { content: ""; position: absolute; inset: -6px; }
+}
+.cell-label { display: none; }
+@media (max-width: 639px) {
+  .stack-phone { min-width: 0; }
+  .stack-phone thead { display: none; }
+  .stack-phone tr { display: block; padding: 0.625rem 0; }
+  .stack-phone td { display: block; padding: 0.125rem 0.875rem; white-space: normal; }
+  .stack-phone td:has(> .cell-label) { display: flex; gap: 0.75rem; }
+  .cell-label { display: block; flex: 0 0 6.5rem; font-size: 0.8125rem; font-weight: 600; line-height: 1.6; color: var(--color-fr-mute); }
+}
+
 /* Devanagari needs a bit more line height to stay readable */
 .font-np { line-height: 1.65; }
 

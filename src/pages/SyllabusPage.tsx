@@ -6,7 +6,7 @@ import { findPath } from '../data/course'
 import { useStore } from '../lib/store'
 import { speak } from '../lib/speech'
 import { Bi, T } from '../lib/i18n'
-import { BT, DocPage, DocTitle, H2, Note, P, PrevNext } from '../components/Doc'
+import { Cell, BT, DocPage, DocTitle, H2, Note, P, PrevNext } from '../components/Doc'
 import Icon from '../components/Icon'
 import { SoundText } from '../components/Sound'
 
@@ -29,7 +29,7 @@ function Check({ it }: { it: SyllabusItem }) {
         <BT t={it} />
         {it.fr && (
           <button onClick={() => speak(it.fr!, prefs.slow)} className="mt-1 inline-flex max-w-full items-center gap-1.5 rounded bg-fr-soft px-2 py-0.5 text-left text-sm no-underline">
-            <span className="text-[10px] font-bold text-fr-mute">FR</span>
+            <span className="text-xs font-bold text-fr-mute">FR</span>
             <span className="truncate italic">{it.fr}</span>
             <SoundText fr={it.fr} className="hidden truncate not-italic sm:inline" />
             <Icon name="sound" className="size-3.5 shrink-0 text-fr-link" />
@@ -77,7 +77,7 @@ export default function SyllabusPage() {
       </Note>
 
       <div className="my-4 overflow-x-auto rounded-lg border border-fr-line">
-        <table className="w-full min-w-[30rem] text-left text-[15px]">
+        <table className="stack-phone w-full min-w-[30rem] text-left text-[15px]">
           <thead className="bg-fr-soft">
             <tr>
               <th className="px-3 py-2.5"><Bi en="Stage" np="चरण" /></th>
@@ -91,10 +91,10 @@ export default function SyllabusPage() {
             {stages.map((s, i) => (
               <tr key={s.id} className="border-t border-fr-line">
                 <td className="px-3 py-2.5"><a href={`#${s.id}`} className="font-semibold text-fr-link hover:underline">{i + 1}. {s.code} · <Bi en={s.title.en.split(':')[0]} np={s.title.np.split(':')[0]} /></a></td>
-                <td className="px-3 py-2.5 whitespace-nowrap">{s.nclc}</td>
-                <td className="px-3 py-2.5 whitespace-nowrap">{s.months}</td>
-                <td className="px-3 py-2.5 whitespace-nowrap">{s.hours}</td>
-                <td className="px-3 py-2.5">{pct(s.id)}%</td>
+                <td className="px-3 py-2.5 whitespace-nowrap"><Cell label="NCLC">{s.nclc}</Cell></td>
+                <td className="px-3 py-2.5 whitespace-nowrap"><Cell label={<Bi en="When" np="कहिले" />}>{s.months}</Cell></td>
+                <td className="px-3 py-2.5 whitespace-nowrap"><Cell label={<Bi en="Study hours" np="अध्ययन घण्टा" />}>{s.hours}</Cell></td>
+                <td className="px-3 py-2.5"><Cell label={<Bi en="Done" np="पूरा" />}>{pct(s.id)}%</Cell></td>
               </tr>
             ))}
           </tbody>

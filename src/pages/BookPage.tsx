@@ -101,7 +101,7 @@ export default function BookPage() {
               <ul className="divide-y divide-fr-line border-t border-fr-line">
                 {topicsOf(l).map((x) => (
                   <li key={x.id} className="flex flex-wrap items-center gap-2 px-4 py-2">
-                    <Link to={`/levels/${l.id}/${x.id}`} className="min-w-0 flex-1 font-semibold text-fr-link hover:underline">{x.emoji} <Bi en={x.en} np={x.np} /></Link>
+                    <Link to={`/levels/${l.id}/${x.id}`} className="min-w-0 flex-1 font-semibold text-fr-link max-lg:py-2 hover:underline">{x.emoji} <Bi en={x.en} np={x.np} /></Link>
                     {BOOK_PAGE[x.id] && <button onClick={() => go(BOOK_PAGE[x.id])} className="btn btn-secondary min-h-9 text-sm">📕 <Bi en={`Page ${BOOK_PAGE[x.id]}`} np={`पाना ${BOOK_PAGE[x.id]}`} /></button>}
                   </li>
                 ))}

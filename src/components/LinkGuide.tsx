@@ -144,7 +144,7 @@ export function Numbers() {
   )
   return (
     <div className="my-4 overflow-x-auto rounded-lg border border-fr-line">
-      <table className="w-full min-w-[26rem] text-left">
+      <table className="w-full text-left sm:min-w-[26rem] max-sm:[&_:is(td,th)]:px-2">
         <thead className="bg-bar text-white"><tr><th className="px-3 py-2">#</th><th className="px-3 py-2"><Bi en="Sound" np="आवाज" /></th><th className="px-3 py-2">+ ans (<Bi en="years" np="वर्ष" />)</th><th className="px-3 py-2">+ heure(s) (<Bi en="o'clock" np="बजे" />)</th></tr></thead>
         <tbody>
           {NUMBER_LINKS.map(([n, sound, a, ad, h, hd]) => (

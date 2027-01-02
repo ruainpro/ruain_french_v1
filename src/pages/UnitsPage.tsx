@@ -6,13 +6,13 @@ import { getLesson } from '../data/lessons'
 import { useStore } from '../lib/store'
 import { lessonRatio } from '../lib/progress'
 import { Bi } from '../lib/i18n'
-import { BT, DocPage, DocTitle, H2, Note, P, PrevNext } from '../components/Doc'
+import { Cell, BT, DocPage, DocTitle, H2, Note, P, PrevNext } from '../components/Doc'
 import { Fr } from '../components/Sound'
 
 function Status({ u }: { u: Unit }) {
   const { progress } = useStore()
   const main = getLesson(u.lessons[0].id)
-  if (!main) return <span className="rounded bg-fr-line/70 px-1.5 text-[10px] font-semibold uppercase text-fr-mute">soon</span>
+  if (!main) return <span className="rounded bg-fr-line/70 px-1.5 text-xs font-semibold uppercase text-fr-mute">soon</span>
   const r = lessonRatio(main, progress)
   return (
     <Link to={`/lesson/${main.id}`} className="btn btn-primary !min-h-8 !px-2.5 !py-1 text-xs">
@@ -34,7 +34,7 @@ export default function UnitsPage() {
 
       <H2 t={{ en: 'The 4 levels at a glance', np: '४ स्तर एकै नजरमा' }} />
       <div className="overflow-x-auto rounded-lg border border-fr-line">
-        <table className="w-full min-w-[34rem] text-left text-[15px]">
+        <table className="stack-phone w-full min-w-[34rem] text-left text-[15px]">
           <thead className="bg-bar text-white">
             <tr>
               <th className="px-3 py-2">Level</th><th className="px-3 py-2">NCLC</th><th className="px-3 py-2"><Bi en="Units" np="एकाइ" /></th><th className="px-3 py-2"><Bi en="Study hours" np="अध्ययन घण्टा" /></th><th className="px-3 py-2"><Bi en="You can…" np="तपाईं सक्नुहुन्छ…" /></th>
@@ -44,9 +44,9 @@ export default function UnitsPage() {
             {course.map((l, i) => (
               <tr key={l.id} className="border-t border-fr-line">
                 <td className="px-3 py-2 font-bold"><a href={`#lvl-${l.id}`} className="text-fr-link hover:underline">{l.code}</a> <span className="font-normal text-fr-mute"><Bi en={l.en} np={l.np} /></span></td>
-                <td className="px-3 py-2">{l.nclc}</td>
-                <td className="px-3 py-2">{l.units[0].num}–{l.units[l.units.length - 1].num}</td>
-                <td className="px-3 py-2">{l.hours}</td>
+                <td className="px-3 py-2"><Cell label="NCLC">{l.nclc}</Cell></td>
+                <td className="px-3 py-2"><Cell label={<Bi en="Units" np="एकाइ" />}>{l.units[0].num}–{l.units[l.units.length - 1].num}</Cell></td>
+                <td className="px-3 py-2"><Cell label={<Bi en="Study hours" np="अध्ययन घण्टा" />}>{l.hours}</Cell></td>
                 <td className="px-3 py-2 text-sm">
                   <BT t={[
                     { en: 'introduce yourself, numbers, shopping, simple questions', np: 'परिचय, संख्या, किनमेल, सरल प्रश्न' },

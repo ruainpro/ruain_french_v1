@@ -25,7 +25,7 @@ export function FrenchTag({ text, className = '' }: { text: string; className?: 
   const { prefs } = useStore()
   return (
     <span className={`inline-flex max-w-full items-center gap-1.5 rounded-lg bg-fr-soft px-2 py-1 text-sm ${className}`}>
-      <span className="rounded bg-surface px-1 text-[10px] font-bold tracking-wide text-fr-mute">FR</span>
+      <span className="rounded bg-surface px-1 text-xs font-bold tracking-wide text-fr-mute">FR</span>
       <span className="min-w-0"><span lang="fr" className="block truncate font-medium">{text}</span><SoundText fr={text} className="block truncate text-xs" /></span>
       <button onClick={() => speak(text, prefs.slow)} className="text-fr-link" aria-label={`Listen: ${text}`}>
         <Icon name="sound" className="size-4" />

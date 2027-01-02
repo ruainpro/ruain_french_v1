@@ -179,7 +179,7 @@ export function TryIt({ to, onClick, label }: { to?: string; onClick?: () => voi
 /** How to read the Nepali-letter pronunciation (🗣). */
 export function DevGuide() {
   const rows: [string, Text][] = [
-    ['◌ँ', { en: 'Nasal sound: let the air go through your nose. bon → बोँ, vingt → भाँ', np: 'नाकबाट निस्कने आवाज: bon → बोँ, vingt → भाँ' }],
+    ['◌ँ', { en: 'Nasal sound: let the air go through your nose. Four mouths: bon → बोँ (ohn), blanc → ब्लाँ (ahn), vingt → भेँ (an), un → अँ (uhn)', np: 'नाकबाट निस्कने आवाज। चार मुख: bon → बोँ (ohn), blanc → ब्लाँ (ahn), vingt → भेँ (an), un → अँ (uhn)' }],
     ['यु', { en: 'French u: round your lips as for "ऊ" and say "ई". tu → त्यु', np: 'फ्रेन्च u: "ऊ" जस्तै ओठ गोलो पारेर "ई" भन्नुहोस्। tu → त्यु' }],
     ['उ', { en: 'French eu / e: a short, relaxed "उ". deux → दु, le → लु', np: 'फ्रेन्च eu / e: छोटो, हल्का "उ"। deux → दु, le → लु' }],
     ['र', { en: 'French r is made in the throat, like a soft ग़.', np: 'फ्रेन्च r घाँटीबाट निस्कन्छ, नरम ग़ जस्तै।' }],

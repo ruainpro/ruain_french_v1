@@ -83,7 +83,7 @@ const ACCENTS: Record<string, string> = {
   tete: 'tête', fete: 'fête', hotel: 'hôtel', eleve: 'élève', quebec: 'Québec', montreal: 'Montréal', nepal: 'Népal', nepali: 'népali', nepalais: 'népalais',
   interessant: 'intéressant', interessante: 'intéressante', preferer: 'préférer', prefere: 'préfère', bientot: 'bientôt', noel: 'Noël', etre: 'être',
   meme: 'même', annee: 'année', journee: 'journée', idee: 'idée', resume: 'résumé', reponse: 'réponse', probleme: 'problème', systeme: 'système',
-  cinema: 'cinéma', theatre: 'théâtre', medecin: 'médecin', education: 'éducation', experience: 'expérience', different: 'différent', difficile: 'difficile',
+  cinema: 'cinéma', theatre: 'théâtre', medecin: 'médecin', education: 'éducation', experience: 'expérience', different: 'différent',
   etats: 'États', egalement: 'également', evidemment: 'évidemment', maniere: 'manière', derniere: 'dernière', espere: 'espère', esperer: 'espérer',
   celebre: 'célèbre', securite: 'sécurité', societe: 'société', universite: 'université', specialite: 'spécialité', qualite: 'qualité', sante: 'santé',
   arrete: 'arrête', fevrier: 'février', aout: 'août', decembre: 'décembre', debut: 'début', eglise: 'église', etranger: 'étranger', etrangere: 'étrangère',

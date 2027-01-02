@@ -90,7 +90,7 @@ const lesson: Lesson = {
       simple: {
         emoji: '🎂',
         en: 'ans starts with a vowel, so EVERY number links to it. Listen to the sound just before "on": z means 2, 3, 6, 10; t means 7, 8, 20, 100; v means 9; n means 1.',
-        np: 'ans स्वरबाट सुरु हुन्छ, त्यसैले हरेक संख्या जोडिन्छ। "ओँ" अघिको आवाज सुन्नुहोस्: ज = २, ३, ६, १०; त = ७, ८, २०, १००; भ = ९; न = १।',
+        np: 'ans स्वरबाट सुरु हुन्छ, त्यसैले हरेक संख्या जोडिन्छ। "आँ" अघिको आवाज सुन्नुहोस्: ज = २, ३, ६, १०; त = ७, ८, २०, १००; भ = ९; न = १।',
       },
       liaison: true,
       items: [
@@ -115,7 +115,7 @@ const lesson: Lesson = {
       titleNp: 'पैसा: संख्या + euros',
       intro: 'Same links as ans, with one trap: neuf euros keeps its f ("nuh-fuh-ro").',
       liaison: true,
-      rule: 'neuf → "nuhv" only before ans and heures. Everywhere else the f stays f: neuf euros = nuh-fuh-ro, neuf enfants = nuh-fon-fon.',
+      rule: 'neuf → "nuhv" only before ans and heures. Everywhere else the f stays f: neuf euros = nuh-fuh-ro, neuf enfants = nuh-fahn-fahn.',
       items: [
         { fr: 'un euro', say: 'uhn nuh-ro', en: '€1', np: '१ युरो' },
         { fr: 'deux euros', say: 'duh zuh-ro', en: '€2', np: '२ युरो' },
@@ -164,7 +164,7 @@ const lesson: Lesson = {
       liaison: true,
       items: [
         { fr: 'deux livres', say: 'duh leevr', en: 'two books: consonant, no link', np: 'दुई किताब: व्यञ्जन, जोड छैन' },
-        { fr: 'six cents', say: 'see son', en: 'six hundred: consonant, x silent', np: 'छ सय: व्यञ्जन, x बोलिँदैन' },
+        { fr: 'six cents', say: 'see sahn', en: 'six hundred: consonant, x silent', np: 'छ सय: व्यञ्जन, x बोलिँदैन' },
         { fr: 'vingt et un', say: 'van tay uhn', en: '21: vingt‿et, but et ✗ un', np: '२१: vingt‿et, तर et ✗ un' },
         { fr: 'les huit enfants', say: 'lay wee ton-fon', en: 'the eight children: no link before huit (but huit‿enfants links)', np: 'आठ बच्चा: huit अगाडि जोड छैन (तर huit‿enfants जोडिन्छ)' },
         { fr: 'le onze', say: 'luh onz', en: 'the eleventh / number 11: no link, no l\'', np: 'एघार नम्बर: जोड छैन, l\' पनि छैन' },
@@ -184,7 +184,7 @@ const lesson: Lesson = {
         { question: 'Listen. How old?', listen: "J'ai deux ans.", answer: '2', options: ['2', '12', '6', '9'] },
         { question: 'How do you say "un euro"?', answer: 'uhn-nuh-ro (अँ नुरो)', options: ['uhn-nuh-ro (अँ नुरो)', 'uhn uh-ro (अँ उरो)', 'oon yoo-ro (ऊन युरो)', 'un-zuh-ro (अँ जुरो)'] },
         { question: 'In "deux euros", the x sounds like…', answer: 'z (ज)', options: ['z (ज)', 'ks (क्स)', 's (स)', 'nothing'] },
-        { question: 'In "vingt ans", the t…', answer: 'is pronounced and joins ans: van-ton', options: ['is pronounced and joins ans: van-ton', 'stays silent: van on', 'becomes d: van-don', 'becomes z: van-zon'] },
+        { question: 'In "vingt ans", the t…', answer: 'is pronounced and joins ans: van-tahn', options: ['is pronounced and joins ans: van-tahn', 'stays silent: van ahn', 'becomes d: van-dahn', 'becomes z: van-zahn'] },
         { question: 'How do you say "neuf euros"?', answer: 'nuh-fuh-ro (f stays f)', options: ['nuh-fuh-ro (f stays f)', 'nuh-vuh-ro (f → v)', 'nuh uh-ro (f silent)', 'nuh-zuh-ro'] },
         { question: 'Which one has NO link?', answer: 'deux livres', options: ['deux livres', 'deux ans', 'les amis', 'vous avez'] },
         { question: 'In "vingt et un", which link is correct?', answer: 'vingt‿et un', options: ['vingt‿et un', 'vingt et‿un', 'vingt‿et‿un', 'no links at all'] },

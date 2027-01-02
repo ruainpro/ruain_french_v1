@@ -72,12 +72,12 @@ export const SOUND_SETS: SoundSet[] = [
     ],
   },
   {
-    id: 'nasals', icon: '👃', en: 'Nasals: an, on or in?', np: 'नाके: an, on कि in?', lesson: '/lesson/a1-alphabet',
+    id: 'nasals', icon: '👃', en: 'Nasals: an, on or in?', np: 'नाके: an, on कि in?', lesson: '/my/unit/0.4/an-en',
     why: { en: 'Three nasal vowels make three different words. Your ◌ँ helps: now learn to tell them apart.', np: 'तीन नाके स्वरले तीन फरक शब्द बनाउँछन्। तपाईंको ◌ँ ले मद्दत गर्छ: अब छुट्याउन सिक्नुहोस्।' },
     sounds: [
       { label: 'an / en', en: 'Mouth open, like आँ.', np: 'मुख खुला, आँ जस्तै।' },
       { label: 'on', en: 'Lips round and forward, deep, like ओँ.', np: 'ओठ गोलो र अगाडि, गहिरो, ओँ जस्तै।' },
-      { label: 'in / ain', en: 'Smile, flatter, like ऐँ.', np: 'मुस्कान, च्याप्टो, ऐँ जस्तै।' },
+      { label: 'in / ain', en: 'Smile, flatter, like एँ.', np: 'मुस्कान, च्याप्टो, एँ जस्तै।' },
     ],
     items: [
       [{ fr: 'vent', s: 0, en: 'wind', np: 'हावा' }, { fr: 'vont', s: 1, en: '(they) go', np: 'जान्छन्' }, { fr: 'vin', s: 2, en: 'wine', np: 'वाइन' }],
@@ -88,7 +88,7 @@ export const SOUND_SETS: SoundSet[] = [
     ],
   },
   {
-    id: 'nasal-n', icon: '🅽', en: 'Nasal or real n? (bon / bonne)', np: 'नाके कि साँच्चिको n? (bon / bonne)', lesson: '/lesson/a1-alphabet',
+    id: 'nasal-n', icon: '🅽', en: 'Nasal or real n? (bon / bonne)', np: 'नाके कि साँच्चिको n? (bon / bonne)', lesson: '/my/unit/0.4/on-om',
     why: { en: 'Masculine is often nasal, feminine says the n: un / une, bon / bonne. Gender is in the sound!', np: 'पुलिङ्ग प्रायः नाके, स्त्रीलिङ्गमा n बोलिन्छ: un / une, bon / bonne। लिङ्ग आवाजमै छ!' },
     sounds: [
       { label: 'nasal (no n)', en: 'Through the nose, mouth never closes on n.', np: 'नाकबाट, n मा मुख बन्द हुँदैन।' },

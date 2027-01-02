@@ -40,6 +40,7 @@ export const LINK_TOPICS: LinkTopic[] = [
       { path: '/lesson/a1-alphabet', en: 'Alphabet and sounds', np: 'वर्णमाला र उच्चारण' },
       { path: '/lesson/a1-sons-nepalais', en: 'Pronunciation for Nepali speakers', np: 'नेपालीभाषीका लागि उच्चारण' },
       { path: '/my/unit/0.2', en: 'Reading rules: silent letters, contractions, linking', np: 'पढ्ने नियम: मौन अक्षर, छोट्याउने, जोड्ने' },
+      { path: '/my/unit/0.4', en: 'Nose vowels: on, an, in, un, ien, oin', np: 'नाके स्वर: on, an, in, un, ien, oin' },
       { path: '/lesson/a1-liaison', en: 'Linking sounds (liaison)', np: 'आवाज जोड्ने (liaison)' },
       { path: '/practice/sounds', en: 'Pronunciation Lab (drills)', np: 'उच्चारण प्रयोगशाला (अभ्यास)' },
     ],
@@ -115,7 +116,7 @@ export const LINK_TOPICS: LinkTopic[] = [
     np: 'शब्द र शब्दकोश',
     why: { en: 'Learn 10 words a day, always with le / la and one example sentence.', np: 'हरेक दिन १० शब्द, सधैं le / la र एउटा उदाहरण वाक्यसहित।' },
     lessons: [
-      { path: '/lists', en: 'Vocabulary bank', np: 'शब्द भण्डार' },
+      { path: '/vocabulary', en: 'Vocabulary', np: 'शब्द भण्डार' },
       { path: '/words', en: 'My words (spaced review)', np: 'मेरा शब्द (दोहोर्याउने)' },
     ],
     links: [

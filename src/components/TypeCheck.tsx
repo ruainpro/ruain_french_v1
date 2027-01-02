@@ -1,7 +1,8 @@
 // "Type and check" box on every level topic (W3Schools "Try it Yourself" idea): type French, press Check, and see
 // every word marked. Built from the topic's own example sentences, so new topics get it for free.
 import { useMemo, useRef, useState, type FormEvent } from 'react'
-import type { Row, Topic } from '../data/levels/types'
+import type { Row, Text, Topic } from '../data/levels/types'
+import { gapOfMarks } from '../data/levels/more'
 import { applyIssue, checkFrench, type Issue } from '../lib/frenchCheck'
 import { speak } from '../lib/speech'
 import { Bi } from '../lib/i18n'
@@ -61,6 +62,8 @@ const KEYS: Record<string, string> = {
 
 /** The word to hide: one the topic teaches (it is in the formula or table), otherwise the longest word. */
 export function gapOf(topic: Topic, fr: string) {
+  const marked = gapOfMarks(fr)
+  if (marked) return marked
   const taught = new Set(words([...topic.formula.map((f) => f.replace(/#\w/g, '')), ...topic.table.map((r) => r[0])].join(' ')))
   const all = [...fr.matchAll(/[\p{L}][\p{L}'’]*/gu)].map((m) => ({ w: m[0], at: m.index }))
   const at = (x: { w: string; at: number }) => ({ before: fr.slice(0, x.at), answer: x.w, after: fr.slice(x.at + x.w.length) })
@@ -82,7 +85,7 @@ const MARK: Record<Mark['s'], string> = {
   extra: 'text-fr-mute line-through',
 }
 
-export default function TypeCheck({ topic, level }: { topic: Topic; level: string }) {
+export default function TypeCheck({ topic, level, task }: { topic: Topic; level: string; task?: Text }) {
   const [mode, setMode] = useState<Mode>('gap')
   return (
     <div className="my-4 overflow-hidden rounded-xl border-2 border-emerald-600">
@@ -96,7 +99,7 @@ export default function TypeCheck({ topic, level }: { topic: Topic; level: strin
           </button>
         ))}
       </div>
-      {mode === 'free' ? <Free topic={topic} level={level} /> : <Drill key={mode} topic={topic} mode={mode} />}
+      {mode === 'free' ? <Free topic={topic} level={level} task={task} /> : <Drill key={mode} topic={topic} mode={mode} />}
     </div>
   )
 }
@@ -199,15 +202,15 @@ function Drill({ topic, mode }: { topic: Topic; mode: Exclude<Mode, 'free'> }) {
   )
 }
 
-function Free({ topic, level }: { topic: Topic; level: string }) {
+function Free({ topic, level, task }: { topic: Topic; level: string; task?: Text }) {
   const ref = useRef<HTMLTextAreaElement>(null)
   const [text, setText] = useState('')
   const [issues, setIssues] = useState<Issue[] | null>(null)
   const change = (s: string) => { setText(s); setIssues(null) }
   return (
     <div className="p-4 sm:p-5">
-      <p className="mb-2 font-semibold"><BT t={{ en: `Write 3 true sentences using: ${topic.en}.`, np: `"${topic.np}" प्रयोग गरेर ३ साँचो वाक्य लेख्नुहोस्।` }} /></p>
-      <p className="mb-2 text-sm text-fr-mute"><Bi en="Model:" np="नमुना:" /> <Fr fr={topic.ex[0][0]} className="font-semibold" under={false} /></p>
+      <p className="mb-2 font-semibold"><BT t={task ?? { en: `Write 3 true sentences using: ${topic.en}.`, np: `"${topic.np}" प्रयोग गरेर ३ साँचो वाक्य लेख्नुहोस्।` }} /></p>
+      {!task && <p className="mb-2 text-sm text-fr-mute"><Bi en="Model:" np="नमुना:" /> <Fr fr={topic.ex[0][0]} className="font-semibold" under={false} /></p>}
       <textarea
         ref={ref} lang="fr" value={text} onChange={(e) => change(e.target.value)} rows={4} spellCheck={false}
         aria-label="Write your own French sentences" placeholder="Écrivez ici…"
@@ -221,7 +224,7 @@ function Free({ topic, level }: { topic: Topic; level: string }) {
         <button className="btn bg-emerald-700 text-white hover:bg-emerald-800" onClick={() => text.trim() && setIssues(checkFrench(text))}><Bi en="Check" np="जाँच्नुहोस्" /> »</button>
         <button className="btn btn-secondary" onClick={() => text.trim() && speak(text)}>🔊 <Bi en="Read aloud" np="पढेर सुनाउनुहोस्" /></button>
         <button className="btn btn-ghost" onClick={() => change('')}><Bi en="Clear" np="मेट्नुहोस्" /></button>
-        <button className="btn btn-ghost" onClick={() => openWritingPad({ fr: topic.fr, en: `Write about yourself using: ${topic.en}.`, np: `"${topic.np}" प्रयोग गरेर लेख्नुहोस्।`, level })}>↗ <Bi en="Open the big writing pad" np="ठूलो लेख्ने प्याड" /></button>
+        <button className="btn btn-ghost" onClick={() => openWritingPad({ fr: topic.fr, en: task?.en ?? `Write about yourself using: ${topic.en}.`, np: task?.np ?? `"${topic.np}" प्रयोग गरेर लेख्नुहोस्।`, level })}>↗ <Bi en="Open the big writing pad" np="ठूलो लेख्ने प्याड" /></button>
       </div>
       <div className="mt-3 space-y-2" aria-live="polite">
         {issues?.length === 0 && <p className="font-semibold text-green-700 dark:text-green-400">✅ <BT t={{ en: "No common beginner mistake found. This check does not see every error, so a teacher is still useful.", np: "सामान्य गल्ती भेटिएन। यसले सबै गल्ती देख्दैन, त्यसैले शिक्षक अझै उपयोगी छ।" }} /></p>}

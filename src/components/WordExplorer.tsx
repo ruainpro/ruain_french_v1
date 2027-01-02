@@ -9,15 +9,18 @@ import { BT, Note, More } from './Doc'
 import MyPractice from './MyPractice'
 import SayCheck from './SayCheck'
 import { SoundText } from './Sound'
+import WritePractice from './WritePractice'
+import type { Row } from '../data/levels/types'
+import { marked } from '../data/wordSets'
 
 type Bit = { t: string; s?: 'hot' | 'mute' }
 /** "é·col(e)" → syllables, each cut into plain, taught (hot) and silent (mute) pieces */
 function syllables(syl: string, hot: string): Bit[][] {
-  // An apostrophe or a link is coloured with the letter before it: l' d' qu' s‿
-  const cut = hot === "'" ? /((?:qu|\p{L})')/u : hot === '‿' ? /(\p{L}‿)/u : new RegExp(hot ? `([${hot}])` : '\0')
+  // An apostrophe or a link is coloured with the letter before it: l' d' qu' s‿. « [on] » marks the letters by hand
+  const cut = hot === "'" ? /((?:qu|\p{L})')/u : hot === '‿' ? /(\p{L}‿)/u : hot === '[' ? /(\[[^\]]+\])/ : new RegExp(hot ? `([${hot}])` : '\0')
   return syl.split('·').map((part) => part.split(/(\([^)]*\))/).filter(Boolean).flatMap((p): Bit[] => {
     const mute = p[0] === '('
-    return p.replace(/[()]/g, '').split(cut).filter(Boolean).map((t) => ({ t, s: cut.test(t) ? 'hot' : mute ? 'mute' : undefined }))
+    return p.replace(/[()]/g, '').split(cut).filter(Boolean).map((t) => ({ t: t.replace(/[[\]]/g, ''), s: cut.test(t) ? 'hot' : mute ? 'mute' : undefined }))
   }))
 }
 function Bits({ bits }: { bits: Bit[] }) {
@@ -174,6 +177,7 @@ export default function WordExplorer({ ids: only, signs }: { ids?: string[]; sig
       <Tutor key={sign.id + pattern.id} sign={sign} pattern={pattern} at={at} setAt={setAt} />
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{pattern.words.map((w, n) => <WordCard key={w.fr} w={w} hot={sign.hot} on={n === at} onPick={() => open(sign, pattern, n)} />)}</div>
 
+      <More key={`w-${sign.id}${pattern.id}`} t={{ en: `✍️ Write these ${pattern.words.length} words, and add my own`, np: `✍️ यी ${pattern.words.length} शब्द लेख्नुहोस्, आफ्ना पनि थप्नुहोस्` }}><WritePractice words={pattern.words.map((w): Row => [marked(w.syl, sign.hot), w.en, w.np])} name={`${sign.sign} · ${pattern.name.en}`} section="pronunciation" /></More>
       <More t={{ en: `🎮 Practise the ${signWords(sign).length} words of ${sign.sign}`, np: `🎮 ${sign.sign} का ${signWords(sign).length} शब्द अभ्यास गर्नुहोस्` }}><MyPractice key={sign.id} lines={signWords(sign)} /></More>
     </div>
   )

@@ -18,13 +18,18 @@ const localBook: Plugin = {
   configurePreviewServer: (s) => void s.middlewares.use(serveBook),
 }
 
-export default defineConfig({
-  base: '/ruain_french_v1/',
+// `--mode paid` builds the subscription site (see paid/SETUP.md): it lives at the root of its own domain
+export default defineConfig(({ mode }) => {
+ const paid = mode === 'paid'
+ const base = paid ? '/' : '/ruain_french_v1/'
+ return {
+  base,
 
   // Three files instead of one: each stays under the 2 MiB offline-cache limit, and a content change does not reload the rest
   build: {
+    outDir: paid ? 'dist-paid' : 'dist',
     rolldownOptions: {
-      output: { codeSplitting: { groups: [{ name: 'vendor', test: /node_modules/ }, { name: 'content', test: /src[\\/]data[\\/]/ }] } },
+      output: { codeSplitting: { groups: [{ name: 'vendor', test: /node_modules/ }, { name: 'words', test: /src[\\/]data[\\/]((combo|syllable)Words|vocabExamples|wordPatterns)/ }, { name: 'content', test: /src[\\/]data[\\/]/ }] } },
     },
   },
   plugins: [
@@ -37,6 +42,8 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       workbox: {
         cleanupOutdatedCaches: true,
+        // A poster opened in its own tab is a file, not a page of the app
+        navigateFallbackDenylist: [/\/posters\//, ...(paid ? [/^\/(welcome|terms|api)/] : [])],
       },
 
       manifest: {
@@ -46,22 +53,22 @@ export default defineConfig({
         theme_color: '#1f3fa8',
         background_color: '#eef2fb',
         display: 'standalone',
-        start_url: '/ruain_french_v1/',
-        scope: '/ruain_french_v1/',
+        start_url: base,
+        scope: base,
 
         icons: [
           {
-            src: '/ruain_french_v1/pwa-192.png',
+            src: `${base}pwa-192.png`,
             sizes: '192x192',
             type: 'image/png'
           },
           {
-            src: '/ruain_french_v1/pwa-512.png',
+            src: `${base}pwa-512.png`,
             sizes: '512x512',
             type: 'image/png'
           },
           {
-            src: '/ruain_french_v1/pwa-512.png',
+            src: `${base}pwa-512.png`,
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable'
@@ -70,4 +77,5 @@ export default defineConfig({
       },
     }),
   ],
+}
 })

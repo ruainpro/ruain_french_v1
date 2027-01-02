@@ -71,9 +71,9 @@ info_club@exemple.ca | email with an underscore | underscore भएको इम
 export const PLAIN = SPELL_GROUPS.filter((g) => g.id !== 'codes').flatMap((g) => g.words)
 
 /** The chart: what you write, what you say, in Nepali letters, meaning */
-export const CHART: { sign: string; say: string; dev: string; en: string; np: string }[] = `é | e accent aigu | उ आक्सोँ एग्यु | line going up | माथि जाने रेखा
-è | e accent grave | उ आक्सोँ ग्राभ | line going down | तल झर्ने रेखा
-ê | e accent circonflexe | उ आक्सोँ सीर्कोँफ्लेक्स | hat | टोपी
+export const CHART: { sign: string; say: string; dev: string; en: string; np: string }[] = `é | e accent aigu | उ आक्साँ एग्यु | line going up | माथि जाने रेखा
+è | e accent grave | उ आक्साँ ग्राभ | line going down | तल झर्ने रेखा
+ê | e accent circonflexe | उ आक्साँ सीर्कोँफ्लेक्स | hat | टोपी
 ë | e tréma | उ त्रेमा | two dots | दुई थोप्ला
 ç | c cédille | से सेदीय | hook | अंकुसे
 LL | deux elle | दु एल | the same letter twice | एउटै अक्षर दुईपटक
@@ -83,9 +83,9 @@ a | a minuscule | आ मीन्युस्क्युल | small letter | �
 ' | apostrophe | आपोस्त्रोफ | apostrophe | apostrophe
 ␣ | espace | एस्पास | space | खाली ठाउँ
 @ | arobase | आरोबाज | at sign | @ चिन्ह
-. | point | प्वाँ | dot | थोप्ला
+. | point | प्वेँ | dot | थोप्ला
 _ | tiret bas | तीरे बा | underscore | तलको धर्को
-œ | e dans l'o | उ दोँ लो | o and e joined: cœur | जोडिएको o र e: cœur`
+œ | e dans l'o | उ दाँ लो | o and e joined: cœur | जोडिएको o र e: cœur`
   .split('\n').map((l) => { const [sign, say, dev, en, np] = l.split(' | '); return { sign, say, dev, en, np } })
 
 /** Invented people for "Fill in the form" */

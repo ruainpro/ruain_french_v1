@@ -85,23 +85,27 @@ const BLOCK_COLORS = [
 ]
 
 /** "Combien de + [thing] + as-tu ?" → coloured blocks. [slots] are dashed: you fill them in. */
+/** Lines like "je + suis". A list of single parts (ne, verb, pas) is one line. */
+export const formulaLines = (f: string[]) => (f.length > 1 && !f.some((x) => x.includes(' + ')) ? [f.join(' + ')] : f)
 export function FormulaBlocks({ formula }: { formula: string[] }) {
   return (
     <div className="space-y-3 rounded-2xl border border-fr-line bg-surface p-4 sm:p-5">
       <div className="text-xs font-semibold uppercase tracking-wide text-fr-mute">🧱 <T k="buildingBlocks" /></div>
-      {formula.map((line, li) => (
+      {formulaLines(formula).map((line, li) => (
         <div key={li} className="flex flex-wrap items-center gap-2">
-          {line.split(/\s+\+\s+/).map((part, i, arr) => {
+          {(line.match(/(?:^|\s[+=]\s).+?(?=\s[+=]\s|$)/g) ?? []).map((x, i) => {
+            const sign = x.match(/^\s([+=])\s/)?.[1]
+            const part = x.replace(/^\s[+=]\s/, '')
             const slot = /^\[.*\]/.test(part)
             const label = part.replace(/^\[(.*?)\]/, '$1')
             return (
-              <span key={i} className="flex items-center gap-2">
+              <span key={i} data-block className="flex items-center gap-2">
+                {sign && <span className="text-xl font-bold text-fr-mute">{sign}</span>}
                 <span
                   className={`rounded-xl px-3 py-2 font-display text-lg font-semibold shadow-sm ${slot ? 'border-2 border-dashed border-fr-mute/60 bg-fr-soft italic text-fr-mute' : BLOCK_COLORS[i % BLOCK_COLORS.length]}`}
                 >
                   {label}
                 </span>
-                {i < arr.length - 1 && <span className="text-xl font-bold text-fr-mute">+</span>}
               </span>
             )
           })}

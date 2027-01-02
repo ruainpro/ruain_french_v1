@@ -1,59 +1,45 @@
 // Level-wise section:
 //   /levels  all levels   /levels/a1  topic list   /levels/a1/<topic>  one topic
-//   /levels/a1/pictures  every memory picture on one page   /levels/a1/test  final test
+//   /levels/a1/reading  easy texts   /levels/a1/pictures  every memory picture on one page   /levels/a1/test  final test
 import { useMemo, useRef, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { dayNumber, GUIDE, passKey, passMark, testSize } from '../data/levels/guide'
+import { getReading, readingsOf } from '../data/levels/reading'
+import { ReadingList, ReadingView } from '../components/ReadingBox'
+import LevelHome, { useLevel } from './LevelHome'
+import { TONE } from '../lib/levelTone'
 import { LEVELS, dueTopics, getLevel, levelOfTopic, nextTopic, topicKey, topicsOf, type LevelInfo } from '../data/levels'
-import { MISSION, PLACES, USAGE } from '../data/levels/usage'
-import { BOOK_PAGE, VIDEOS } from '../data/levels/videos'
+import { MISSION, USAGE } from '../data/levels/usage'
+import { moreRows } from '../data/levels/more'
+import { BOOK_PAGE } from '../data/levels/videos'
 import { WHY } from '../data/levels/why'
 import type { Row, Topic } from '../data/levels/types'
 import { useStore } from '../lib/store'
-import { youtubeSearch } from '../data/tutorialLinks'
 import { speak, speakAll } from '../lib/speech'
-import { recognitionSupported } from '../lib/listen'
+import { PAID } from '../lib/paid'
 import { Bi } from '../lib/i18n'
-import { BT, DocPage, DocTitle, Example, ExLine, H2, More, Note, P, PrevNext, Tabs, UL } from '../components/Doc'
+import { BT, DocPage, DocTitle, H2, More, Note, P, PrevNext, Tabs, UL } from '../components/Doc'
 import PicView, { Formula } from '../components/LevelPics'
 import StoryPlay from '../components/StoryPlay'
-import TopicGames, { GAMES } from '../components/TopicGames'
+import TopicGames from '../components/TopicGames'
 import AddToMy from '../components/AddToMy'
 import TopicNote from '../components/TopicNote'
 import BookPage from './BookPage'
+import Glance from '../components/Glance'
 import TypeCheck from '../components/TypeCheck'
 import VideoBox from '../components/VideoBox'
+import ExampleLab from '../components/ExampleLab'
 import LinkGuide from '../components/LinkGuide'
 import Icon from '../components/Icon'
 import Quiz from '../components/Quiz'
-import SayCheck from '../components/SayCheck'
 import { Fr, SoundText, spoken } from '../components/Sound'
 import a0Poster from '../data/posters/a0.json'
 
-/** Questions in the final test: 30 for a big level, 20 for a small one */
-const testSize = (l: LevelInfo) => (topicsOf(l).length >= 30 ? 30 : 20)
-const passMark = (l: LevelInfo) => Math.ceil(testSize(l) * 0.85)
-/** One colour per level, used on cards and topic headers */
-const TONE: Record<string, { bar: string; soft: string }> = {
-  a0: { bar: 'bg-emerald-700', soft: 'border-emerald-600' },
-  a1: { bar: 'bg-sky-700', soft: 'border-sky-600' },
-  a2: { bar: 'bg-violet-700', soft: 'border-violet-600' },
-  b1: { bar: 'bg-amber-700', soft: 'border-amber-600' },
-  b2: { bar: 'bg-rose-700', soft: 'border-rose-600' },
-}
 const shuffle = <X,>(a: X[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((x) => x[1])
 
 function useDone(level: LevelInfo) {
   const { progress } = useStore()
   return (id: string) => (progress.done[topicKey(level.id, id)] ?? []).length > 0
-}
-
-function Bar({ value, max }: { value: number; max: number }) {
-  return (
-    <div className="my-3">
-      <div className="h-3 overflow-hidden rounded-full bg-fr-soft"><div className="h-full bg-green-600" style={{ width: `${max ? (value / max) * 100 : 0}%` }} /></div>
-      <div className="mt-1 text-sm text-fr-mute">{value} / {max} <Bi en="topics learned" np="विषय सिकियो" /></div>
-    </div>
-  )
 }
 
 function RowTable({ rows }: { rows: Row[] }) {
@@ -81,6 +67,29 @@ function RowTable({ rows }: { rows: Row[] }) {
   )
 }
 
+function LevelCard({ level: l }: { level: LevelInfo }) {
+  const { total, percent } = useLevel(l)
+  const g = GUIDE[l.id]
+  const lessons = topicsOf(l).length
+  const texts = readingsOf(l.id).length
+  const facts = [
+    lessons ? { en: `🎯 ${lessons} lessons`, np: `🎯 ${lessons} पाठ` } : { en: '🎯 lessons not written yet', np: '🎯 पाठ अझै छैन' },
+    { en: `📖 ${texts} texts`, np: `📖 ${texts} पढ्ने पाठ` },
+    ...(total ? [{ en: `🔤 ${total} words`, np: `🔤 ${total} शब्द` }] : []),
+    { en: `⏰ about ${g.hours} hours`, np: `⏰ करिब ${g.hours} घण्टा` },
+  ]
+  return (
+    <Link data-level={l.id} to={`/levels/${l.id}?tab=cover`} className={`flex overflow-hidden rounded-xl border-2 bg-surface transition hover:shadow-md ${TONE[l.id].soft} ${lessons ? '' : 'border-dashed'}`}>
+      <span className={`grid w-16 shrink-0 place-items-center font-display text-3xl font-bold text-white sm:w-24 ${TONE[l.id].bar}`}>{l.code}</span>
+      <span className="min-w-0 flex-1 p-3 sm:p-4">
+        <span className="flex justify-between gap-3"><b className="text-lg"><Bi en={g.one.en} np={g.one.np} /></b><span className="shrink-0 text-sm font-semibold text-fr-mute">{lessons ? `${percent}%` : l.nclc}</span></span>
+        <BT t={l.can} />
+        <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-fr-mute">{facts.map((x) => <span key={x.en}><Bi en={x.en} np={x.np} /></span>)}</span>
+      </span>
+    </Link>
+  )
+}
+
 function AllLevels() {
   const { progress } = useStore()
   const next = nextTopic(progress.done)
@@ -91,7 +100,7 @@ function AllLevels() {
       <DocTitle
         eyebrow="A0 → B2"
         title={{ en: 'French by level', np: 'स्तरअनुसार फ्रेन्च' }}
-        lead={{ en: 'One clear path. Start at A0, press Next, and climb one step at a time.', np: 'एउटै स्पष्ट बाटो। A0 बाट सुरु गर्नुहोस्, Next थिच्नुहोस्, एक-एक पाइला चढ्नुहोस्।' }}
+        lead={{ en: 'Finish one level before the next. Every level has the same five steps: what to cover, lessons, read, practise, ready.', np: 'एउटा स्तर सकेर मात्र अर्को। हरेक स्तरमा उही पाँच चरण: के सिक्ने, पाठ, पढ्ने, अभ्यास, तयार।' }}
       />
       {next && (
         <Link to={`/levels/${next.level.id}/${next.topic.id}`} className={`my-4 flex items-center gap-4 rounded-xl p-5 text-white hover:opacity-95 ${TONE[next.level.id].bar}`}>
@@ -106,28 +115,11 @@ function AllLevels() {
 
       <div className="my-4 grid gap-3 sm:grid-cols-2">
         <Link to="/levels/review" className="card flex items-center gap-3 p-4 hover:border-fr-blue"><span className="text-3xl" aria-hidden="true">🔁</span><span className="flex-1"><span className="block font-semibold text-fr-link"><Bi en="Review today" np="आजको दोहोर्याइ" /></span><Bi en={`${due} topics to review`} np={`${due} विषय बाँकी`} /></span></Link>
-        <Link to="/levels/book" className="card flex items-center gap-3 p-4 hover:border-fr-blue"><span className="text-3xl" aria-hidden="true">📕</span><span className="flex-1"><span className="block font-semibold text-fr-link"><Bi en="My book (PDF)" np="मेरो किताब (PDF)" /></span><Bi en="Read it here, page by page" np="यहीँ पाना-पाना पढ्नुहोस्" /></span></Link>
+        {!PAID && <Link to="/levels/book" className="card flex items-center gap-3 p-4 hover:border-fr-blue"><span className="text-3xl" aria-hidden="true">📕</span><span className="flex-1"><span className="block font-semibold text-fr-link"><Bi en="My book (PDF)" np="मेरो किताब (PDF)" /></span><Bi en="Read it here, page by page" np="यहीँ पाना-पाना पढ्नुहोस्" /></span></Link>}
       </div>
 
-      {/* Staircase: each level starts a little further right */}
-      <div className="my-6 space-y-3">
-        {LEVELS.map((l, i) => {
-          const all = topicsOf(l)
-          const n = all.filter((x) => progress.done[topicKey(l.id, x.id)]?.length).length
-          return (
-            <Link key={l.id} to={`/levels/${l.id}`} style={{ marginLeft: `${i * 3}%` }} className={`flex overflow-hidden rounded-xl border-2 bg-surface transition hover:shadow-md ${TONE[l.id].soft} ${all.length ? '' : 'border-dashed'}`}>
-              <span className={`grid w-20 shrink-0 place-items-center font-display text-3xl font-bold text-white sm:w-24 ${TONE[l.id].bar}`}>{l.code}</span>
-              <span className="min-w-0 flex-1 p-3 sm:p-4">
-                <span className="mb-1 flex flex-wrap justify-between gap-x-3 text-sm font-semibold text-fr-mute">
-                  <span>{l.nclc}</span>
-                  <span>{all.length ? <Bi en={`${n} / ${all.length} topics`} np={`${n} / ${all.length} विषय`} /> : <Bi en="Plan and videos only" np="योजना र भिडियो मात्र" />}</span>
-                </span>
-                <BT t={l.can} />
-              </span>
-            </Link>
-          )
-        })}
-      </div>
+      {/* What comes in each level: every card opens the same five steps */}
+      <div className="my-6 space-y-3">{LEVELS.map((l) => <LevelCard key={l.id} level={l} />)}</div>
 
       <More t={{ en: '⏰ How to study one topic (45 minutes)', np: '⏰ एउटा विषय कसरी पढ्ने (४५ मिनेट)' }}>
       <ol className="my-3 list-decimal space-y-2 pl-6 leading-7 marker:font-bold marker:text-fr-link">
@@ -152,76 +144,6 @@ function AllLevels() {
         ))}
       </ul>
       </More>
-      <PrevNext />
-    </DocPage>
-  )
-}
-
-function LevelHome({ level }: { level: LevelInfo }) {
-  const { progress } = useStore()
-  const isDone = useDone(level)
-  const topics = topicsOf(level)
-
-  if (!topics.length) {
-    return (
-      <DocPage>
-        <DocTitle eyebrow={level.nclc} title={{ en: `${level.code}: the plan`, np: `${level.code}: योजना` }} lead={level.can} />
-        <PrevNext />
-        <Note tone="warn" label={<Bi en="Not written yet" np="अझै लेखिएको छैन" />}>
-          <BT t={{ en: 'These topics have no lesson here yet, but most already have a video. Finish A2 first.', np: 'यी विषयका पाठ अझै छैनन्, तर धेरैको भिडियो छ। पहिले A2 सक्नुहोस्।' }} />{' '}
-          <Link to="/levels/a2" className="font-semibold text-fr-link hover:underline">A2 ›</Link>
-        </Note>
-        <ul className="my-4 space-y-3">
-          {(level.plan ?? []).map(([fr, en, np]) => (
-            <li key={fr} className="card p-4">
-              <Fr fr={fr} className="font-display text-lg font-bold" />
-              <div><BT t={{ en, np }} /></div>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
-                {(VIDEOS[fr] ?? []).map((v) => <a key={v.id} href={`https://youtu.be/${v.id}`} target="_blank" rel="noreferrer" className="text-fr-link hover:underline">🎬 {v.title} ↗</a>)}
-                {!VIDEOS[fr] && <a href={youtubeSearch(`${fr} French lesson`)} target="_blank" rel="noreferrer" className="text-fr-link hover:underline">🔎 <Bi en="Search YouTube" np="YouTube मा खोज्नुहोस्" /> ↗</a>}
-              </div>
-            </li>
-          ))}
-        </ul>
-        <PrevNext />
-      </DocPage>
-    )
-  }
-
-  const next = topics.find((x) => !isDone(x.id))
-  const best = progress.best[topicKey(level.id, 'test')]
-  return (
-    <DocPage>
-      <DocTitle eyebrow={level.nclc} title={{ en: `${level.code} from zero`, np: `${level.code}: शून्यदेखि` }} lead={level.can} />
-      <Bar value={topics.filter((x) => isDone(x.id)).length} max={topics.length} />
-      <div className="my-4 flex flex-wrap gap-2">
-        {next && <Link to={`/levels/${level.id}/${next.id}`} className="btn btn-primary">{next.emoji} <Bi en={`Next: ${next.en}`} np={`अर्को: ${next.np}`} /> ❯</Link>}
-        <Link to={`/levels/${level.id}/pictures`} className="btn btn-secondary">🖼️ {level.id in POSTERS ? <Bi en="One-page poster" np="एक पानाको पोस्टर" /> : <Bi en="Memory pictures" np="सम्झने चित्र" />}</Link>
-        <Link to={`/levels/${level.id}/test`} className="btn btn-secondary">🏁 <Bi en="Final test" np="अन्तिम परीक्षा" />{best !== undefined && ` · ${best}/${testSize(level)}`}</Link>
-      </div>
-      {level.groups.map((g) => (
-        <More key={g.id} open={next ? g.topics.includes(next) : false} t={{ en: `${g.emoji} ${g.en} · ${g.topics.filter((x) => isDone(x.id)).length}/${g.topics.length}`, np: `${g.emoji} ${g.np} · ${g.topics.filter((x) => isDone(x.id)).length}/${g.topics.length}` }}>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {g.topics.map((x) => (
-              <Link key={x.id} to={`/levels/${level.id}/${x.id}`} className="card flex items-start gap-3 p-4 transition hover:border-fr-blue">
-                <span className="text-3xl" aria-hidden="true">{x.emoji}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold text-fr-link" lang="fr">{topics.indexOf(x) + 1}. {x.fr}</span>
-                  <SoundText fr={x.fr} className="block text-sm" />
-                  <span className="block text-sm"><BT t={x} /></span>
-                </span>
-                <span className="shrink-0 text-right text-sm">
-                  {isDone(x.id) && <span title="Done">✅</span>}
-                  <span className="block" title="Games won">{'⭐'.repeat(Math.min(GAMES.length, progress.memo[`${topicKey(level.id, x.id)}:0`]?.length ?? 0))}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </More>
-      ))}
-      {level.id === 'a1' && <Note label={<Bi en="More reading" np="थप पढ्न" />}>
-        <a href="https://www.lawlessfrench.com/tag/a1/" target="_blank" rel="noreferrer" className="font-semibold text-fr-link hover:underline">Lawless French · A1 ↗</a>
-      </Note>}
       <PrevNext />
     </DocPage>
   )
@@ -256,7 +178,6 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
   const topics = topicsOf(level)
   const key = topicKey(level.id, topic.id)
   const why = WHY[topic.id]
-  const usage = USAGE[topic.id] ?? []
   const [step, setStep] = useState(0)
   const [play, setPlay] = useState<(typeof PLAY)[number]['id']>('type')
   const top = useRef<HTMLDivElement>(null)
@@ -265,7 +186,7 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
     requestAnimationFrame(() => top.current?.scrollIntoView({ block: 'start' }))
   }
   // Typing practice uses the lesson sentences and the real-life ones
-  const drill = useMemo(() => ({ ...topic, ex: [...topic.ex, ...(USAGE[topic.id] ?? []).map((u) => u.row)] }), [topic])
+  const drill = useMemo(() => ({ ...topic, ex: [...topic.ex, ...(USAGE[topic.id] ?? []).map((u) => u.row), ...moreRows(topic.id)] }), [topic])
   const rev = progress.review[key]
   const id = STEPS[step].id
   return (
@@ -282,11 +203,11 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
 
       {id === 'learn' && (
         <div className="animate-slide-up">
+          <Glance key={topic.id} combo={<Formula lines={topic.formula} />} ex={topic.ex[0]} trick={topic.memo} wrong={topic.wrong[0]} />
           <H2 t={{ en: '✨ Watch it happen', np: '✨ कसरी बन्छ, हेर्नुहोस्' }} />
           <StoryPlay topic={topic} />
 
           <H2 t={{ en: '🔧 How it is formed', np: '🔧 कसरी बन्छ' }} />
-          <Formula lines={topic.formula} />
           <ol className="my-3 list-decimal space-y-3 pl-6 text-[16px] leading-7 marker:font-bold marker:text-fr-link">
             {topic.how.map((x) => <li key={x.en}><BT t={x} /></li>)}
           </ol>
@@ -306,29 +227,8 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
           <LivePicture topic={topic} />
           {topic.pic.k === 'links' && <LinkGuide />}
 
-          <H2 t={{ en: '💬 Examples', np: '💬 उदाहरण' }} />
-          <Example>
-            {topic.ex.map(([fr, en, np]) => <ExLine key={fr} fr={fr} t={{ en, np }} />)}
-          </Example>
-
-          <More t={{ en: '🌆 Where you will use it', np: '🌆 कहाँ प्रयोग हुन्छ' }}>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {usage.map(({ place, row }) => (
-              <button key={row[0]} onClick={() => speak(row[0])} className="card p-4 text-left transition hover:-translate-y-1 hover:border-fr-blue">
-                <span className="flex items-center gap-2 text-sm font-bold text-fr-mute"><span className="text-3xl" aria-hidden="true">{PLACES[place].icon}</span> <Bi en={PLACES[place].en} np={PLACES[place].np} /></span>
-                <span lang="fr" className="mt-2 block font-display text-lg font-bold text-fr-link">🔊 {row[0]}</span>
-                <SoundText fr={row[0]} className="block text-sm" />
-                <span className="mt-1 block text-[15px]"><BT t={{ en: row[1], np: row[2] }} /></span>
-              </button>
-            ))}
-          </div>
-          </More>
-          {recognitionSupported() && (
-            <div className="my-3 flex flex-wrap items-center gap-3">
-              <span className="text-sm"><Bi en="Say the first example:" np="पहिलो उदाहरण भन्नुहोस्:" /></span>
-              <SayCheck text={topic.ex[0][0]} />
-            </div>
-          )}
+          <H2 t={{ en: '💬 Examples: see it, hear it, say it', np: '💬 उदाहरण: हेर्नुहोस्, सुन्नुहोस्, भन्नुहोस्' }} />
+          <ExampleLab key={topic.id} topic={topic} />
         </div>
       )}
 
@@ -336,12 +236,14 @@ function TopicPage({ level, topic }: { level: LevelInfo; topic: Topic }) {
         <div className="animate-slide-up">
           <H2 t={{ en: '🎬 Watch the lesson', np: '🎬 भिडियो पाठ' }} />
           <VideoBox id={topic.id} search={topic.en} />
+          {!PAID && <>
           <H2 t={{ en: '📕 In your book', np: '📕 तपाईंको किताबमा' }} />
           <Link to={`/levels/book?page=${BOOK_PAGE[topic.id] ?? 1}`} className="card flex items-center gap-4 p-4 hover:border-fr-blue">
             <span className="text-4xl" aria-hidden="true">📕</span>
             <span className="flex-1"><span className="block font-semibold text-fr-link"><Bi en={`Open the PDF at page ${BOOK_PAGE[topic.id] ?? 1}`} np={`PDF को पाना ${BOOK_PAGE[topic.id] ?? 1} खोल्नुहोस्`} /></span><BT t={{ en: 'This page lists the topic. Tick it when you have finished.', np: 'यो पानामा विषयको सूची छ। सकेपछि चिन्ह लगाउनुहोस्।' }} /></span>
             <span aria-hidden="true">❯</span>
           </Link>
+          </>}
           {topic.more && <Link to={topic.more} className="btn btn-secondary my-4">📚 <Bi en="Longer lesson" np="लामो पाठ" /></Link>}
         </div>
       )}
@@ -497,6 +399,20 @@ function Pictures({ level }: { level: LevelInfo }) {
   )
 }
 
+function ReadingPage({ level }: { level: LevelInfo }) {
+  const [params] = useSearchParams()
+  const r = getReading(level.id, params.get('text'))
+  const n = readingsOf(level.id)
+  return (
+    <DocPage>
+      {r
+        ? <DocTitle eyebrow={<>{level.code} · <Bi en={r.kind.en} np={r.kind.np} /> · {n.indexOf(r) + 1} / {n.length}</>} title={{ en: `${r.emoji} ${r.en}`, np: r.np }} fr={r.fr} />
+        : <DocTitle eyebrow={level.code} title={{ en: '📖 Easy reading', np: '📖 सजिलो पढाइ' }} lead={{ en: `${n.length} short texts that use what ${level.code} teaches.`, np: `${level.code} मा सिकेको कुरा प्रयोग गर्ने ${n.length} छोटा पाठ।` }} />}
+      {r ? <ReadingView key={r.id} r={r} level={level} /> : <><ReadingList level={level} /><PrevNext /></>}
+    </DocPage>
+  )
+}
+
 function FinalTest({ level }: { level: LevelInfo }) {
   const { markDone } = useStore()
   const size = testSize(level)
@@ -510,7 +426,7 @@ function FinalTest({ level }: { level: LevelInfo }) {
     <DocPage>
       <DocTitle eyebrow={level.code} title={{ en: `🏁 ${level.code} final test`, np: `🏁 ${level.code} अन्तिम परीक्षा` }} lead={{ en: `${size} questions from different topics, new every time you open this page.`, np: `फरक विषयबाट ${size} प्रश्न, पाना खोल्दा हरेक पटक नयाँ।` }} />
       <PrevNext />
-      <Quiz lessonId={key} questions={questions} onFinish={() => markDone(key, 0)} />
+      <Quiz lessonId={key} questions={questions} onFinish={(score) => { markDone(key, 0); if (score >= passMark(level)) markDone(passKey(level), dayNumber()) }} />
       <Note tone="tip">
         <BT t={{ en: `Aim for ${passMark(level)} or more, on two different days, before the next level. This checks grammar and words only: practise listening and speaking in the exam simulator too.`, np: `अर्को स्तरमा जानुअघि दुई फरक दिन ${passMark(level)} वा बढी ल्याउने लक्ष्य राख्नुहोस्। यसले व्याकरण र शब्द मात्र जाँच्छ: सुन्ने र बोल्ने अभ्यास परीक्षा सिमुलेटरमा पनि गर्नुहोस्।` }} />{' '}
         <Link to="/practice/exam" className="font-semibold text-fr-link hover:underline"><Bi en="Exam simulator" np="परीक्षा सिमुलेटर" /> ›</Link>
@@ -522,13 +438,14 @@ function FinalTest({ level }: { level: LevelInfo }) {
 export default function LevelsPage() {
   const { level: id, topic: topicId } = useParams()
   if (!id) return <AllLevels />
-  if (id === 'book') return <BookPage />
+  if (id === 'book' && !PAID) return <BookPage />
   if (id === 'review') return <Review />
   const level = getLevel(id)
   if (!level) return <Navigate to="/levels" replace />
   if (!topicId) return <LevelHome level={level} />
   if (level.groups.length && topicId === 'pictures') return <Pictures level={level} />
   if (level.groups.length && topicId === 'test') return <FinalTest level={level} />
+  if (topicId === 'reading') return <ReadingPage level={level} />
   const topic = topicsOf(level).find((x) => x.id === topicId)
   // The first five topics of A1 moved to A0: keep old links working
   const home = topic ? level : levelOfTopic(topicId)

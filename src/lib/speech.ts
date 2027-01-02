@@ -99,13 +99,15 @@ export function speak(text: string, slow = false, onEnd?: () => void) {
   speechSynthesis.speak(u)
 }
 
-/** Speak several lines one after another (for dialogues). */
-export function speakAll(lines: string[], slow = false) {
+/** Speak several lines one after another (for dialogues). `onLine` gets the line being read, and -1 at the end. */
+export function speakAll(lines: string[], slow = false, onLine?: (i: number) => void) {
   let i = 0
   let mine = turn
   const next = () => {
     // Another button was pressed: stop here, do not cut the new sound off
-    if (mine !== turn || i >= lines.length) return
+    if (mine !== turn) return
+    if (i >= lines.length) return void onLine?.(-1)
+    onLine?.(i)
     speak(lines[i++], slow, next)
     mine = turn
   }

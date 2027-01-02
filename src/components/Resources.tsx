@@ -1,4 +1,5 @@
 // "My links & references": add, show and manage learner links, connected to a level, lesson or section.
+import { PAID } from '../lib/paid'
 import { youtubeId } from '../lib/my'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -223,13 +224,13 @@ export function ResourceCard({ r, compact = false }: { r: Resource; compact?: bo
       </div>
       {watch && yt && (
         <div className="mt-3 aspect-video overflow-hidden rounded-xl bg-black">
-          <iframe
+          {PAID ? <a href={`https://youtu.be/${yt}`} target="_blank" rel="noreferrer" className="grid size-full place-items-center font-semibold text-white">▶ YouTube ↗</a> : <iframe
             src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`}
             title={r.title}
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
             className="size-full"
-          />
+          />}
         </div>
       )}
     </div>

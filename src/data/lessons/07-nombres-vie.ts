@@ -54,7 +54,7 @@ const lesson: Lesson = {
       },
       rule: 'France: pairs (06 12 34 56 78). Canada: usually digit by digit (5-1-4, 5-5-5…). Always repeat a number back to check.',
       items: [
-        { fr: 'Quel est votre numéro de téléphone ?', emoji: '📱', say: 'kel ay vot nü-may-roh duh tay-lay-fon', en: 'What is your phone number?', np: 'तपाईंको फोन नम्बर के हो?' },
+        { fr: 'Quel est votre numéro de téléphone ?', emoji: '📱', say: 'kel ay vot nü-may-roh duh tay-lay-fonn', en: 'What is your phone number?', np: 'तपाईंको फोन नम्बर के हो?' },
         { fr: 'zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit', emoji: '🇫🇷', say: 'zay-roh sees, dooz, tront-katr, san-kont-sees, swa-sont-dee-zweet', en: '06 12 34 56 78 (France, in pairs)', np: '०६ १२ ३४ ५६ ७८ (फ्रान्स, जोडीमा)' },
         { fr: 'cinq, un, quatre, cinq, cinq, cinq, zéro, un, neuf, neuf', emoji: '🇨🇦', say: 'sank, uhn, katr, sank, sank, sank, zay-roh, uhn, nuhf, nuhf', en: '514 555-0199 (Canada, digit by digit)', np: '५१४ ५५५-०१९९ (क्यानडा, एक-एक अंक)' },
         { fr: 'Pouvez-vous répéter, s\'il vous plaît ?', emoji: '🔁', say: 'poo-vay voo ray-pay-tay seel voo pleh', en: 'Can you repeat, please?', np: 'कृपया फेरि भन्नुहुन्छ?' },

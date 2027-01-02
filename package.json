@@ -15,7 +15,11 @@
     "predev": "node scripts/check-node.mjs",
     "prebuild": "node scripts/check-node.mjs",
     "prepreview": "node scripts/check-node.mjs",
-    "prephone": "node scripts/check-node.mjs"
+    "prephone": "node scripts/check-node.mjs",
+    "paid:build": "node paid/build.mjs",
+    "paid:setup": "node paid/setup-stripe.mjs",
+    "paid:deploy": "npm run paid:build && wrangler deploy",
+    "paid:test": "node paid/test.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -32,6 +36,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite-plugin-pwa": "^2.0.0",
+    "wrangler": "^4.177.0"
   }
 }

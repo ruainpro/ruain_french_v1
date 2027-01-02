@@ -19,7 +19,7 @@ export default function VocabTable({ items, lessonId, liaison = false }: { items
     const m = prefs.uiLang === 'np' ? x.memoNp ?? x.memo : x.memo ?? x.memoNp
     return m ? <div className="mt-1 text-xs text-fr-mute">💡 {m}</div> : null
   }
-  // Numbers: the Nepali sound comes from how the number is built (vingt-deux = भाँत्दु), so it is always consistent.
+  // Numbers: the Nepali sound comes from how the number is built (vingt-deux = भेँत्दु), so it is always consistent.
   const isNum = (x: Entry) => x.num !== undefined && spellsNumber(x.fr, x.num)
   const devOf = entryDev
   const built = (x: Entry) => {

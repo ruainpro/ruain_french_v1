@@ -56,7 +56,7 @@ const lesson: Lesson = {
         en: 'The 10 words: je, me, te, se, le, la, ne, de, que → j’ m’ t’ s’ l’ n’ d’ qu’ ; and si → s’ only before il / ils. Two vowels touching = cut the first one.',
         np: '१० शब्द: je, me, te, se, le, la, ne, de, que → j’ m’ t’ s’ l’ n’ d’ qu’ ; र si → s’ il / ils अघि मात्र। दुई स्वर ठोक्किए = पहिलो काट्नुहोस्।',
       },
-      formula: ['je / le / ne / que…', '+ vowel', '= j’ / l’ / n’ / qu’…'],
+      formula: ['je / le / ne / que… + vowel = j’ / l’ / n’ / qu’…'],
       items: [
         { fr: "j'habite", say: 'zha-beet', en: 'je + habite (silent h)', np: 'je + habite (h नबोलिने)' },
         { fr: "l'école", say: 'lay-kol', en: 'la + école', np: 'la + école' },
@@ -101,7 +101,7 @@ const lesson: Lesson = {
       intro: 'The plain e (no accent) often disappears in speech. This is the #1 reason learners say "they speak too fast".',
       introNp: 'एक्सेन्ट नभएको सादा e बोलीमा प्रायः हराउँछ। "धेरै छिटो बोल्छन्" भन्ने पहिलो कारण यही हो।',
       items: [
-        { title: 'Inside words', text: 'samedi → sam’di · maintenant → maint’nant · petit → p’tit · appeler → app’ler · médecin → méd’cin.', np: 'samedi → सामदी · maintenant → माँतनाँ · petit → प्ती · médecin → मेदसाँ।' },
+        { title: 'Inside words', text: 'samedi → sam’di · maintenant → maint’nant · petit → p’tit · appeler → app’ler · médecin → méd’cin.', np: 'samedi → सामदी · maintenant → मेँतनाँ · petit → प्ती · médecin → मेदसेँ।' },
         { title: 'Small words in a row', text: 'je te dis → j’te dis · je ne sais pas → j’sais pas · ce que → c’que · je le veux → j’le veux.', np: 'je te dis → j’te dis · je ne sais pas → j’sais pas (« शे पा ») · ce que → c’que · je le veux → j’le veux।' },
         { title: 'The 3-consonant rule', text: 'The e stays when dropping it would put 3 consonants together: vendredi keeps its e (« vendr’di » would be too hard to say). If a word is hard to say without the e, keep it.', np: 'e झार्दा ३ व्यञ्जन जोडिने भए e रहन्छ: vendredi (« vendr’di » होइन)। भन्न गाह्रो भए e राख्नुहोस्।' },
         { title: 'What should YOU do?', text: 'Listening: expect it. Speaking: dropping e in « samedi, petit, je » is natural and fine, even in the exam. Writing: always write every letter.', np: 'सुनाइ: अपेक्षा गर्नुहोस्। बोलाइ: « samedi, petit, je » मा e झार्नु स्वाभाविक र ठीक, परीक्षामा पनि। लेखाइ: सधैं हरेक अक्षर लेख्नुहोस्।' },

@@ -7,7 +7,7 @@ import type { Lesson, Section } from '../types'
 import { useStore } from '../lib/store'
 import { lessonRatio } from '../lib/progress'
 import { speakAll } from '../lib/speech'
-import { lessonGoals, sectionTitle } from '../lib/titles'
+import { sectionTitle } from '../lib/titles'
 import { Bi, T } from '../lib/i18n'
 import { BT, DocPage, DocTitle, Example, ExLine, FrTag, H2, LT, Note, PrevNext } from '../components/Doc'
 import { npOf } from '../data/np'
@@ -15,6 +15,8 @@ import VocabTable from '../components/VocabTable'
 import TrySection from '../components/TrySection'
 import FillExercise from '../components/FillExercise'
 import Quiz from '../components/Quiz'
+import WritePractice from '../components/WritePractice'
+import type { Row } from '../data/levels/types'
 import NotesPanel, { type PanelTab } from '../components/NotesPanel'
 import { ResourceCard } from '../components/Resources'
 import { FormulaBlocks } from '../components/Visual'
@@ -23,6 +25,7 @@ import NumberChart from '../components/NumberChart'
 import SortGame from '../components/SortGame'
 import StudyPlan from '../components/StudyPlan'
 import { CompareView, ParseView } from '../components/Grammar'
+import { LessonGlance } from '../components/Glance'
 import Icon from '../components/Icon'
 import { ExplainView, TasksView } from '../components/UnitBlocks'
 
@@ -154,6 +157,7 @@ export default function LessonPage() {
   const lessonLinks = resources.filter((r) => r.lessonId === lesson.id)
   const markAll = () => lesson.sections.forEach((_, i) => !done.has(i) && markDone(lesson.id, i))
 
+  const toWrite = lesson.sections.flatMap((s): Row[] => (s.kind === 'cards' || s.kind === 'table' ? s.items.map((w) => [w.fr, w.en, w.np]) : []))
   return (
     <DocPage>
       <DocTitle
@@ -168,13 +172,12 @@ export default function LessonPage() {
         <button onClick={() => setPanel('links')} className="btn btn-secondary min-h-9 text-sm">🔗 <T k="links" />{lessonLinks.length > 0 && <span className="rounded-full bg-fr-blue px-1.5 text-xs text-white">{lessonLinks.length}</span>}</button>
         <Link to={`/practice?scope=lesson&id=${lesson.id}`} className="btn btn-secondary min-h-9 text-sm">🎯 <T k="practice" /></Link>
         {lesson.id === 'a1-liaison' && <Link to="/my/unit/0.2/liaison?step=4" className="btn btn-secondary min-h-9 text-sm">🎮 <Bi en="Linking games" np="जोड्ने खेल" /></Link>}
+        {(lesson.id === 'a1-alphabet' || lesson.id === 'a1-sons-nepalais') && <Link to="/my/unit/0.4" className="btn btn-secondary min-h-9 text-sm">👃 <Bi en="Nose sounds: on, an" np="नाके आवाज: on, an" /></Link>}
         <span className="ml-auto text-sm font-semibold text-fr-mute">{complete ? '✅ ' : ''}{Math.round(ratio * 100)}%</span>
       </div>
       <PrevNext />
 
-      <Note tone="tip" label={<T k="goals" />}>
-        <ul className="list-disc space-y-1 pl-5">{lessonGoals(lesson).map((g) => <li key={g.en}><BT t={g} /></li>)}</ul>
-      </Note>
+      <LessonGlance key={lesson.id} lesson={lesson} />
 
       {/* On this page */}
       <nav aria-label="On this page" className="my-4 rounded-lg border border-fr-line px-4 py-3 print:hidden">
@@ -216,6 +219,13 @@ export default function LessonPage() {
       })}
 
       <FillExercise key={lesson.id} lesson={lesson} />
+
+      {toWrite.length > 3 && (
+        <section data-writelesson className="print:hidden">
+          <H2 t={{ en: '✍️ Write the words, and add your own', np: '✍️ शब्द लेख्नुहोस्, आफ्ना पनि थप्नुहोस्' }} />
+          <WritePractice key={lesson.id} words={toWrite} name={lesson.titleEn} />
+        </section>
+      )}
 
       <hr className="my-8 border-fr-line" />
       {complete ? (

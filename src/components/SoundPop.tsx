@@ -4,6 +4,8 @@ import { useLocation } from 'react-router-dom'
 import { speak } from '../lib/speech'
 import { isFrench, isFrenchOnly, meaningOf } from '../lib/french'
 import { Bi } from '../lib/i18n'
+import { findItem } from '../lib/wordInfo'
+import { openWord } from '../lib/wordCard'
 import { SoundText, spoken } from './Sound'
 
 interface Pop { word: string; line?: string }
@@ -77,6 +79,7 @@ export default function SoundPop() {
 
   if (!pop) return null
   const m = meaningOf(pop.word)
+  const item = findItem(pop.word)
   return (
     <div data-soundpop role="status" className="animate-slide-up fixed bottom-4 left-3 right-20 z-30 mx-auto max-w-lg rounded-2xl border-2 border-fr-blue bg-surface p-4 shadow-2xl print:hidden">
       <button type="button" onClick={() => setPop(null)} aria-label="Close" className="float-right grid size-9 place-items-center rounded-lg text-fr-mute hover:bg-fr-soft">✕</button>
@@ -86,6 +89,7 @@ export default function SoundPop() {
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" onClick={() => speak(spoken(pop.word))} className="btn btn-primary">🔊 <Bi en="Listen" np="सुन्नुहोस्" /></button>
         <button type="button" onClick={() => speak(spoken(pop.word), true)} className="btn btn-secondary" aria-label="Listen slowly">🐢</button>
+        {item && <button type="button" data-about onClick={() => { setPop(null); openWord(item.fr) }} className="btn btn-secondary">🔎 <Bi en="All about it" np="पूरा जानकारी" /></button>}
         {pop.line && <button type="button" data-line onClick={() => setPop({ word: pop.line! })} className="btn btn-secondary"><Bi en="Whole sentence" np="पूरा वाक्य" /></button>}
       </div>
     </div>

@@ -82,17 +82,6 @@ const MISTAKES: Text[] = [
   { en: 'Never testing yourself. Take the A1 timed test every week to see real progress.', np: 'कहिल्यै आफूलाई नजाँच्ने। वास्तविक प्रगति हेर्न हरेक हप्ता A1 समयबद्ध परीक्षा दिनुहोस्।' },
 ]
 
-const WEEKS: { w: string; t: Text; to: string }[] = [
-  { w: '1', t: { en: 'Sounds & first words: alphabet, Nepali-speaker sounds, greetings, numbers 0–20', np: 'आवाज र पहिला शब्द: वर्णमाला, नेपालीभाषीका आवाज, अभिवादन, संख्या ०–२०' }, to: '/lesson/a1-sons-nepalais' },
-  { w: '2', t: { en: 'The 10 kinds of words, subject pronouns, être & avoir, introducing yourself', np: 'शब्दका १० प्रकार, कर्ता सर्वनाम, être र avoir, आफ्नो परिचय' }, to: '/lesson/a1-grammaire-carte' },
-  { w: '3', t: { en: 'Nouns & gender, articles, liaison, numbers to 69', np: 'नाम र लिङ्ग, आर्टिकल, liaison, संख्या ६९ सम्म' }, to: '/lesson/a1-noms-genre' },
-  { w: '4', t: { en: '-er verbs, negation, numbers 70–99 (prices, phone)', np: '-er क्रियापद, नकारात्मक, संख्या ७०–९९ (मूल्य, फोन)' }, to: '/lesson/a1-verbes-er' },
-  { w: '5', t: { en: 'aller, faire, venir + near future, asking questions', np: 'aller, faire, venir + नजिकको भविष्य, प्रश्न सोध्ने' }, to: '/lesson/a1-aller-faire' },
-  { w: '6', t: { en: 'Adjectives, possessives, prepositions & il y a', np: 'विशेषण, स्वामित्वसूचक (mon, ma), नामयोगी र il y a' }, to: '/lesson/a1-adjectifs' },
-  { w: '7', t: { en: 'Linking words, qui / que / où, spoken French', np: 'जोड्ने शब्द, qui / que / où, बोलिने फ्रेन्च' }, to: '/lesson/a1-francais-parle' },
-  { w: '8', t: { en: 'Review week: fix my mistakes, A1 timed test, 1 conversation with a real person', np: 'दोहोर्याउने हप्ता: गल्ती सुधार, A1 समयबद्ध परीक्षा, वास्तविक मान्छेसँग १ कुराकानी' }, to: '/practice?scope=mistakes&mode=quiz' },
-]
-
 function CopyPrompt() {
   const [done, setDone] = useState(false)
   const copy = () => {
@@ -194,17 +183,9 @@ export default function HowToLearnPage() {
       <H2 id="mistakes" t={{ en: 'Mistakes that slow you down', np: 'ढिलो बनाउने गल्ती' }} />
       <UL items={MISTAKES} />
 
-      <H2 id="plan" t={{ en: 'A1 in 8 weeks (1 hour a day)', np: '८ हप्तामा A1 (दिनको १ घण्टा)' }} />
-      <P t={{ en: 'Every day: 10 min review (⭐ My words) · 20 min lesson · 15 min listening + shadowing · 10 min speaking out loud · 5 min writing 3 sentences about you.', np: 'हरेक दिन: १० मिनेट दोहोर्याउने (⭐ मेरा शब्द) · २० मिनेट पाठ · १५ मिनेट सुनाइ + छाया अभ्यास · १० मिनेट ठूलो स्वरमा बोल्ने · ५ मिनेट आफ्नैबारे ३ वाक्य लेख्ने।' }} />
-      <ol className="my-3 divide-y divide-fr-line rounded-lg border border-fr-line">
-        {WEEKS.map((w) => (
-          <li key={w.w} className="flex items-center gap-3 p-3">
-            <span className="shrink-0 rounded-md bg-fr-blue px-2 py-1 text-xs font-bold text-white"><Bi en={`Week ${w.w}`} np={`हप्ता ${w.w}`} /></span>
-            <span className="min-w-0 flex-1 text-[15px]"><BT t={w.t} /></span>
-            <Link to={w.to} className="shrink-0 text-sm font-semibold text-fr-link hover:underline"><Bi en="Start ›" np="सुरु ›" /></Link>
-          </li>
-        ))}
-      </ol>
+      <H2 id="plan" t={{ en: 'What to do each day', np: 'हरेक दिन के गर्ने' }} />
+      <P t={{ en: 'The 90-day plan gives you the lesson, the listening, the speaking and the writing task of every day.', np: '९० दिने योजनाले हरेक दिनको पाठ, सुनाइ, बोलाइ र लेखाइ दिन्छ।' }} />
+      <Link to="/exam/3-months" className="btn btn-primary my-2">📅 <Bi en="Open the 90-day plan »" np="९० दिने योजना खोल्नुहोस् »" /></Link>
       <Note tone="done" label={<Bi en="You have finished A1 when…" np="A1 सकियो भन्ने कहिले…" />}>
         <BT t={{ en: 'you can introduce yourself for 1 minute without notes, ask and answer simple questions, understand prices and times, and score 80%+ on the A1 timed test.', np: 'नोटबिना १ मिनेट आफ्नो परिचय दिन, सजिला प्रश्न सोध्न र जवाफ दिन, मूल्य र समय बुझ्न, र A1 समयबद्ध परीक्षामा ८०%+ ल्याउन सक्दा।' }} />
       </Note>

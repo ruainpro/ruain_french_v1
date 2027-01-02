@@ -39,6 +39,8 @@ export interface Progress {
   mocks: MockResult[]
   /** Level topics: spaced review box 0–5 and when it is next due (ms) */
   review: Record<string, { box: number; due: number }>
+  /** 90-day exam plan: first day (YYYY-MM-DD), hours a day, and finished blocks ("12:lesson") */
+  plan?: { start: string; hours: number; ticks: string[] }
 }
 
 /** One finished section in the exam simulator. */
@@ -193,6 +195,7 @@ interface Store {
   recordSkill: (skill: string, correct: boolean) => void
   toggleSyllabus: (id: string) => void
   addMock: (r: Omit<MockResult, 'at'>) => void
+  setPlan: (change: (p: Progress['plan']) => Progress['plan']) => void
   resources: Resource[]
   addResource: (r: Omit<Resource, 'id' | 'createdAt' | 'done'>) => Resource
   updateResource: (id: string, patch: Partial<Resource>) => void
@@ -328,6 +331,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return { ...p, syllabus: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] }
     })
   }, [])
+  const setPlan = useCallback((change: (p: Progress['plan']) => Progress['plan']) => setProgress((p) => touchDay({ ...p, plan: change(p.plan) })), [])
   const addMock = useCallback((r: Omit<MockResult, 'at'>) => {
     setProgress((p) => touchDay({ ...p, mocks: [...(p.mocks ?? []), { ...r, at: Date.now() }].slice(-100) }))
   }, [])
@@ -374,7 +378,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     prefs, setPref, progress, markDone, saveScore, reviewTopic, setLast,
     notes, addNote, updateNote, deleteNote,
     words, isSaved, toggleWord, reviewWord, removeWord,
-    savePractice, markMemo, recordAnswer, toggleKnown, recordSkill, toggleSyllabus, addMock,
+    savePractice, markMemo, recordAnswer, toggleKnown, recordSkill, toggleSyllabus, addMock, setPlan,
     resources, addResource, updateResource, deleteResource,
     my, setMy,
     exportAll, importAll, resetAll,

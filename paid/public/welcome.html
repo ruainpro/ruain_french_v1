@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>French for PR: try 7 days free</title>
+    <meta name="description" content="Learn French for Canada in English and Nepali. 7 days free, then CA$30 a month or CA$300 a year." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/welcome.css" />
+  </head>
+  <body>
+    <header class="top"><span class="logo">FR</span><b>French for PR</b><span class="grow"></span><span id="who"></span><button id="logout" class="link" hidden>Sign out</button></header>
+    <main>
+      <p id="testmode" class="notice" hidden>🧪 Test mode: no real money is taken. · परीक्षण मोड: साँचो पैसा काटिँदैन।</p>
+      <section id="hero" class="hero">
+        <h1>Learn French for life in Canada</h1>
+        <p class="np">क्यानडामा बस्नका लागि फ्रेन्च सिक्नुहोस्</p>
+        <p>From the first sound to TEF and TCF practice, explained in English and Nepali.</p>
+      </section>
+
+      <p id="message" class="notice" role="status" hidden></p>
+
+      <section id="account" class="card" hidden>
+        <h2 id="state"></h2>
+        <p id="stateNp" class="np"></p>
+        <div class="row">
+          <a id="enter" class="btn" href="/" hidden>Open the course · कोर्स खोल्नुहोस् ❯</a>
+          <button id="manage" class="btn second" hidden>Manage or cancel · मिलाउने वा रद्द गर्ने</button>
+        </div>
+      </section>
+
+      <section id="signin" class="card center" hidden>
+        <h2 id="signTitle">Start with your Google account</h2>
+        <p id="signNp" class="np">आफ्नो Google खाताले सुरु गर्नुहोस्</p>
+        <div id="google"></div>
+        <p class="small">We only receive your name and email. · हामीले नाम र इमेल मात्र पाउँछौँ।</p>
+      </section>
+
+      <section id="plans" class="plans" aria-label="Plans">
+        <article class="card plan">
+          <h2>Monthly <span class="np">मासिक</span></h2>
+          <p class="price">CA$30 <small>/ month</small></p>
+          <p class="due" data-trial>Today: CA$0. First payment after 7 days.<span class="np">आज: CA$0। ७ दिनपछि पहिलो भुक्तानी।</span></p>
+          <button class="btn" data-plan="month" disabled><span data-label>Start 7 days free</span></button>
+        </article>
+        <article class="card plan best">
+          <span class="tag">Save CA$60 · CA$60 बचत</span>
+          <h2>Yearly <span class="np">वार्षिक</span></h2>
+          <p class="price">CA$300 <small>/ year</small></p>
+          <p class="due" data-trial>Today: CA$0. One payment of CA$300 after 7 days.<span class="np">आज: CA$0। ७ दिनपछि एकै पटक CA$300।</span></p>
+          <button class="btn" data-plan="year" disabled><span data-label>Start 7 days free</span></button>
+        </article>
+      </section>
+      <p id="renews" class="small center">The plan renews by itself until you cancel. Cancel during the 7 days and you pay nothing. By starting, you accept the <a href="/terms">terms</a>.<span class="np">रद्द नगरेसम्म योजना आफैँ नवीकरण हुन्छ। ७ दिनभित्र रद्द गरे केही तिर्नुपर्दैन।</span></p>
+
+      <section class="card">
+        <h2>What you get <span class="np">के पाइन्छ</span></h2>
+        <ul>
+          <li>🎯 63 lessons for levels A0, A1 and A2, each with practice and a quiz<span class="np">A0, A1 र A2 का ६३ पाठ, अभ्यास र क्विजसहित</span></li>
+          <li>🔤 525 words with pictures, examples, patterns and daily review<span class="np">चित्र, उदाहरण, बनावट र दैनिक दोहोर्‍याइसहित ५२५ शब्द</span></li>
+          <li>📖 30 short texts to read, from street signs to news, with questions<span class="np">सडकका सूचनादेखि समाचारसम्म ३० छोटा पाठ, प्रश्नसहित</span></li>
+          <li>🔊 French words written in Nepali and English sounds, with a button to hear them<span class="np">फ्रेन्च शब्दको नेपाली र अंग्रेजी उच्चारण, सुन्ने बटनसहित</span></li>
+          <li>🍁 TEF and TCF guides and practice<span class="np">TEF र TCF मार्गदर्शन र अभ्यास</span></li>
+          <li>🖨️ Posters to print<span class="np">छाप्न मिल्ने पोस्टर</span></li>
+        </ul>
+        <h3>Good to know before you pay <span class="np">तिर्नुअघि जान्नुहोस्</span></h3>
+        <ul>
+          <li>B1 and B2 lessons are not ready yet. The site cannot promise an exam result.<span class="np">B1 र B2 का पाठ अझै तयार छैनन्। साइटले परीक्षाको नतिजा ग्यारेन्टी गर्दैन।</span></li>
+          <li>The lessons were made with the help of AI and have not been checked by a French teacher.<span class="np">पाठ AI को मद्दतले बनाइएका हुन्, र फ्रेन्च शिक्षकले जाँचेका छैनन्।</span></li>
+          <li>Your progress is saved on the device you use.<span class="np">प्रगति तपाईंले चलाएको यन्त्रमै सुरक्षित हुन्छ।</span></li>
+        </ul>
+      </section>
+      <footer class="small center">Created by Rupesh Chaulagain · <a href="mailto:rupeshchaulagaincan@gmail.com">rupeshchaulagaincan@gmail.com</a> · <a href="/terms">Terms and privacy</a></footer>
+    </main>
+    <script src="/welcome.js" type="module"></script>
+  </body>
+</html>

@@ -35,7 +35,7 @@ const lesson: Lesson = {
       rows: [
         { fr: 'table · dîner', en: 't and d are soft, tongue on the teeth (not English "t")', np: 'त र द: जिब्रो दाँतमा (अंग्रेजी "ट" होइन)', note: 'French t = त, d = द. Never ट / ड. Your Nepali t is already perfect.', noteNp: 'फ्रेन्च t = त, d = द। ट / ड कहिल्यै होइन। तपाईंको नेपाली त पहिल्यै सही छ।' },
         { fr: 'papa · café', en: 'p and k have NO puff of air', np: 'p र k मा हावाको फुकाइ हुँदैन', note: 'French p = प (not फ), k = क (not ख). Hold a paper in front of your mouth: it must not move.', noteNp: 'फ्रेन्च p = प (फ होइन), k = क (ख होइन)। मुखअगाडि कागज राख्नुहोस्: हल्लिनु हुँदैन।' },
-        { fr: 'bon · pain · enfant', en: 'nasal vowels', np: 'नाके स्वर', note: 'Your चन्द्रबिन्दु (◌ँ) is a nasal vowel: bon ≈ बोँ, pain ≈ पाँ. Just do NOT add an "n" at the end.', noteNp: 'तपाईंको चन्द्रबिन्दु (◌ँ) नै नाके स्वर हो: bon ≈ बोँ, pain ≈ पाँ। अन्त्यमा "न" नथप्नुहोस्।' },
+        { fr: 'bon · pain · enfant', en: 'nasal vowels', np: 'नाके स्वर', note: 'Your चन्द्रबिन्दु (◌ँ) is a nasal vowel: bon ≈ बोँ, pain ≈ पेँ. Just do NOT add an "n" at the end.', noteNp: 'तपाईंको चन्द्रबिन्दु (◌ँ) नै नाके स्वर हो: bon ≈ बोँ, pain ≈ पेँ। अन्त्यमा "न" नथप्नुहोस्।' },
         { fr: 'la montagne', en: 'gn = ny', np: 'gn = ञ / न्य', note: 'montagne ≈ मोँताञ। Nepali has this sound; English does not.', noteNp: 'montagne ≈ मोँताञ। यो आवाज नेपालीमा छ; अंग्रेजीमा छैन।' },
         { fr: 'il · elle · lit', en: 'clear l (tongue tip up)', np: 'स्पष्ट ल', note: 'Always a light ल, never the dark English "ll" in "ball".', noteNp: 'सधैं हल्का ल, अंग्रेजी "ball" को भारी "ll" होइन।' },
       ],
@@ -125,8 +125,8 @@ const lesson: Lesson = {
       introNp: 'तीन फरक शब्द, नाके स्वर मात्र फरक। धेरै पटक सुन्नुहोस्, अनि प्रयास गर्नुहोस्।',
       simple: {
         emoji: '👃',
-        en: 'on = round lips, deep (बोँ). an / en = open mouth, like आँ. in / ain = smile, flatter (like ऐँ). Never close the mouth on an "n".',
-        np: 'on = ओठ गोलो, गहिरो (बोँ)। an / en = मुख खुला, आँ जस्तै। in / ain = मुस्कान, च्याप्टो (ऐँ जस्तै)। अन्त्यमा "न" मा मुख बन्द नगर्नुहोस्।',
+        en: 'on = round lips, deep (बोँ). an / en = open mouth, like आँ. in / ain = smile, flatter (like एँ). Never close the mouth on an "n".',
+        np: 'on = ओठ गोलो, गहिरो (बोँ)। an / en = मुख खुला, आँ जस्तै। in / ain = मुस्कान, च्याप्टो (एँ जस्तै)। अन्त्यमा "न" मा मुख बन्द नगर्नुहोस्।',
       },
       items: [
         { fr: 'vent · vont · vin', say: 'von · vohn · van', en: 'wind · (they) go · wine', np: 'हावा · (उनीहरू) जान्छन् · वाइन' },

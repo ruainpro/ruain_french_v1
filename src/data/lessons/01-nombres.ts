@@ -36,7 +36,7 @@ const lesson: Lesson = {
         { num: 2, fr: 'deux', say: 'duh (lips rounded)', dev: 'दू', en: 'two', np: 'दुई', memo: '"duh": two is easy, duh!', memoNp: "'दू': नेपाली 'दुई' को सुरुवात जस्तै।" },
         { num: 3, fr: 'trois', say: 'trwah', dev: 'त्र्वा', en: 'three', np: 'तीन', memo: 'A trio is three people.', memoNp: 'trio (तीन जनाको समूह) सम्झनुहोस्।' },
         { num: 4, fr: 'quatre', say: 'katr', dev: 'कात्र', en: 'four', np: 'चार', memo: 'A quarter: 4 quarters make a whole.', memoNp: 'क्वार्टर (quarter) = चार भागमध्ये एक।' },
-        { num: 5, fr: 'cinq', say: 'sank', dev: 'सँक', en: 'five', np: 'पाँच', memo: '"sank": five fingers sank into the water.', memoNp: "पाँच औंला पानीमा डुबे (sank): 'सँक'।" },
+        { num: 5, fr: 'cinq', say: 'sank', dev: 'सेँक', en: 'five', np: 'पाँच', memo: '"sank": five fingers sank into the water.', memoNp: "पाँच औंला पानीमा डुबे (sank): 'सेँक'।" },
         { num: 6, fr: 'six', say: 'sees', dev: 'सिस', en: 'six', np: 'छ', memo: 'Written like English "six", but say "sees".', memoNp: "अंग्रेजी six जस्तै लेखिन्छ, तर 'सिस' भनिन्छ।" },
         { num: 7, fr: 'sept', say: 'set (p is silent)', dev: 'सेत', en: 'seven', np: 'सात', memo: 'September was the 7th month of the old Roman calendar.', memoNp: 'September पुरानो रोमन पात्रोमा ७औं महिना थियो।' },
         { num: 8, fr: 'huit', say: 'weet', dev: 'उइत', en: 'eight', np: 'आठ', memo: 'The h is silent: "weet". Eat eight sweets!', memoNp: "h बोलिँदैन: 'उइत'।" },

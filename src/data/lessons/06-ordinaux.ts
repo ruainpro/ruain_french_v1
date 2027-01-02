@@ -35,7 +35,7 @@ const lesson: Lesson = {
         { num: 2, big: '2e', fr: 'deuxième', say: 'duh-zyem', dev: 'दुज्येम', en: 'second', np: 'दोस्रो', memo: 'deux + ième (x sounds like z).', memoNp: 'deux + ième (x को आवाज z)।' },
         { num: 3, big: '3e', fr: 'troisième', say: 'trwa-zyem', dev: 'त्र्वाज्येम', en: 'third', np: 'तेस्रो', memo: 'trois + ième.', memoNp: 'trois + ième।' },
         { num: 4, big: '4e', fr: 'quatrième', say: 'ka-tree-yem', dev: 'कात्रियेम', en: 'fourth', np: 'चौथो', memo: 'quatre loses its final e.', memoNp: 'quatre को अन्तिम e हट्छ।' },
-        { num: 5, big: '5e', fr: 'cinquième', say: 'san-kyem', dev: 'सँक्येम', en: 'fifth', np: 'पाँचौं', memo: 'cinq + u + ième (cinquième).', memoNp: 'cinq + u + ième।' },
+        { num: 5, big: '5e', fr: 'cinquième', say: 'san-kyem', dev: 'सेँक्येम', en: 'fifth', np: 'पाँचौं', memo: 'cinq + u + ième (cinquième).', memoNp: 'cinq + u + ième।' },
         { num: 6, big: '6e', fr: 'sixième', say: 'see-zyem', en: 'sixth', np: 'छैटौं', memo: 'six + ième (x sounds like z).', memoNp: 'six + ième।' },
         { num: 7, big: '7e', fr: 'septième', say: 'set-yem', en: 'seventh', np: 'सातौं', memo: 'sept + ième (p still silent).', memoNp: 'sept + ième (p बोलिँदैन)।' },
         { num: 8, big: '8e', fr: 'huitième', say: 'wee-tyem', en: 'eighth', np: 'आठौं', memo: 'huit + ième.', memoNp: 'huit + ième।' },

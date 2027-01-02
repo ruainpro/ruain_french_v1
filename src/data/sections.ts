@@ -1,9 +1,10 @@
 // Site map in W3Schools-style: 5 subjects in the top bar, each with an ordered chapter list in the sidebar.
 // The order here IS the learning order: "Next ❯" on every page follows this list.
+import { PAID } from '../lib/paid'
 import { course } from './course'
 import { getLesson } from './lessons'
 import { LEVELS, topicsOf } from './levels'
-import { vocabLists } from './vocab'
+import { VOCAB_GROUPS } from './vocab'
 import { LINK_TOPICS } from './tutorialLinks'
 import { UNITS, unitPages } from './units'
 
@@ -22,7 +23,7 @@ export interface ChapterGroup {
   chapters: Chapter[]
 }
 export interface Section {
-  id: 'levels' | 'my' | 'exam' | 'french' | 'tools'
+  id: 'levels' | 'my' | 'vocab' | 'exam' | 'french' | 'tools'
   icon: string
   en: string
   np: string
@@ -37,11 +38,11 @@ export interface Section {
 const levelsSection: Section = {
   id: 'levels', icon: '🎯', en: 'Learn by level', np: 'स्तरअनुसार सिक्ने', home: '/levels', match: ['/levels'],
   groups: [
-    { en: 'By level', np: 'स्तरअनुसार', chapters: [{ path: '/levels', en: 'Start here: path and advice', np: 'यहाँबाट सुरु: बाटो र सल्लाह' }, { path: '/levels/review', en: '🔁 Review today', np: '🔁 आजको दोहोर्याइ', aside: true }, { path: '/levels/book', en: '📕 My book (PDF)', np: '📕 मेरो किताब (PDF)', aside: true }] },
+    { en: 'By level', np: 'स्तरअनुसार', chapters: [{ path: '/levels', en: 'Start here: path and advice', np: 'यहाँबाट सुरु: बाटो र सल्लाह' }, { path: '/levels/review', en: '🔁 Review today', np: '🔁 आजको दोहोर्याइ', aside: true }, ...(PAID ? [] : [{ path: '/levels/book', en: '📕 My book (PDF)', np: '📕 मेरो किताब (PDF)', aside: true }])] },
     ...LEVELS.filter((l) => l.groups.length).flatMap((l): ChapterGroup[] => {
       const topics = topicsOf(l)
       return [
-        { en: `${l.code} · Start`, np: `${l.code} · सुरु`, chapters: [{ path: `/levels/${l.id}`, en: `${l.code} home and progress`, np: `${l.code} गृहपृष्ठ र प्रगति` }] },
+        { en: `${l.code} · Start`, np: `${l.code} · सुरु`, chapters: [{ path: `/levels/${l.id}`, en: `${l.code}: what to cover`, np: `${l.code}: के सिक्ने` }] },
         ...l.groups.map((g) => ({
           en: `${l.code} · ${g.en}`, np: `${l.code} · ${g.np}`,
           chapters: g.topics.map((x) => ({ path: `/levels/${l.id}/${x.id}`, en: `${topics.indexOf(x) + 1}. ${x.en}`, np: `${topics.indexOf(x) + 1}. ${x.np}` })),
@@ -49,13 +50,14 @@ const levelsSection: Section = {
         {
           en: `${l.code} · Review`, np: `${l.code} · दोहोर्याउने`,
           chapters: [
+            { path: `/levels/${l.id}/reading`, en: '📖 Easy reading', np: '📖 सजिलो पढाइ' },
             { path: `/levels/${l.id}/pictures`, en: 'Memory pictures', np: 'सम्झने चित्र' },
             { path: `/levels/${l.id}/test`, en: `${l.code} final test`, np: `${l.code} अन्तिम परीक्षा` },
           ],
         },
       ]
     }),
-    { en: 'Next levels', np: 'अर्का स्तर', chapters: LEVELS.filter((l) => !l.groups.length).map((l) => ({ path: `/levels/${l.id}`, en: `${l.code} plan`, np: `${l.code} योजना` })) },
+    { en: 'Next levels', np: 'अर्का स्तर', chapters: LEVELS.filter((l) => !l.groups.length).flatMap((l) => [{ path: `/levels/${l.id}`, en: `${l.code}: what to cover`, np: `${l.code}: के सिक्ने` }, { path: `/levels/${l.id}/reading`, en: `${l.code}: 📖 easy reading`, np: `${l.code}: 📖 सजिलो पढाइ` }]) },
   ],
 }
 
@@ -63,7 +65,7 @@ const levelsSection: Section = {
 const mySection: Section = {
   id: 'my', icon: '📒', en: 'My learning', np: 'मेरो सिकाइ', home: '/my', match: ['/my'],
   groups: [
-    { en: 'Start', np: 'सुरु', chapters: [{ path: '/my', en: '🏠 Home', np: '🏠 गृहपृष्ठ' }] },
+    { en: 'Start', np: 'सुरु', chapters: [{ path: '/my', en: '🏠 Home', np: '🏠 गृहपृष्ठ' }, { path: '/my/combinations', en: '🧩 All combinations', np: '🧩 सबै जोडी' }, { path: '/my/build', en: '🏗️ How it is formed', np: '🏗️ कसरी बन्छ' }, { path: '/my/gallery', en: '🖼️ Pictures and PDFs', np: '🖼️ चित्र र PDF' }] },
     ...UNITS.map((u) => ({ en: `Unit ${u.id} · ${u.en}`, np: `एकाइ ${u.id} · ${u.np}`, chapters: unitPages(u) })),
     { en: 'My notebook by skill', np: 'सीपअनुसार मेरो कापी', chapters: LINK_TOPICS.map((x) => ({ path: `/my/${x.id}`, en: `${x.icon} ${x.en}`, np: `${x.icon} ${x.np}` })) },
   ],
@@ -106,7 +108,7 @@ const examSection: Section = {
     {
       en: 'Get ready', np: 'तयार हुनुहोस्',
       chapters: [
-        { path: '/exam/3-months', en: '3-month study plan', np: '३ महिनाको अध्ययन योजना' },
+        { path: '/exam/3-months', en: 'My 90-day plan', np: 'मेरो ९० दिने योजना' },
         { path: '/exam/tips', en: 'Pro tips & tricks', np: 'प्रो सुझाव र तरिका' },
         { path: '/exam/phrases', en: 'Exam phrase bank', np: 'परीक्षाका वाक्यांश' },
         { path: '/exam/test-day', en: 'Test day checklist', np: 'परीक्षा दिनको सूची' },
@@ -124,8 +126,24 @@ export const extraLessons: ChapterGroup[] = course
   }))
   .filter((g) => g.chapters.length)
 
+const vocabSection: Section = {
+  id: 'vocab', icon: '🔤', en: 'Vocabulary', np: 'शब्द', home: '/vocabulary', match: ['/vocabulary', '/words'],
+  groups: [
+    {
+      en: 'Every day', np: 'हरेक दिन',
+      chapters: [
+        { path: '/vocabulary', en: 'All themes', np: 'सबै विषय' },
+        { path: '/vocabulary/today', en: "☀️ Today's words", np: '☀️ आजका शब्द' },
+        { path: '/words', en: '⭐ My words', np: '⭐ मेरा शब्द' },
+        { path: '/words?tab=dictionary', en: '📕 Dictionary', np: '📕 शब्दकोश' },
+      ],
+    },
+    ...VOCAB_GROUPS.map((g) => ({ en: `${g.icon} ${g.en}`, np: `${g.icon} ${g.np}`, chapters: g.lists.map((l) => ({ path: `/vocabulary/${l.id}`, en: `${l.emoji} ${l.en}`, np: `${l.emoji} ${l.np}` })) })),
+  ],
+}
+
 const frenchSection: Section = {
-  id: 'french', icon: '📘', en: 'Extra lessons', np: 'थप पाठ', home: '/learn', quiet: true, match: ['/learn', '/lesson', '/lists'],
+  id: 'french', icon: '📘', en: 'Extra lessons', np: 'थप पाठ', home: '/learn', quiet: true, match: ['/learn', '/lesson'],
   groups: [
     {
       en: 'Guides', np: 'मार्गदर्शन',
@@ -137,18 +155,11 @@ const frenchSection: Section = {
     },
     // Only lessons that are written. The full 32-unit plan stays at /learn/units, outside the menu.
     ...extraLessons,
-    {
-      en: 'Vocabulary bank', np: 'शब्द भण्डार',
-      chapters: [
-        { path: '/lists', en: 'Vocabulary Home', np: 'शब्द भण्डार गृहपृष्ठ' },
-        ...vocabLists.map((l) => ({ path: `/lists/${l.id}`, en: `${l.emoji} ${l.en}`, np: `${l.emoji} ${l.np}` })),
-      ],
-    },
   ],
 }
 
 const toolsSection: Section = {
-  id: 'tools', icon: '🧰', en: 'Practice', np: 'अभ्यास', home: '/tools', match: ['/tools', '/practice', '/words', '/notes'],
+  id: 'tools', icon: '🧰', en: 'Practice', np: 'अभ्यास', home: '/tools', match: ['/tools', '/practice', '/notes'],
   groups: [
     {
       en: 'Start here', np: 'यहाँबाट सुरु',
@@ -169,13 +180,6 @@ const toolsSection: Section = {
       ],
     },
     {
-      en: 'Words', np: 'शब्द',
-      chapters: [
-        { path: '/words', en: 'My words (review)', np: 'मेरा शब्द (दोहोर्याउने)' },
-        { path: '/words?tab=dictionary', en: 'Dictionary', np: 'शब्दकोश' },
-      ],
-    },
-    {
       en: 'Notes', np: 'नोट',
       chapters: [{ path: '/notes', en: 'Notes & links', np: 'नोट र लिङ्क' }],
     },
@@ -183,13 +187,12 @@ const toolsSection: Section = {
       en: 'Extra reading', np: 'थप पढ्ने',
       chapters: [
         { path: '/learn', en: 'Extra lessons', np: 'थप पाठ', aside: true },
-        { path: '/lists', en: 'Vocabulary bank', np: 'शब्द भण्डार', aside: true },
       ],
     },
   ],
 }
 
-export const sections: Section[] = [levelsSection, mySection, examSection, frenchSection, toolsSection]
+export const sections: Section[] = [levelsSection, mySection, vocabSection, examSection, frenchSection, toolsSection]
 
 export const sectionFor = (pathname: string) => sections.find((s) => s.match.some((m) => pathname === m || pathname.startsWith(`${m}/`)))
 

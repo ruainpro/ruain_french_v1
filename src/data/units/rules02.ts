@@ -49,11 +49,11 @@ vous parlez | you speak: ए | तपाईं बोल्नुहुन्छ
 la mer | the sea: r is spoken | समुद्र: r बोलिन्छ
 ? Where is the r silent? | r कहाँ मौन छ? | premier | mer | hier`),
       r('say', 'ent', `-ent after ils, elles is silent | ils, elles पछिको -ent मौन
-ils parlent sounds like il parle. In words that are not verbs, -ent says ओँ. | ils parlent = il parle जस्तै। क्रिया नभएको शब्दमा -ent = ओँ।
-Can you put ils or elles in front? Yes: silent. No: ओँ. | अगाडि ils वा elles राख्न मिल्छ? मिले मौन। नमिले ओँ।
+ils parlent sounds like il parle. In words that are not verbs, -ent says आँ. | ils parlent = il parle जस्तै। क्रिया नभएको शब्दमा -ent = आँ।
+Can you put ils or elles in front? Yes: silent. No: आँ. | अगाडि ils वा elles राख्न मिल्छ? मिले मौन। नमिले आँ।
 ils parlent | they speak | उनीहरू बोल्छन्
 elles mangent | they eat | उनीहरू खान्छन्
-vraiment | really: ओँ | साँच्चै: ओँ
+vraiment | really: आँ | साँच्चै: आँ
 ? Where is -ent silent? | -ent कहाँ मौन छ? | ils dansent | souvent | un moment`),
       r('say', 'h', `h is never spoken | h कहिल्यै बोलिँदैन
 Start with the vowel: hôtel is ओतेल. In th, say only त. | स्वरबाट सुरु: hôtel = ओतेल। th मा त मात्र।
@@ -210,7 +210,7 @@ The linking sound is never written: you hear « lé zami », you write les amis.
 A new word seems to start with z or n? Take the sound away. Is it a word you know? | नयाँ शब्द z वा n बाट सुरु भएजस्तो छ? त्यो आवाज हटाउनुहोस्। चिनेको शब्द हो?
 les amis | not: les zamis | les zamis होइन
 un hôtel | not: un notel | un notel होइन
-? You hear « dé zoranj ». You write… | « दे जोरोँज » सुनियो। लेख्ने… | des oranges | des zoranges | dé oranges`),
+? You hear « dé zoranj ». You write… | « दे जोराँज » सुनियो। लेख्ने… | des oranges | des zoranges | dé oranges`),
     ],
   },
 ]

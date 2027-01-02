@@ -11,7 +11,7 @@ export interface SyllabusItem extends Text {
   id: string
   /** Short French example (always explained by en / np) */
   fr?: string
-  /** Lesson id in this app, or a word-list path like "/lists/animaux" */
+  /** Lesson id in this app, or a word-list path like "/vocabulary/animaux" */
   lesson?: string
   link?: string
 }
@@ -75,7 +75,7 @@ export const stages: Stage[] = [
       { id: 'a1-v6', en: 'Food, shopping and the café', np: 'खाना, किनमेल र क्याफे' },
       { id: 'a1-v7', en: 'Home, rooms and furniture', np: 'घर, कोठा र फर्निचर' },
       { id: 'a1-v8', en: 'City, directions and transport', np: 'सहर, बाटो र यातायात' },
-      { id: 'a1-v9', en: 'Animals, colours, clothes, weather', np: 'जनावर, रङ, लुगा, मौसम', link: '/lists/animaux' },
+      { id: 'a1-v9', en: 'Animals, colours, clothes, weather', np: 'जनावर, रङ, लुगा, मौसम', link: '/vocabulary/animaux' },
     ],
     skills: {
       listening: { en: 'Short, slow dialogues and announcements. Focus on numbers, times and prices.', np: 'छोटा, बिस्तारै बोलिएका संवाद र सूचना। संख्या, समय र मूल्यमा ध्यान।' },

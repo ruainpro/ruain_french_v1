@@ -1,6 +1,7 @@
 // "My course" units (My learning › My course): the learner's own syllabus, one unit = several short lessons with animations.
 import type { QuizQuestion } from '../../types'
 import type { Video } from '../levels/videos'
+import type { NoseId } from './noseKit'
 import type { Row, Text } from '../levels/types'
 
 /** One picture of an animation. In `parts`: hot = the letter being taught, gone = a letter that flies away */
@@ -28,7 +29,7 @@ export interface UnitLesson {
   wrong: { no: string; yes: string; why: Text }[]
   quiz: QuizQuestion[]
   /** Extra interactive part of this lesson */
-  tool?: 'board' | 'spell' | 'silent' | 'elision' | 'liaison'
+  tool?: 'board' | 'spell' | 'silent' | 'elision' | 'liaison' | `nose-${NoseId}`
 }
 export interface Unit {
   id: string

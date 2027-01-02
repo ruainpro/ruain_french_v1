@@ -56,7 +56,7 @@ sans + argent | san·s‿ar·gen(t) | without money | पैसाविना
 très + important | trè·s‿im·por·tan(t) | very important | धेरै महत्त्वपूर्ण`),
   ]),
   sign('t', 'T', t('t and d say t', 't र d = t'), [
-    p('t', 'go', 't-adj', t('petit, grand + noun', 'petit, grand + नाम'), t('An adjective before its noun links. Surprise: d says t. grand‿hôtel = ग्रोँ तोतेल.', 'नामअघिको विशेषण जोडिन्छ। अचम्म: d ले t भन्छ। grand‿hôtel = ग्रोँ तोतेल।'), `
+    p('t', 'go', 't-adj', t('petit, grand + noun', 'petit, grand + नाम'), t('An adjective before its noun links. Surprise: d says t. grand‿hôtel = ग्राँ तोतेल.', 'नामअघिको विशेषण जोडिन्छ। अचम्म: d ले t भन्छ। grand‿hôtel = ग्राँ तोतेल।'), `
 un petit + enfant | un pe·ti·t‿en·fan(t) | a small child | एउटा सानो बच्चा
 un petit + appartement | un pe·ti·t‿a·ppar·te·men(t) | a small apartment | एउटा सानो अपार्टमेन्ट
 un grand + hôtel | un gran·d‿(h)ô·tel | a big hotel | एउटा ठूलो होटल
@@ -90,7 +90,7 @@ un bon + ami | un bo·n‿a·mi | a good friend | राम्रो साथ�
 un bon + hôtel | un bo·n‿(h)ô·tel | a good hotel | राम्रो होटल`),
   ]),
   sign('v', 'V', t('f says v', 'f = v'), [
-    p('v', 'go', 'v', t('neuf + ans, heures', 'neuf + ans, heures'), t('Only for age and time. Everywhere else neuf keeps its f: neuf enfants = नुफ ओँफोँ.', 'उमेर र समयमा मात्र। अरू ठाउँमा neuf को f रहन्छ: neuf enfants = नुफ ओँफोँ।'), `
+    p('v', 'go', 'v', t('neuf + ans, heures', 'neuf + ans, heures'), t('Only for age and time. Everywhere else neuf keeps its f: neuf enfants = नुफ आँफाँ.', 'उमेर र समयमा मात्र। अरू ठाउँमा neuf को f रहन्छ: neuf enfants = नुफ आँफाँ।'), `
 neuf + ans | neu·f‿an(s) | nine years | नौ वर्ष
 neuf + heures | neu·f‿(h)eur(es) | nine o'clock | नौ बजे`),
   ]),
@@ -156,7 +156,7 @@ Ils‿ont deux‿appartements. | They have two apartments. | उनीहरू�
 Mon‿ami a neuf‿ans. | My friend is nine. | मेरो साथी नौ वर्षको छ। | ami ends in a vowel, so nothing can wake up before a. | ami स्वरमा सकिन्छ, त्यसैले a अघि ब्युँझिने अक्षर छैन।
 Les haricots sont très‿épicés. | The beans are very spicy. | सिमी धेरै पिरो छ। | haricots has a special h: no link after les. | haricots मा विशेष h: les पछि जोड छैन।
 On‿habite chez‿eux. | We live at their place. | हामी उनीहरूको घरमा बस्छौँ। | on + verb, chez + word. | on + क्रिया, chez + शब्द।
-Je viens dans‿un‿an. | I am coming in a year. | म एक वर्षमा आउँछु। | Two links in a row: दोँ जँ नोँ. | लगातार दुई जोड: दोँ जँ नोँ।
+Je viens dans‿un‿an. | I am coming in a year. | म एक वर्षमा आउँछु। | Two links in a row: दाँ जँ नाँ. | लगातार दुई जोड: दाँ जँ नाँ।
 Mes‿enfants parlent français et anglais. | My children speak French and English. | मेरा बच्चा फ्रेन्च र अंग्रेजी बोल्छन्। | Never link after et. | et पछि कहिल्यै नजोड्नुहोस्।
 C'est pour les‿enfants et les‿amis. | It is for the children and the friends. | यो बच्चा र साथीहरूका लागि हो। | les + noun links. et never does. | les + नाम जोडिन्छ। et कहिल्यै जोडिँदैन।
 Elles‿ont trois‿examens. | They have three exams. | उनीहरूका तीन परीक्षा छन्। | Person + verb, number + noun. | व्यक्ति + क्रिया, अंक + नाम।
@@ -186,14 +186,14 @@ export const LIAISON_QUIZ = [
 « ils ont » means… | « ils ont » को अर्थ… | they have | they are | they go | z = have (ils‿ont). s = are (ils sont). | ज = छ (ils‿ont)। स = हुन् (ils sont)।`),
   ...Q('when', `Which phrase has a link? | कुनमा जोड छ? | les enfants | les livres | les tables | enfants starts with a vowel. livres and tables do not. | enfants स्वरबाट सुरु हुन्छ। livres र tables होइनन्।
 After « et » (and) you… | « et » (र) पछि… | never link | always link | choose | The t of et never wakes up. | et को t कहिल्यै ब्युँझिँदैन।`),
-  ...Q('t', `In « un grand hôtel », the d sounds like… | « un grand hôtel » मा d को आवाज… | t | d | silent | When d links, it says t: ग्रोँ तोतेल. | जोडिँदा d ले t भन्छ: ग्रोँ तोतेल।`),
+  ...Q('t', `In « un grand hôtel », the d sounds like… | « un grand hôtel » मा d को आवाज… | t | d | silent | When d links, it says t: ग्राँ तोतेल. | जोडिँदा d ले t भन्छ: ग्राँ तोतेल।`),
   ...Q('other', `How do you say « un ami »? | « un ami » कसरी भन्ने? | अँ नामी | अँ आमी | युन आमी | Nose sound first, then n starts the next word. | पहिले नाके आवाज, अनि n ले अर्को शब्द सुरु गर्छ।
 In « neuf heures », the f sounds like… | « neuf heures » मा f को आवाज… | v | f | silent | f says v before ans and heures. | ans र heures अघि f ले v भन्छ।`),
   ...Q('when', `Which phrase has NO link? | कुनमा जोड हुँदैन? | les héros | les hommes | les hôtels | héros has a special h. With a link it would sound like « les zéros ». | héros मा विशेष h छ। जोडे « les zéros » सुनिन्थ्यो।
 « je suis étudiant »: is the link required? | « je suis étudiant »: जोड्नै पर्छ? | no, you choose | yes, always | it is forbidden | After suis, est and sont, both ways are correct. | suis, est, sont पछि दुवै सही।`),
   ...Q('z', `In « deux ans », the x sounds like… | « deux ans » मा x को आवाज… | z | ks | silent | s, x and z all say z when they link. | जोडिँदा s, x, z सबैले z भन्छन्।`),
-  ...Q('t', `In « vingt ans », which sound starts the second word? | « vingt ans » मा दोस्रो शब्द कुन आवाजबाट सुरु हुन्छ? | t | g | no sound | vingt‿ans = भाँ तोँ. | vingt‿ans = भाँ तोँ।
-« Comment allez-vous ? » How do you say it? | « Comment allez-vous ? » कसरी भन्ने? | कोमोँ ताले भू | कोमोँ आले भू | कोमोँत साले भू | A fixed phrase: the t always links. | तयारी वाक्यांश: t सधैँ जोडिन्छ।`),
+  ...Q('t', `In « vingt ans », which sound starts the second word? | « vingt ans » मा दोस्रो शब्द कुन आवाजबाट सुरु हुन्छ? | t | g | no sound | vingt‿ans = भेँ ताँ. | vingt‿ans = भेँ ताँ।
+« Comment allez-vous ? » How do you say it? | « Comment allez-vous ? » कसरी भन्ने? | कोमाँ ताले भू | कोमाँ आले भू | कोमाँत साले भू | A fixed phrase: the t always links. | तयारी वाक्यांश: t सधैँ जोडिन्छ।`),
   ...Q('other', `In « avec elle », what happens? | « avec elle » मा के हुन्छ? | the k slides over | a z appears | nothing links | The c is always spoken. It moves: आभे केल. | c सधैँ बोलिन्छ। सर्छ मात्र: आभे केल।
 In « le premier étage », you hear… | « le premier étage » मा सुनिन्छ… | an r before étage | a z before étage | no link | The silent r of premier wakes up. | premier को मौन r ब्युँझिन्छ।`),
   ...Q('when', `« un restaurant italien »: do you link? | « un restaurant italien »: जोड्ने? | no, never | yes, with t | you choose | Never after a singular noun. | एकवचन नामपछि कहिल्यै हुँदैन।

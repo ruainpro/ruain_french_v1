@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { FINDER, RULES, type Rule, type RuleGroup } from '../data/units/rules01'
 import { RULES02 } from '../data/units/rules02'
+import { RULES04 } from '../data/units/rules04'
 import { Bi } from '../lib/i18n'
 import { speak } from '../lib/speech'
 import { useStore } from '../lib/store'
@@ -11,7 +12,7 @@ import { SoundText } from './Sound'
 
 const shuffle = <X,>(a: X[]) => a.map((v) => [Math.random(), v] as const).sort((p, q) => p[0] - q[0]).map((v) => v[1])
 /** Rules of each unit, by unit id */
-const BY_UNIT: Record<string, RuleGroup[]> = { '0.1': RULES, '0.2': RULES02 }
+const BY_UNIT: Record<string, RuleGroup[]> = { '0.1': RULES, '0.2': RULES02, '0.4': RULES04 }
 const rulesOf = (unit: string) => (BY_UNIT[unit] ?? []).flatMap((g) => g.rules)
 
 export function AccentFinder() {

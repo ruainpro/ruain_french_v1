@@ -1,16 +1,19 @@
 // Practice made from the learner's own lines in a section: flashcards, choose the meaning, listen and type.
 import { useMemo, useState, type FormEvent } from 'react'
 import { Bi } from '../lib/i18n'
+import type { Row } from '../data/levels/types'
 import type { Line } from '../lib/my'
 import { speak } from '../lib/speech'
 import { BT } from './Doc'
 import { compareWords } from './TypeCheck'
 import { SoundText } from './Sound'
+import WritePractice from './WritePractice'
 
 const MODES = [
   { id: 'cards', icon: '🃏', en: 'Flashcards', np: 'फ्ल्यासकार्ड' },
   { id: 'choose', icon: '✅', en: 'Choose the meaning', np: 'अर्थ छान्ने' },
   { id: 'type', icon: '⌨️', en: 'Listen and type', np: 'सुनेर लेख्ने' },
+  { id: 'write', icon: '✍️', en: 'Write, and add my own', np: 'लेख्ने, आफ्ना थप्ने' },
 ] as const
 type Mode = (typeof MODES)[number]['id']
 const ROUND = 10
@@ -99,7 +102,8 @@ function Round({ lines, mode, again }: { lines: Line[]; mode: Mode; again: (only
   )
 }
 
-export default function MyPractice({ lines }: { lines: Line[] }) {
+/** `name`: with it, the learner can also write and save similar words of their own */
+export default function MyPractice({ lines, name, section }: { lines: Line[]; name?: string; section?: string }) {
   const [mode, setMode] = useState<Mode>('cards')
   const [round, setRound] = useState<{ n: number; only?: Line[] }>({ n: 0 })
   const usable = useMemo(() => {
@@ -113,11 +117,11 @@ export default function MyPractice({ lines }: { lines: Line[] }) {
   return (
     <div className="my-4 rounded-xl border-2 border-fr-blue p-4" data-practice>
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Practice type">
-        {MODES.map((m) => (
+        {MODES.filter((m) => m.id !== 'write' || name).map((m) => (
           <button key={m.id} data-mode={m.id} aria-pressed={m.id === mode} onClick={() => { setMode(m.id); setRound({ n: round.n + 1 }) }} className={`min-h-10 rounded-lg border px-3 text-sm font-semibold ${m.id === mode ? 'border-fr-blue bg-fr-blue text-white' : 'border-fr-line hover:border-fr-blue'}`}>{m.icon} <Bi en={m.en} np={m.np} /></button>
         ))}
       </div>
-      {!deck.length || few
+      {mode === 'write' && name ? <WritePractice words={lines.map((l): Row => [l.fr, l.en, l.np])} name={name} section={section} /> : !deck.length || few
         ? <BT t={{ en: 'Add a few words or examples with their meaning to this section, then practise them here.', np: 'यो खण्डमा अर्थसहित केही शब्द वा उदाहरण थप्नुहोस्, अनि यहाँ अभ्यास गर्नुहोस्।' }} />
         : <Round key={`${mode}${round.n}`} lines={deck} mode={mode} again={(only) => setRound({ n: round.n + 1, only })} />}
     </div>

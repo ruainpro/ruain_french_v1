@@ -1,12 +1,15 @@
-// Home: one clear button to go on learning, and three doors. Nothing else.
+// Home: one clear button to go on learning, and four doors. Nothing else.
 import { Link } from 'react-router-dom'
 import { LEVELS, nextTopic, topicKey, topicsOf } from '../data/levels'
+import { DAYS } from '../data/plan90'
+import { planDay } from '../lib/plan'
 import { useStore } from '../lib/store'
 import { Bi } from '../lib/i18n'
 import { BT } from '../components/Doc'
 
 const DOORS = [
   { to: '/my', icon: '📒', cls: 'border-t-fr-blue', t: { en: 'My learning', np: 'मेरो सिकाइ' }, sub: { en: 'Your own course and notebook.', np: 'तपाईंको आफ्नै कोर्स र कापी।' } },
+  { to: '/vocabulary', icon: '🔤', cls: 'border-t-green-600', t: { en: 'Vocabulary', np: 'शब्द' }, sub: { en: 'Six new words a day, with pictures.', np: 'दिनको ६ नयाँ शब्द, चित्रसहित।' } },
   { to: '/practice', icon: '🎮', cls: 'border-t-amber-500', t: { en: 'Practice', np: 'अभ्यास' }, sub: { en: 'Words, sounds and quizzes.', np: 'शब्द, आवाज र क्विज।' } },
   { to: '/exam', icon: '🍁', cls: 'border-t-fr-red', t: { en: 'TEF / TCF', np: 'TEF / TCF' }, sub: { en: 'The French test for Canada PR.', np: 'क्यानडा PR को फ्रेन्च परीक्षा।' } },
 ]
@@ -24,12 +27,17 @@ export default function Home() {
           <Link to={started && next ? `/levels/${next.level.id}/${next.topic.id}` : '/levels'} className="btn btn-primary mt-8 min-h-14 px-8 text-xl">
             {started && next ? <Bi en={`Continue: ${next.topic.en}`} np={`जारी राख्नुहोस्: ${next.topic.np}`} /> : <Bi en="Start from zero" np="शून्यबाट सुरु" />} ❯
           </Link>
+          <div className="mt-4">
+            <Link to="/exam/3-months" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-white/80">
+              📅{' '}{progress.plan ? <Bi en={`My plan: day ${planDay(progress.plan.start)} of ${DAYS}`} np={`मेरो योजना: दिन ${planDay(progress.plan.start)} / ${DAYS}`} /> : <Bi en="NCLC 7 in 3 months? See the plan" np="३ महिनामा NCLC 7? योजना हेर्नुहोस्" />}
+            </Link>
+          </div>
           <ol className="mx-auto mt-10 flex max-w-xl items-end justify-center gap-2" aria-label="Levels">
             {LEVELS.map((l, i) => <li key={l.id} className="flex-1"><Link to={`/levels/${l.id}`} style={{ height: `${3 + i * 0.9}rem` }} className={`grid place-items-center rounded-t-lg font-display text-lg font-bold hover:bg-fr-blue ${topicsOf(l).length ? 'bg-white/25' : 'border-2 border-b-0 border-dashed border-white/40'}`}>{l.code}</Link></li>)}
           </ol>
         </div>
       </section>
-      <section className="mx-auto grid max-w-5xl gap-4 px-4 py-12 sm:grid-cols-3 sm:px-8">
+      <section className="mx-auto grid max-w-5xl gap-4 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 sm:px-8">
         {DOORS.map((d) => (
           <Link key={d.to} to={d.to} className={`card border-t-4 p-6 text-center hover:-translate-y-1 ${d.cls}`}>
             <span className="text-5xl" aria-hidden="true">{d.icon}</span>

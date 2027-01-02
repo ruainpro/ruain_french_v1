@@ -39,7 +39,7 @@ const lesson: Lesson = {
       items: [
         { fr: 'le livre', say: 'luh leevr', en: 'the book', np: 'किताब', g: 'm', emoji: '📕' },
         { fr: 'la table', say: 'la tabl', en: 'the table', np: 'टेबल', g: 'f', emoji: '🪑' },
-        { fr: 'le téléphone', say: 'luh tay-lay-fon', en: 'the phone', np: 'फोन', g: 'm', emoji: '📱' },
+        { fr: 'le téléphone', say: 'luh tay-lay-fonn', en: 'the phone', np: 'फोन', g: 'm', emoji: '📱' },
         { fr: 'la voiture', say: 'la vwa-tür', en: 'the car', np: 'कार', g: 'f', emoji: '🚗' },
         { fr: 'le travail', say: 'luh tra-vy', en: 'the work, the job', np: 'काम', g: 'm', emoji: '💼' },
         { fr: 'la maison', say: 'la may-zohn', en: 'the house', np: 'घर', g: 'f', emoji: '🏠' },
@@ -68,7 +68,7 @@ const lesson: Lesson = {
       titleNp: 'मानिस: स्त्रीलिङ्ग बनाउने',
       intro: 'For people, the noun changes like Nepali (केटो / केटी). Usually you add -e, and the silent last letter starts to sound.',
       introNp: 'मानिसका लागि नाम नेपाली जस्तै बदलिन्छ (केटो / केटी)। प्रायः -e थपिन्छ, र नबोलिने अन्तिम अक्षर बोलिन थाल्छ।',
-      formula: ['masculine', '+ e', 'feminine'],
+      formula: ['masculine + e = feminine'],
       items: [
         { fr: 'un étudiant · une étudiante', say: 'uhn nay-tü-dyon · ün ay-tü-dyont', en: 'a student (m · f): the t is heard in the feminine', np: 'विद्यार्थी (पुं · स्त्री): स्त्रीलिङ्गमा t सुनिन्छ' },
         { fr: 'un ami · une amie', say: 'uhn na-mee · ün a-mee', en: 'a friend (same sound)', np: 'साथी (आवाज उस्तै)' },
@@ -86,7 +86,7 @@ const lesson: Lesson = {
       titleNp: 'बहुवचन: -s थप्नुहोस् (तर सुनिँदैन!)',
       intro: 'In writing, add -s. In speaking, the -s is silent, so you hear the plural in the ARTICLE: le livre (luh) / les livres (lay).',
       introNp: 'लेख्दा -s थप्नुहोस्। बोल्दा -s सुनिँदैन, त्यसैले बहुवचन आर्टिकलमा सुनिन्छ: le livre (लु) / les livres (ले)।',
-      formula: ['les', 'noun', '+ s'],
+      formula: ['les + noun + s'],
       items: [
         { fr: 'le livre → les livres', say: 'luh leevr → lay leevr', en: '+s (silent)', np: '+s (नबोलिने)' },
         { fr: 'le bateau → les bateaux', say: 'luh ba-to → lay ba-to', en: '-eau → -eaux', np: '-eau → -eaux' },

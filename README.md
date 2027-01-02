@@ -6,6 +6,11 @@ Built with React + Vite + TypeScript + Tailwind CSS. Hosted on GitHub Pages: htt
 
 ---
 
+
+## Paid version (subscription)
+
+The same course can run behind a subscription: CA$30 a month or CA$300 a year, with 7 days free. Follow [paid/SETUP.md](paid/SETUP.md) step by step. `npm run paid:build`, then `npm run paid:test`, checks everything on your computer without an account. The normal `npm run build` is not affected.
+
 ## 1. One-time setup
 
 Everything installs **inside this folder** (`node_modules/`), just like a Python `venv`. Nothing is installed globally except Node itself.

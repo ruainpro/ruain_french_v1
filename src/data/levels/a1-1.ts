@@ -239,7 +239,7 @@ Ils ___ à la maison. | = | sont | ont | est | sont = are, ont = have. | sont = 
         id: 'nationalite', emoji: '🌏', fr: 'Les nationalités et les métiers', en: 'Nationalities and jobs', np: 'राष्ट्रियता र पेशा',
         what: t('Words for where you are from and what you do. They change for a man and a woman.', 'तपाईं कहाँको र के काम गर्ने भन्ने शब्द। पुरुष र महिलाका लागि फरक हुन्छन्।'),
         formula: lines(`il est#v + canadien#a
-elle est#v + canadien#a + ne#x = canadienne#a`),
+elle est#v + canadien#a + (-ne)#x = canadienne#a`),
         how: texts(`Usual rule: add -e for a woman: népalais → népalaise. | सामान्य नियम: महिलाका लागि -e: népalais → népalaise।
 -ien → -ienne: canadien → canadienne. | -ien → -ienne: canadien → canadienne।
 -eur → -euse: vendeur → vendeuse. -er → -ère: infirmier → infirmière. | -eur → -euse: vendeur → vendeuse। -er → -ère: infirmier → infirmière।

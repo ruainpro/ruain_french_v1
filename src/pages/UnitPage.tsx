@@ -5,6 +5,7 @@ import { topicKey } from '../data/levels'
 import { getUnit, lessonNo, unitKey } from '../data/units'
 import { ELISION_SIGNS } from '../data/units/elision'
 import { LIAISON_SIGNS } from '../data/units/liaison'
+import { NOSE, type NoseId } from '../data/units/nasal'
 import { SILENT_SIGNS } from '../data/units/silent'
 import { LESSON_SIGNS } from '../data/units/wordbank'
 import type { MarkId } from '../data/units/letters'
@@ -20,14 +21,17 @@ import { AccentMixer, CounterDialog, LetterBoard, LetterGames, SpellTool } from 
 import { BridgeMachine, LiaisonGames, LiaisonTest, LiaisonText } from '../components/LiaisonPractice'
 import { Mixer, Numbers, Traffic } from '../components/LinkGuide'
 import MyPractice from '../components/MyPractice'
+import { FaceLab, LetterMachine, NoseBoard, NoseGames, NoseSwitch, NoseTest, NoseText } from '../components/NosePractice'
 import Quiz from '../components/Quiz'
 import { AccentFinder, RuleList, RulesQuiz } from '../components/RuleBook'
 import SayCheck from '../components/SayCheck'
 import { AlarmClock, SilentGames, SilentTest, SilentText, SleepBoard } from '../components/SilentPractice'
 import { SpellBank, SpellChart, SpellGames, SpellTest } from '../components/SpellPractice'
 import TopicNote from '../components/TopicNote'
-import UnitPoster, { LessonCard } from '../components/UnitSummary'
+import Glance from '../components/Glance'
+import UnitPoster, { LessonArt, LessonCard, lessonCard } from '../components/UnitSummary'
 import WordExplorer from '../components/WordExplorer'
+import WritePractice from '../components/WritePractice'
 import VideoBox from '../components/VideoBox'
 import { Fr, SoundText } from '../components/Sound'
 
@@ -75,6 +79,13 @@ const STEPS = [
 ] as const
 /** A lesson that trains a skill has a practice step before the test */
 const SKILL_STEPS = [STEPS[0], { ...STEPS[1], en: 'Learn' }, STEPS[2], { id: 'practise', icon: '🎮', en: 'Practise', np: 'अभ्यास' }, { id: 'quiz', icon: '✅', en: 'Test', np: 'परीक्षा' }] as const
+/** The nose-sound lessons share one set of tools */
+const nose = (id: NoseId) => ({
+  Games: (p: { storeKey: string }) => <NoseGames id={id} {...p} />,
+  Test: (p: Omit<Parameters<typeof NoseTest>[0], 'id'>) => <NoseTest id={id} {...p} />,
+  store: `nose-${id}`, signs: NOSE[id].signs, read: <NoseText id={id} />, extra: null,
+  learn: <><H2 t={{ en: 'Press a face', np: 'अनुहार थिच्नुहोस्' }} /><FaceLab id={id} />{NOSE[id].next && <><H2 t={{ en: 'The next letter decides', np: 'पछिल्लो अक्षरले तय गर्छ' }} /><LetterMachine id={id} /></>}{NOSE[id].flip && <><H2 t={{ en: 'One small ending changes the word', np: 'सानो अन्त्यले शब्द बदल्छ' }} /><NoseSwitch id={id} /></>}</>,
+})
 /** Each skill lesson: practice board, full test, the name of their saved results, its visuals in Learn, and its word list, text and extras in Words */
 const SKILLS = {
   spell: { Games: SpellGames, Test: SpellTest, store: 'spelling', signs: undefined, learn: <><H2 t={{ en: 'Tap and say', np: 'थिच्नुहोस् र भन्नुहोस्' }} /><SpellChart /></>, read: null, extra: null },
@@ -85,6 +96,12 @@ const SKILLS = {
     learn: <><H2 t={{ en: 'The six sounds', np: 'छ आवाज' }} /><BridgeMachine /><More t={{ en: '🚦 When do I link? All cases', np: '🚦 कहिले जोड्ने? सबै अवस्था' }}><Traffic /></More></>,
     extra: <><More t={{ en: '🧪 Mix any two words', np: '🧪 दुई शब्द मिसाउनुहोस्' }}><Mixer /></More><More t={{ en: '🔢 Ages and times: 1 to 20', np: '🔢 उमेर र समय: १ देखि २०' }}><Numbers /></More></>,
   },
+  'nose-on': nose('on'),
+  'nose-an': nose('an'),
+  'nose-in': nose('in'),
+  'nose-un': nose('un'),
+  'nose-ien': nose('ien'),
+  'nose-oin': nose('oin'),
 }
 const TESTS = [
   { id: 'quick', icon: '⚡', en: 'Quick quiz · 10', np: 'छोटो क्विज · १०' },
@@ -108,6 +125,7 @@ function LessonView({ unit, lesson, n }: { unit: Unit; lesson: UnitLesson; n: nu
   const kept = my.items.some((i) => i.kind === 'words' && i.title === title)
   const after = unit.lessons[unit.lessons.indexOf(lesson) + 1]
   const signs = LESSON_SIGNS[lesson.id]
+  const card = lessonCard(lesson.id)
   const to = (k: number) => `${base}/${lesson.id}${k ? `?step=${k + 1}` : ''}`
   const pass = () => { setPassed(true); markDone(key, 0) }
   const wordList = (
@@ -137,6 +155,7 @@ function LessonView({ unit, lesson, n }: { unit: Unit; lesson: UnitLesson; n: nu
         {id === 'watch' && (
           <>
             <p className="text-[17px] leading-7"><BT t={lesson.what} /></p>
+            {card && <Glance combo={<><LessonArt id={lesson.id} /><p className="mt-2"><BT t={card.rule} /></p></>} ex={card.ex} trick={card.trick} wrong={lesson.wrong[0]} />}
             <FrameStory scenes={lesson.scenes} />
             <H2 t={{ en: 'Video', np: 'भिडियो' }} />
             <VideoBox only={lesson.video} search={lesson.video.title} />
@@ -170,6 +189,7 @@ function LessonView({ unit, lesson, n }: { unit: Unit; lesson: UnitLesson; n: nu
               : <Example title={<Bi en="In real life" np="साँचो जीवनमा" />}>{lesson.ex.map(([fr, en, np]) => <ExLine key={fr} fr={fr} t={{ en, np }} />)}</Example>}
             {spell && <More t={{ en: '🔤 Useful words', np: '🔤 उपयोगी शब्द' }}>{wordList}</More>}
             {spell && <More t={{ en: '🏥 At the clinic: a dialogue', np: '🏥 क्लिनिकमा: संवाद' }}><CounterDialog /></More>}
+            {!skill?.signs && <More t={{ en: '✍️ Write these words, and add my own', np: '✍️ यी शब्द लेख्नुहोस्, आफ्ना पनि थप्नुहोस्' }}><WritePractice words={lesson.words} name={lesson.en} section="pronunciation" /></More>}
             {signs && lesson.id !== 'alphabet' && <More t={{ en: '📚 More words, by rule', np: '📚 थप शब्द, नियमअनुसार' }}><WordExplorer ids={signs} /></More>}
             {MIX[lesson.id] && <More t={{ en: '🧪 Mix a letter and an accent', np: '🧪 अक्षर र accent मिसाउनुहोस्' }}><AccentMixer start={MIX[lesson.id]} /></More>}
           </>
@@ -184,7 +204,7 @@ function LessonView({ unit, lesson, n }: { unit: Unit; lesson: UnitLesson; n: nu
               ? <skill.Test storeKey={unitKey(unit.id, `${skill.store}-test`)} onPass={pass} practise={<Link to={to(step - 1)} className="btn btn-secondary">🎮 <Bi en="Practise" np="अभ्यास" /></Link>} />
               : <Quiz lessonId={key} questions={lesson.quiz} onFinish={(ok, total) => { if (ok / total >= 0.75) pass(); else setPassed(false) }} />}
             {passed && <section data-passed className="my-6 max-w-md"><h2 className="mb-3 font-display text-2xl font-bold">🎉 <Bi en="Remember this picture" np="यो चित्र सम्झनुहोस्" /></h2><LessonCard lesson={lesson} n={n} /></section>}
-            {!skill && <More t={{ en: '⌨️ More practice with these words', np: '⌨️ यी शब्दको थप अभ्यास' }}><MyPractice lines={lesson.words.map(([fr, en, np]) => ({ fr, en, np }))} /></More>}
+            {!skill && <More t={{ en: '⌨️ More practice with these words', np: '⌨️ यी शब्दको थप अभ्यास' }}><MyPractice lines={lesson.words.map(([fr, en, np]) => ({ fr, en, np }))} name={lesson.en} section="pronunciation" /></More>}
           </>
         )}
       </div>
@@ -193,7 +213,7 @@ function LessonView({ unit, lesson, n }: { unit: Unit; lesson: UnitLesson; n: nu
         <Link to={step ? to(step - 1) : base} className="btn btn-ghost">❮ <Bi en="Back" np="पछाडि" /></Link>
         {step < steps.length - 1
           ? <Link data-step to={to(step + 1)} className="btn btn-primary min-h-13 px-6 text-lg"><Bi en={`Next: ${steps[step + 1].en}`} np={`अर्को: ${steps[step + 1].np}`} /> ❯</Link>
-          : <Link data-step to={`${base}/${after?.id ?? (unit.letters ? 'games' : 'test')}`} className="btn btn-primary min-h-13 px-6 text-lg">{after ? <Bi en="Next lesson" np="अर्को पाठ" /> : unit.letters ? <Bi en="Practise" np="अभ्यास" /> : <Bi en="Unit test" np="एकाइ परीक्षा" />} ❯</Link>}
+          : <Link data-step to={`${base}/${after?.id ?? (unit.letters ? 'games' : unit.test.length ? 'test' : 'summary')}`} className="btn btn-primary min-h-13 px-6 text-lg">{after ? <Bi en="Next lesson" np="अर्को पाठ" /> : unit.letters ? <Bi en="Practise" np="अभ्यास" /> : unit.test.length ? <Bi en="Unit test" np="एकाइ परीक्षा" /> : <Bi en="Summary" np="सारांश" />} ❯</Link>}
       </div>
     </DocPage>
   )
@@ -265,6 +285,7 @@ function SummaryPage({ unit, start }: { unit: Unit; start: (typeof SUM)[number][
       <Tabs tabs={SUM.filter((x) => x.id !== 'finder' || unit.letters)} on={tab} pick={setTab} label="Summary" />
       {tab === 'pictures' && (
         <>
+          {unit.id === '0.4' && <NoseBoard />}
           <UnitPoster unit={unit} />
           <button onClick={() => window.print()} className="btn btn-ghost print:hidden">🖨️ <Bi en="Print for my wall" np="भित्तामा टाँस्न प्रिन्ट" /></button>
           <H2 t={{ en: 'Can I do it?', np: 'के म सक्छु?' }} />

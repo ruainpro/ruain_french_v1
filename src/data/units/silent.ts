@@ -118,7 +118,7 @@ elle(s) mang(ent) | they eat (women) | उनीहरू खान्छन्
 il(s) re·gard(ent) | they watch | उनीहरू हेर्छन्
 elle(s) chant(ent) | they sing (women) | उनीहरू गाउँछन्
 il(s) dans(ent) | they dance | उनीहरू नाच्छन्`),
-    pat('ent-other', t('all other words: ओँ', 'अरू शब्द: ओँ'), t('In other words, -ent says ओँ. Only the t is silent.', 'अरू शब्दमा -ent को आवाज ओँ। t मात्र मौन।'), `
+    pat('ent-other', t('all other words: आँ', 'अरू शब्द: आँ'), t('In other words, -ent says आँ. Only the t is silent.', 'अरू शब्दमा -ent को आवाज आँ। t मात्र मौन।'), `
 vrai·men(t) | really | साँच्चै
 le mo·men(t) | the moment | क्षण
 l'ar·gen(t) | money | पैसा
@@ -250,11 +250,11 @@ The last e of « table » is… | « table » को अन्तिम e… | s
 How do you say the end of « manger »? | « manger » को अन्त्य कसरी? | ए | एर | silent | -er in a verb says ए. | क्रियाको -er = ए।`),
   ...Q('inside', `How do you say the h in « hôtel »? | « hôtel » को h कसरी? | you do not say it | ह | like a k | h is always silent in French. | फ्रेन्चमा h सधैँ मौन।
 Which letter is silent in « qui »? | « qui » मा कुन अक्षर मौन? | u | q | i | qu says क. | qu = क।`),
-  ...Q('verb', `In which word is -ent NOT silent? | कुन शब्दमा -ent मौन छैन? | vraiment | ils mangent | elles chantent | It is not a verb, so -ent says ओँ. | यो क्रिया होइन, त्यसैले -ent = ओँ।
+  ...Q('verb', `In which word is -ent NOT silent? | कुन शब्दमा -ent मौन छैन? | vraiment | ils mangent | elles chantent | It is not a verb, so -ent says आँ. | यो क्रिया होइन, त्यसैले -ent = आँ।
 Where do you hear the r? | r कहाँ सुनिन्छ? | mer | parler | premier | Short words like mer, cher and hier keep their r. | mer, cher, hier जस्ता छोटा शब्दमा r बोलिन्छ।`),
   ...Q('careful', `Which last letter do you say? | कुन अन्तिम अक्षर बोलिन्छ? | le bus | gris | trois | bus is a borrowed word: say the s. | bus बाहिरबाट आएको शब्द हो: s बोलिन्छ।`),
   ...Q('end', `How do you hear that « les livres » is plural? | « les livres » बहुवचन हो भनेर कसरी थाहा हुन्छ? | from « les » | from the s of livres | you cannot hear it | le → les changes the sound. The s of livres is silent. | le → les मा आवाज बदलिन्छ। livres को s मौन।
-You hear ग्रोँ (big, masculine). How do you find the last letter? | ग्रोँ (ठूलो) सुन्नुभयो। अन्तिम अक्षर कसरी थाहा पाउने? | think of « grande » | write what you hear | add an s | In grande you hear the d, so grand has a d. | grande मा d सुनिन्छ, त्यसैले grand मा d छ।`),
+You hear ग्राँ (big, masculine). How do you find the last letter? | ग्राँ (ठूलो) सुन्नुभयो। अन्तिम अक्षर कसरी थाहा पाउने? | think of « grande » | write what you hear | add an s | In grande you hear the d, so grand has a d. | grande मा d सुनिन्छ, त्यसैले grand मा d छ।`),
   ...Q('inside', `Which letter is silent in « sept »? | « sept » मा कुन अक्षर मौन? | p | s | t | Say सेत. The p is silent. | सेत भन्नुहोस्। p मौन।
 Why is there a u in « guitare »? | « guitare » मा u किन छ? | to keep g = ग | to say ऊ | to show the feminine | Without u, gi would start with soft ज. | u नभए gi नरम ज हुन्थ्यो।`),
   ...Q('e', `grand → grande. What changes in the sound? | grand → grande: आवाजमा के बदलिन्छ? | you hear the d | you hear the e | nothing | The e stays silent, but it wakes the d. | e मौन नै रहन्छ, तर d ब्युँझाउँछ।`),

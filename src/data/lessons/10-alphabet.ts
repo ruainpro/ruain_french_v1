@@ -145,15 +145,15 @@ const lesson: Lesson = {
       intro: 'Vowel + n / m at the end of a syllable = nasal. Do NOT pronounce the n. Pinch your nose: if the sound changes, you are doing it right.',
       simple: {
         emoji: '👃',
-        en: 'There are only 3 main nasal sounds: "on" (bon, nom), "an/en" (enfant, temps) and "in/ain/un" (vin, pain, un). In Nepali letters they are all written with ◌ँ: बोँ, आँफाँ, भाँ.',
-        np: 'मुख्य नाके आवाज ३ वटा मात्र: "on" (bon, nom), "an/en" (enfant, temps) र "in/ain/un" (vin, pain, un)। नेपाली अक्षरमा सबै ◌ँ ले लेखिन्छ: बोँ, आँफाँ, भाँ।',
+        en: 'There are only 3 main nasal sounds: "on" (bon, nom), "an/en" (enfant, temps) and "in/ain/un" (vin, pain, un). In Nepali letters they are all written with ◌ँ: बोँ, आँफाँ, भेँ.',
+        np: 'मुख्य नाके आवाज ३ वटा मात्र: "on" (bon, nom), "an/en" (enfant, temps) र "in/ain/un" (vin, pain, un)। नेपाली अक्षरमा सबै ◌ँ ले लेखिन्छ: बोँ, आँफाँ, भेँ।',
       },
       rule: 'If a vowel follows the n (bonne, une, année), it is NOT nasal: the n is said normally. bon = "bohn" (nasal), bonne = "bun" (normal n).',
       items: [
         { fr: 'bon', emoji: '👍', say: 'bohn', en: 'on / om = "ohn": good', np: 'on / om = "ओँ": राम्रो' },
-        { fr: 'un enfant', emoji: '🧒', say: 'uhn-non-fon', en: 'an / en = "on": a child', np: 'an / en = "आँ/ओँ": बच्चा' },
-        { fr: 'le pain', emoji: '🥖', say: 'luh pan', en: 'ain / in = "an": bread', np: 'ain / in = "आँ": रोटी' },
-        { fr: 'le vin', emoji: '🍷', say: 'luh van', en: 'in = "an": wine', np: 'in = "आँ": वाइन' },
+        { fr: 'un enfant', emoji: '🧒', say: 'uhn-non-fon', en: 'an / en = "ahn": a child', np: 'an / en = "आँ": बच्चा' },
+        { fr: 'le pain', emoji: '🥖', say: 'luh pan', en: 'ain / in = "an": bread', np: 'ain / in = "एँ": रोटी' },
+        { fr: 'le vin', emoji: '🍷', say: 'luh van', en: 'in = "an": wine', np: 'in = "एँ": वाइन' },
         { fr: 'bonne', emoji: '👍', say: 'bun', en: 'NOT nasal: good (feminine)', np: 'नाके होइन: राम्री (स्त्रीलिङ्ग)' },
       ],
     },
@@ -166,7 +166,7 @@ const lesson: Lesson = {
       rule: 'c and g are soft before e, i, y (c = s, g = zh) and hard before a, o, u (c = k, g = g): ce = "suh", ca = "ka", gi = "zhee", ga = "ga".',
       items: [
         { fr: 'le chat', emoji: '🐱', say: 'luh sha', en: 'ch = "sh": cat', np: 'ch = "श": बिरालो' },
-        { fr: 'la montagne', emoji: '⛰️', say: 'la mohn-tan-y', en: 'gn = "ny" (like ञ): mountain', np: 'gn = "न्य" (ञ जस्तै): पहाड' },
+        { fr: 'la montagne', emoji: '⛰️', say: 'la mohn-ta-ny', en: 'gn = "ny" (like ञ): mountain', np: 'gn = "न्य" (ञ जस्तै): पहाड' },
         { fr: 'qui', emoji: '❓', say: 'kee', en: 'qu = "k": who', np: 'qu = "क": को' },
         { fr: 'le thé', emoji: '🍵', say: 'luh tay', en: 'th = "t": tea', np: 'th = "त": चिया' },
         { fr: 'la photo', emoji: '📷', say: 'la fo-to', en: 'ph = "f": photo', np: 'ph = "फ": फोटो' },
@@ -187,7 +187,7 @@ const lesson: Lesson = {
       },
       items: [
         { title: 'Pronounced: C R F L', text: 'avec ("a-vek"), bonjour ("bohn-zhoor"), neuf ("nuhf"), avril ("a-vreel").', np: 'avec ("आभेक"), bonjour ("बोँजूर"), neuf ("नुफ"), avril ("आभ्रील")।' },
-        { title: 'Silent: s t d x z p', text: 'Paris ("pa-ree"), petit ("puh-tee"), grand ("gron"), deux ("duh"), nez ("nay"), beaucoup ("bo-koo").', np: 'Paris ("पारी"), petit ("पुती"), grand ("ग्रोँ"), deux ("दु"), nez ("ने"), beaucoup ("बोकू")।' },
+        { title: 'Silent: s t d x z p', text: 'Paris ("pa-ree"), petit ("puh-tee"), grand ("grahn"), deux ("duh"), nez ("nay"), beaucoup ("bo-koo").', np: 'Paris ("पारी"), petit ("पुती"), grand ("ग्राँ"), deux ("दु"), nez ("ने"), beaucoup ("बोकू")।' },
         { title: 'Final e and -ent', text: 'A final e is silent (la table = "la tabl"). In verbs, -ent is silent too: ils parlent = "eel parl".', np: 'अन्तिम e बोलिँदैन (la table = "ला ताब्ल")। क्रियापदमा -ent पनि बोलिँदैन: ils parlent = "इल पार्ल"।' },
         { title: 'The -er ending', text: 'In verbs and many nouns, -er = "ay": parler ("par-lay"), le boulanger. Exception to CaReFuL!', np: 'क्रियापद र धेरै नाममा -er = "ए": parler ("पार्ले")। CaReFuL को अपवाद!' },
         { title: 'Silent letters wake up', text: 'Before a word starting with a vowel, a silent final letter can be pronounced and join the next word: les amis = "lay-za-mee". Next chapter: Linking sounds.', np: 'स्वरबाट सुरु हुने शब्द अगाडि नबोलिने अन्तिम अक्षर बोलिएर अर्को शब्दसँग जोडिन सक्छ: les amis = "लेजामी"। अर्को अध्याय: आवाज जोड्ने।' },

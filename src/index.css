@@ -129,6 +129,12 @@ button:not(:disabled) { cursor: pointer; }
 .sum-pop { animation: sum-pop 0.4s ease-out 1.2s both; }
 .sum-2 { animation-delay: 1.6s; }
 .sum-3 { animation-delay: 2s; }
+/* Air coming out of the nose or the mouth, and the tongue going up for a real n */
+.puff { transform-box: fill-box; opacity: 0.45; animation: puff 0.9s ease-out 3 both; }
+@keyframes puff { from { transform: none; opacity: 0; } 30% { opacity: 1; } to { transform: translate(var(--dx, 0), 24px); opacity: 0.45; } }
+.puff-tongue { transform-box: fill-box; transform-origin: bottom; animation: tongue 0.5s ease-out both; }
+@keyframes tongue { from { transform: scaleY(0.2); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .puff, .puff-tongue { animation: none; } }
 @keyframes sum-pop { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* One "Previous / Next" per page: the copy near the title is hidden when there is another one at the bottom. */

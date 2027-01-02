@@ -40,7 +40,7 @@ const lesson: Lesson = {
         { num: 2026, fr: 'deux mille vingt-six', say: 'duh meel vant-sees', en: '2026', np: 'दुई हजार छब्बीस', memo: 'Years are said like normal numbers.', memoNp: 'वर्ष सामान्य संख्या जस्तै भनिन्छ।' },
         { num: 10000, fr: 'dix mille', say: 'dee meel', en: 'ten thousand', np: 'दस हजार', memo: '10 × 1,000', memoNp: '१० × १ ०००' },
         { num: 100000, fr: 'cent mille', say: 'son meel', en: 'one hundred thousand', np: 'एक लाख', memo: '100 × 1,000 = one lakh (एक लाख).', memoNp: '१०० × १ ००० = एक लाख।' },
-        { num: 1000000, fr: 'un million', say: 'uhn mee-lyohn', dev: 'अँ मिल्यों', en: 'one million', np: 'दस लाख', memo: 'Say "un million" (with un). 1,000,000 = दस लाख.', memoNp: '"un million" भन्नुहोस्। १० लाख।' },
+        { num: 1000000, fr: 'un million', say: 'uhn mee-lyohn', dev: 'अँ मिल्योँ', en: 'one million', np: 'दस लाख', memo: 'Say "un million" (with un). 1,000,000 = दस लाख.', memoNp: '"un million" भन्नुहोस्। १० लाख।' },
       ],
     },
     {

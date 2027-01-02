@@ -2,6 +2,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import type { Row, Topic } from '../data/levels/types'
 import { USAGE } from '../data/levels/usage'
+import { moreRows } from '../data/levels/more'
 import { shuffle } from '../lib/practice'
 import { speak, speechSupported } from '../lib/speech'
 import { useStore } from '../lib/store'
@@ -17,7 +18,7 @@ const INFO: Record<Game, { icon: string; en: string; np: string; how: { en: stri
   build: { icon: '🧱', en: 'Build the sentence', np: 'वाक्य बनाउने', how: { en: 'Put the words in order.', np: 'शब्द क्रममा राख्नुहोस्।' } },
   bug: { icon: '🐞', en: 'Catch the mistake', np: 'गल्ती समात्ने', how: { en: 'Right or wrong?', np: 'सही कि गलत?' } },
 }
-const sentences = (t: Topic): Row[] => [...t.ex, ...(USAGE[t.id] ?? []).map((u) => u.row)]
+const sentences = (t: Topic): Row[] => [...t.ex, ...(USAGE[t.id] ?? []).map((u) => u.row), ...moreRows(t.id)]
 const uniq = (rows: Row[]) => rows.filter((r, i) => rows.findIndex((x) => x[0] === r[0] || x[1] === r[1] || x[2] === r[2]) === i)
 
 interface Q { kind: 'mean' | 'french' | 'listen' | 'correct'; row?: Row; answer: string; options: string[]; why?: { en: string; np: string }; np?: Record<string, string> }

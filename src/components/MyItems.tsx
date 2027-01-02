@@ -3,6 +3,7 @@ import { useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { topicOfKey } from '../data/levels'
 import { Bi } from '../lib/i18n'
+import { PAID } from '../lib/paid'
 import { KINDS, kindOf, linesOf, youtubeId, type MyItem, type MyKind } from '../lib/my'
 import { speak } from '../lib/speech'
 import { safeUrl } from '../lib/store'
@@ -137,7 +138,7 @@ function VideoNotes({ item, id }: { item: MyItem; id: string }) {
     )
   return (
     <div className="mt-2 grid gap-3 md:grid-cols-[3fr_2fr]">
-      <iframe title={item.title} src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="aspect-video w-full rounded-lg border-0 bg-bar" />
+      {PAID ? <a href={`https://youtu.be/${id}`} target="_blank" rel="noreferrer" className="grid aspect-video w-full place-items-center rounded-lg bg-bar font-semibold text-white">▶ <Bi en="Open on YouTube" np="YouTube मा खोल्नुहोस्" /> ↗</a> : <iframe title={item.title} src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="aspect-video w-full rounded-lg border-0 bg-bar" />}
       <label className="flex flex-col text-sm font-semibold">📝 <Bi en="Notes while watching (saved as you type)" np="हेर्दै नोट (लेख्दालेख्दै सुरक्षित)" />
         <textarea name="live" value={item.body} onChange={(e) => editItem(item.id, { body: e.target.value })} rows={5} className={`${field} mt-1 flex-1 font-normal`} />
       </label>

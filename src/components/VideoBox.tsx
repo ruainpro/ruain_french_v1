@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { CHANNEL, VIDEOS, type Video } from '../data/levels/videos'
 import { youtubeSearch } from '../data/tutorialLinks'
 import { Bi } from '../lib/i18n'
+import { PAID } from '../lib/paid'
 
 export default function VideoBox({ id, search, only }: { id?: string; search: string; only?: Video }) {
   const list = only ? [only] : (VIDEOS[id ?? ''] ?? [])
@@ -11,6 +12,13 @@ export default function VideoBox({ id, search, only }: { id?: string; search: st
   const url = youtubeSearch(`${search} French lesson for beginners`)
   if (!list.length) return <a href={url} target="_blank" rel="noreferrer" className="btn btn-secondary my-3">🔎 <Bi en="Find a video on YouTube" np="YouTube मा भिडियो खोज्नुहोस्" /> ↗</a>
   const v = list[i]
+  // YouTube does not allow charging for its player, so the paid site links to YouTube itself
+  if (PAID) return (
+    <ul data-watchlinks className="my-4 space-y-2">
+      {list.map((x) => <li key={x.id}><a href={`https://youtu.be/${x.id}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-fr-line p-3 font-semibold hover:border-fr-blue"><span className="grid size-11 shrink-0 place-items-center rounded-full bg-fr-red text-white" aria-hidden="true">▶</span><span className="min-w-0 flex-1">{x.title}<span className="block text-sm font-normal text-fr-mute">{CHANNEL} · <Bi en="free on YouTube" np="YouTube मा निःशुल्क" /></span></span><span aria-hidden="true">↗</span></a></li>)}
+      <li><a href={url} target="_blank" rel="noreferrer" className="text-sm text-fr-link hover:underline"><Bi en="More videos on this topic" np="यो विषयका थप भिडियो" /> ↗</a></li>
+    </ul>
+  )
   return (
     <div className="my-4 overflow-hidden rounded-xl border border-fr-line">
       <div className="aspect-video max-h-[26rem] w-full bg-bar">

@@ -50,7 +50,7 @@ const lesson: Lesson = {
         en: 'qui is the subject of the next verb: l’homme QUI parle (the man is the one who speaks). que is the object: l’homme QUE je connais (I know him). que → qu’ before a vowel; qui never changes.',
         np: 'qui अर्को क्रियाको कर्ता हो: l’homme QUI parle (बोल्ने मानिस नै)। que कर्म हो: l’homme QUE je connais (मैले चिनेको मानिस)। स्वरअघि que → qu’; qui कहिल्यै बदलिँदैन।',
       },
-      formula: ['noun', 'qui + verb', '· que + subject + verb'],
+      formula: ['noun + qui + verb', 'noun + que + subject + verb'],
       items: [
         { fr: "la femme qui travaille ici", say: 'la fam kee tra-vy ee-see', en: 'the woman who works here (qui + verb)', np: 'यहाँ काम गर्ने महिला (qui + क्रिया)' },
         { fr: 'le bus qui va au centre', say: 'luh büs kee va o sontr', en: 'the bus that goes downtown', np: 'सहरको केन्द्र जाने बस' },

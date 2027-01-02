@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Paid site: build, local test data and secrets
+dist-paid
+.wrangler
+.dev.vars*

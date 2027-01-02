@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { StoreProvider } from './lib/store'
 import Layout from './components/Layout'
 import Home from './pages/Home'
@@ -13,19 +13,27 @@ import SoundLabPage from './pages/SoundLabPage'
 import LevelsPage from './pages/LevelsPage'
 import MyLearningPage from './pages/MyLearningPage'
 import UnitPage from './pages/UnitPage'
+import CombosPage from './pages/CombosPage'
+import BuildPage from './pages/BuildPage'
+import WallPosterPage from './pages/WallPosterPage'
+import GalleryPage from './pages/GalleryPage'
+import LessonSheetsPage from './pages/LessonSheetsPage'
 import LessonPage from './pages/LessonPage'
 import ToolsPage from './pages/ToolsPage'
 import ProgressPage from './pages/ProgressPage'
 import PracticePage from './pages/PracticePage'
 import ExamTrainerPage from './pages/ExamTrainerPage'
 import WordsPage from './pages/WordsPage'
-import ListsPage from './pages/ListsPage'
+import VocabularyPage from './pages/VocabularyPage'
 import NotebookPage from './pages/NotebookPage'
+import AboutPage from './pages/AboutPage'
+
+const OldList = () => <Navigate to={`/vocabulary/${useParams().id}`} replace />
 
 // Five subjects, like a tutorial site:
 //   /levels/*  French by level (A1 → B2)
 //   /my/*  My learning (own sections)
-//   /exam/*  TEF / TCF        /learn, /lesson/*  French Course        /tools, /practice, /words, /lists, /notes  Practice & Tools
+//   /exam/*  TEF / TCF        /learn, /lesson/*  French Course        /vocabulary/*, /words  Vocabulary        /tools, /practice, /notes  Practice
 export default function App() {
   return (
     <StoreProvider>
@@ -38,6 +46,11 @@ export default function App() {
             <Route path="/levels/:level" element={<LevelsPage />} />
             <Route path="/levels/:level/:topic" element={<LevelsPage />} />
             <Route path="/my" element={<MyLearningPage />} />
+            <Route path="/my/combinations" element={<CombosPage />} />
+            <Route path="/my/build" element={<BuildPage />} />
+            <Route path="/my/poster" element={<WallPosterPage />} />
+            <Route path="/my/gallery" element={<GalleryPage />} />
+            <Route path="/my/sheets" element={<LessonSheetsPage />} />
             <Route path="/my/:id" element={<MyLearningPage />} />
             <Route path="/my/unit/:unit" element={<UnitPage />} />
             <Route path="/my/unit/:unit/:page" element={<UnitPage />} />
@@ -57,10 +70,13 @@ export default function App() {
             <Route path="/practice/exam" element={<ExamTrainerPage />} />
             <Route path="/practice/sounds" element={<SoundLabPage />} />
             <Route path="/words" element={<WordsPage />} />
-            <Route path="/lists" element={<ListsPage />} />
-            <Route path="/lists/:id" element={<ListsPage />} />
+            <Route path="/vocabulary" element={<VocabularyPage />} />
+            <Route path="/vocabulary/:id" element={<VocabularyPage />} />
             <Route path="/notes" element={<NotebookPage />} />
+            <Route path="/about" element={<AboutPage />} />
             {/* old addresses */}
+            <Route path="/lists" element={<Navigate to="/vocabulary" replace />} />
+            <Route path="/lists/:id" element={<OldList />} />
             <Route path="/course" element={<Navigate to="/learn" replace />} />
             <Route path="/syllabus" element={<Navigate to="/learn/syllabus" replace />} />
             <Route path="*" element={<Home />} />

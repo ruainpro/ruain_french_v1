@@ -72,10 +72,10 @@ In "table", the last e is… | "table" को अन्तिम e… | silent |
     what: t('A vowel + n or m often becomes one sound through the nose. You do not say the n. Nepali has this too: the ँ in हाँ.', 'स्वर + n वा m प्रायः नाकबाट निस्कने एउटै आवाज हुन्छ। n बोलिँदैन। नेपालीमा पनि छ: "हाँ" को चन्द्रबिन्दु।'),
     formula: lines(`b#o + on#v = bon (बोँ)#a
 s#o + an#v = sans (साँ)#a
-v#o + in#v = vin (भ्याँ)#a`),
+v#o + in#v = vin (भेँ)#a`),
     how: texts(`on, om: round lips, "ओँ": bon, nom, maison. | on, om: गोलो ओठ, "ओँ": bon, nom, maison।
 an, am, en, em: open mouth, "आँ": dans, enfant, temps. | an, am, en, em: खुला मुख, "आँ": dans, enfant, temps।
-in, im, ain, ein, un: smile, "याँ/एँ": vin, pain, plein, un. | in, im, ain, ein, un: मुस्कान, "एँ": vin, pain, plein, un।
+in, im, ain, ein, un: smile, "एँ": vin, pain, plein, un. | in, im, ain, ein, un: मुस्कान, "एँ": vin, pain, plein, un।
 The nose sound stops when a vowel or a second n/m follows: bon but bonne, un but une. | पछाडि स्वर वा अर्को n/m आए नाके आवाज हराउँछ: bon तर bonne, un तर une।`),
     why: t('People prepared the n too early, so the air went through the nose during the vowel, and then the n itself disappeared. Before another vowel the n was still needed, so it stayed: bon → bonne.', 'मानिसहरूले n को तयारी चाँडै गर्न थाले, त्यसैले स्वरकै बेला सास नाकबाट गयो, अनि n आफैँ हरायो। अर्को स्वरअगाडि n चाहिन्थ्यो, त्यसैले रह्यो: bon → bonne।'),
     table: rows(`le pain | bread | पाउरोटी
@@ -97,6 +97,7 @@ un maison | une maison | un is a nose sound, une has a clear n. They also show g
     quiz: quiz(`Which word does NOT have a nose vowel? | कुन शब्दमा नाके स्वर छैन? | bonne | bon | pain | nn + e brings the clear n back. | nn + e ले स्पष्ट n फर्काउँछ।
 "en" in "enfant" sounds like… | "enfant" को "en" कस्तो सुनिन्छ? | an | in | on | en and an are the same nose sound. | en र an को नाके आवाज एउटै हो।
 How do you write the nose sound before p? | p अगाडि नाके आवाज कसरी लेखिन्छ? | temps | tenps | tanps | Before p and b, n becomes m. | p र b अगाडि n को ठाउँमा m।`),
+    more: '/my/unit/0.4',
   },
   {
     id: 'consonnes', emoji: '🔤', fr: 'C, G, S, CH, J, QU et H', en: 'Tricky consonants: c, g, s, ch, j, qu, h', np: 'झुक्याउने व्यञ्जन: c, g, s, ch, j, qu, h',
@@ -133,7 +134,7 @@ The s in "maison" sounds like… | "maison" को s कस्तो? | z | s | 
 How do you say "ch" in "chez"? | "chez" को "ch" कस्तो? | sh | tch | k | ch is "sh" in French. | फ्रेन्चमा ch = "श"।`),
   },
   {
-    id: 'graphies', emoji: '🧩', fr: 'ILLE, AIL, EIL, GN et TION', en: 'Letter teams: ille, ail, eil, gn, tion', np: 'अक्षर समूह: ille, ail, eil, gn, tion',
+    more: '/my/combinations', id: 'graphies', emoji: '🧩', fr: 'ILLE, AIL, EIL, GN et TION', en: 'Letter teams: ille, ail, eil, gn, tion', np: 'अक्षर समूह: ille, ail, eil, gn, tion',
     what: t('Some groups of letters look hard, but each has one fixed sound. Learn the group once and you can read hundreds of words.', 'केही अक्षर समूह गाह्रो देखिन्छन्, तर हरेकको एउटै निश्चित आवाज छ। एक पटक सिके सयौँ शब्द पढ्न सकिन्छ।'),
     formula: lines(`f#o + ille#v = fille (फिय्)#a
 trav#o + ail#v = travail (आय्)#a

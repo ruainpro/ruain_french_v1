@@ -36,7 +36,7 @@ const lesson: Lesson = {
       items: [
         { fr: 'je suis', say: 'zhuh swee', en: 'I am', np: 'म हुँ / छु' },
         { fr: 'tu es', say: 'tü ay', en: 'you are (friend)', np: 'तिमी हौ / छौ' },
-        { fr: 'il est · elle est · on est', say: 'ee lay · e lay · oh nay', en: 'he is · she is · we are (on)', np: 'ऊ हो · उनी हुन् · हामी हौं (on)' },
+        { fr: 'il est · elle est · on est', say: 'ee lay · e lay · ohn nay', en: 'he is · she is · we are (on)', np: 'ऊ हो · उनी हुन् · हामी हौं (on)' },
         { fr: 'nous sommes', say: 'noo som', en: 'we are', np: 'हामी हौं / छौं' },
         { fr: 'vous êtes', say: 'voo zet', en: 'you are (polite / plural)', np: 'तपाईं हुनुहुन्छ / तिमीहरू हौ' },
         { fr: 'ils sont · elles sont', say: 'eel sohn · el sohn', en: 'they are', np: 'उनीहरू हुन् / छन्' },
@@ -59,7 +59,7 @@ const lesson: Lesson = {
       items: [
         { fr: "j'ai", say: 'zhay', en: 'I have', np: 'मसँग छ' },
         { fr: 'tu as', say: 'tü ah', en: 'you have', np: 'तिमीसँग छ' },
-        { fr: 'il a · elle a · on a', say: 'ee la · e la · oh na', en: 'he has · she has · we have', np: 'उसँग · उनीसँग · हामीसँग छ' },
+        { fr: 'il a · elle a · on a', say: 'ee la · e la · ohn na', en: 'he has · she has · we have', np: 'उसँग · उनीसँग · हामीसँग छ' },
         { fr: 'nous avons', say: 'noo za-vohn', en: 'we have', np: 'हामीसँग छ' },
         { fr: 'vous avez', say: 'voo za-vay', en: 'you have', np: 'तपाईंसँग छ' },
         { fr: 'ils ont · elles ont', say: 'eel zohn · el zohn', en: 'they have', np: 'उनीहरूसँग छ' },

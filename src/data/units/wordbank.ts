@@ -1,5 +1,5 @@
 // Word bank of Unit 0.1: many words for every accent and letter, grouped by the pattern that explains them.
-// Word line: French | English | Nepali.   é·col(e) → · separates syllables, ( ) = written but not spoken, ‿ = the two words are linked.
+// Word line: French | English | Nepali.   é·col(e) → · separates syllables, ( ) = written but not spoken, ‿ = the two words are linked, [on] = the letters to colour (hot = '[').
 import { t, type Text } from '../levels/types'
 
 export interface BankWord { fr: string; syl: string; en: string; np: string }
@@ -19,7 +19,7 @@ export interface Sign {
 
 const words = (s: string): BankWord[] => s.trim().split('\n').map((l) => {
   const [syl, en, np] = l.split('|').map((c) => c.trim())
-  return { syl, fr: syl.replace(/[·()]/g, '').replaceAll('‿', ' '), en, np }
+  return { syl, fr: syl.replace(/[·()[\]]/g, '').replaceAll('‿', ' '), en, np }
 })
 export const pat = (id: string, name: Text, rule: Text, w: string): Pattern => ({ id, name, rule, words: words(w) })
 

@@ -37,7 +37,7 @@ const lesson: Lesson = {
         en: 'Just like Nepali: बोल् + छु, बोल् + छौ, बोल् + छ, बोल् + छौं. French: parl + e, parl + es, parl + e, parl + ons. One stem, different endings. Good news: -e, -es, -e, -ent are SILENT, so 4 of the 6 forms sound exactly the same: "parl".',
         np: 'नेपाली जस्तै: बोल् + छु, बोल् + छौ, बोल् + छ, बोल् + छौं। फ्रेन्च: parl + e, parl + es, parl + e, parl + ons। एउटै मूल, फरक अन्त्य। राम्रो कुरा: -e, -es, -e, -ent बोलिँदैनन्, त्यसैले ६ मध्ये ४ रूप ठ्याक्कै उस्तै सुनिन्छन्: "पार्ल"।',
       },
-      formula: ['parl', '+ e / es / e / ons / ez / ent'],
+      formula: ['parl + e / es / e / ons / ez / ent'],
       items: [
         { fr: 'je parle', say: 'zhuh parl', en: 'I speak', np: 'म बोल्छु' },
         { fr: 'tu parles', say: 'tü parl', en: 'you speak (-es silent)', np: 'तिमी बोल्छौ (-es नबोलिने)' },

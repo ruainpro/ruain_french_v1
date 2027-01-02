@@ -37,7 +37,7 @@ const lesson: Lesson = {
         en: 'Nepali does this a little: राम्रो केटो, राम्री केटी (the adjective changes for a girl). French does it ALWAYS, for every noun, and also for plural. Think of the adjective as a mirror of its noun.',
         np: 'नेपालीमा पनि अलिअलि हुन्छ: राम्रो केटो, राम्री केटी (केटीका लागि विशेषण बदलिन्छ)। फ्रेन्चमा सधैं, हरेक नाममा, र बहुवचनमा पनि हुन्छ। विशेषणलाई नामको ऐना ठान्नुहोस्।',
       },
-      formula: ['adjective', '+ e (f.)', '+ s (pl.)'],
+      formula: ['adjective + e (f.) + s (pl.)'],
       items: [
         { fr: 'un grand appartement', say: 'uhn gron ta-par-tuh-mon', en: 'a big apartment (m.)', np: 'ठूलो अपार्टमेन्ट (पुं.)' },
         { fr: 'une grande maison', say: 'ün grond may-zohn', en: 'a big house (f.): the d is now heard', np: 'ठूलो घर (स्त्री.): अब d सुनिन्छ' },

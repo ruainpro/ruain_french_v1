@@ -7,11 +7,13 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useStore, type UiLang } from '../lib/store'
 import { Bi, T, useT } from '../lib/i18n'
 import type { MyData } from '../lib/my'
+import { PAID } from '../lib/paid'
 import { sectionFor, sections, type Section } from '../data/sections'
 import Icon from './Icon'
 import SettingsDialog from './SettingsDialog'
 import ErrorBoundary from './ErrorBoundary'
 import SoundPop from './SoundPop'
+import WordCard from './WordCard'
 import WritingPad from './WritingPad'
 
 const LANGS: { v: UiLang; label: string }[] = [
@@ -184,6 +186,8 @@ export default function Layout() {
               <Link to="/exam" className="hover:underline">TEF / TCF</Link> · <Link to="/learn" className="hover:underline"><T k="course" /></Link> ·{' '}
               <Link to="/tools" className="hover:underline"><Bi en="Practice" np="अभ्यास" /></Link>
             </p>
+            {PAID && <p className="mt-3 text-sm"><a href="/welcome" data-account className="hover:underline">💳 <Bi en="My subscription" np="मेरो सदस्यता" /></a></p>}
+            <p className="mt-3 text-sm"><Link to="/about" data-credit className="hover:underline"><Bi en="Created by Rupesh Chaulagain · About and contact" np="निर्माता: Rupesh Chaulagain · परिचय र सम्पर्क" /></Link></p>
           </footer>
         </div>
       </div>
@@ -205,6 +209,7 @@ export default function Layout() {
 
       <SettingsDialog open={settings} onClose={() => setSettings(false)} />
       <SoundPop />
+      <WordCard />
       <WritingPad />
     </div>
   )

@@ -1,0 +1,23 @@
+{
+  // The paid site on Cloudflare. Steps: paid/SETUP.md
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "french-for-pr",
+  "main": "paid/worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./dist-paid",
+    "binding": "ASSETS",
+    // The server sees every request first, so no course file leaves without a check
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    // Replace the id with the one that `npx wrangler d1 create french-for-pr` prints
+    { "binding": "DB", "database_name": "french-for-pr", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ],
+  "vars": {
+    // From Google Cloud Console. This id is public, it is not a secret.
+    "GOOGLE_CLIENT_ID": ""
+  },
+  "observability": { "enabled": true }
+}

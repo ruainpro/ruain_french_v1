@@ -4,15 +4,17 @@ import type { Unit, UnitLesson } from '../data/units/types'
 import { lessonNo } from '../data/units'
 import { SUMMARY } from '../data/units/summary01'
 import { SUMMARY02 } from '../data/units/summary02'
+import { SUMMARY04 } from '../data/units/summary04'
 import { Bi } from '../lib/i18n'
 import { speak } from '../lib/speech'
 import { BT } from './Doc'
+import { MouthFace } from './NosePractice'
 import { SoundText } from './Sound'
 
 const big = { fontSize: 54, fontWeight: 800, textAnchor: 'middle' as const }
 const small = { fontSize: 20, fontWeight: 700, textAnchor: 'middle' as const }
 const HOT = '#d97706'
-const CARDS = { ...SUMMARY, ...SUMMARY02 }
+const CARDS = { ...SUMMARY, ...SUMMARY02, ...SUMMARY04 }
 
 function Face({ open }: { open?: boolean }) {
   return (
@@ -99,8 +101,66 @@ const PICS: Record<string, { alt: string; art: ReactNode }> = {
       <text className="sum-fall" x="62" y="50" fontSize="26">😴</text><text className="sum-pop sum-2" x="196" y="50" fontSize="26">🔔</text>
     </>,
   },
+  'on-om': {
+    alt: 'A face with round lips and air coming out of the nose: on. With a double n the nose is switched off: bonne',
+    art: <>
+      <svg x="4" y="8" width="126" height="130"><MouthFace face="on" className="" /></svg>
+      <g fontSize="40" fontWeight="800"><text x="146" y="58">b</text><text x="171" y="58" fill={HOT}>on</text><text className="sum-pop" x="226" y="56" fontSize="30">👃</text>
+        <text className="sum-pop sum-2" x="146" y="120">bo<tspan fill={HOT}>nn</tspan>e</text></g>
+    </>,
+  },
+  'an-en': {
+    alt: 'A face with an open mouth and air coming out of the nose. Four spellings, an, am, en and em, make one sound',
+    art: <>
+      <svg x="4" y="8" width="126" height="130"><MouthFace face="an" className="" /></svg>
+      <g fontSize="30" fontWeight="800"><text className="sum-pop" x="146" y="46">an</text><text className="sum-pop" x="206" y="46">am</text><text className="sum-pop sum-2" x="146" y="82">en</text><text className="sum-pop sum-2" x="206" y="82">em</text></g>
+      <path className="sum-draw" pathLength="1" d="M146 94H252" stroke={HOT} strokeWidth="5" strokeLinecap="round" />
+      <text className="sum-pop sum-3" x="199" y="130" fontSize="34" fontWeight="800" textAnchor="middle" fill={HOT}>आँ</text>
+    </>,
+  },
+  'in-ain': {
+    alt: 'A smiling face with air coming out of the nose. in, ain, ein and ym make one sound',
+    art: <>
+      <svg x="4" y="8" width="126" height="130"><MouthFace face="in" className="" /></svg>
+      <g fontSize="30" fontWeight="800"><text className="sum-pop" x="146" y="46">in</text><text className="sum-pop" x="200" y="46">ain</text><text className="sum-pop sum-2" x="146" y="82">ym</text><text className="sum-pop sum-2" x="200" y="82">ein</text></g>
+      <path className="sum-draw" pathLength="1" d="M146 94H252" stroke={HOT} strokeWidth="5" strokeLinecap="round" />
+      <text className="sum-pop sum-3" x="199" y="130" fontSize="34" fontWeight="800" textAnchor="middle" fill={HOT}>एँ</text>
+    </>,
+  },
+  'un-um': {
+    alt: 'A face with loose lips and air coming out of the nose: un. With an e the nose is switched off: une',
+    art: <>
+      <svg x="4" y="8" width="126" height="130"><MouthFace face="un" className="" /></svg>
+      <g fontSize="40" fontWeight="800"><text x="146" y="58" fill={HOT}>un</text><text className="sum-pop" x="212" y="56" fontSize="30">👃</text><text className="sum-pop sum-2" x="146" y="120">u<tspan fill={HOT}>ne</tspan></text></g>
+    </>,
+  },
+  ien: {
+    alt: 'il vient: one person, nose sound. ils viennent: many people, a real n',
+    art: <>
+      <g fontSize="32" fontWeight="800"><text x="16" y="58">il v<tspan fill={HOT}>ien</tspan>t</text><text x="16" y="124">ils vie<tspan fill={HOT}>nn</tspan>ent</text></g>
+      <text className="sum-pop" x="166" y="58" fontSize="34">🧍👃</text><text className="sum-pop sum-2" x="212" y="124" fontSize="34">👥</text>
+    </>,
+  },
+  oin: {
+    alt: 'loin: first round lips for o, then a smile for in',
+    art: <>
+      <svg x="2" y="4" width="84" height="88"><MouthFace face="o" className="" /></svg><svg x="194" y="4" width="84" height="88"><MouthFace face="in" className="" /></svg>
+      <Arrow d="M98 48H180" tip="M168 38l13 10l-13 10" />
+      <g fontSize="42" fontWeight="800"><text x="94" y="134">l</text><text x="108" y="134" fill="#2563eb">o</text><text x="136" y="134" fill={HOT}>in</text></g>
+    </>,
+  },
 }
 
+/** The animated picture of a lesson with its rule, for the "At a glance" graphic */
+export const lessonCard = (id: string) => (id in CARDS && id in PICS ? CARDS[id] : undefined)
+export function LessonArt({ id }: { id: string }) {
+  const [run, setRun] = useState(0)
+  return (
+    <button onClick={() => { setRun(run + 1); speak(CARDS[id].ex[0]) }} aria-label={`${PICS[id].alt}. Play again`} className="block w-full rounded-xl bg-gradient-to-br from-fr-blue/10 to-amber-400/20 p-2">
+      <svg key={run} viewBox="0 0 280 145" className="sum-pic mx-auto h-32 w-full" fill="currentColor" aria-hidden="true">{PICS[id].art}</svg>
+    </button>
+  )
+}
 export function LessonCard({ lesson, n }: { lesson: UnitLesson; n: number }) {
   const s = CARDS[lesson.id]
   const p = PICS[lesson.id]

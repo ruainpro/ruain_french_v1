@@ -40,12 +40,12 @@ const categories: VocabCategory[] = [
 
 const words: VocabWord[] = [
   // Pets
-  { cat: 'pets', p: 1, fr: 'le chien', emoji: '🐶', g: 'm', pl: 'les chiens', say: 'luh shyan', dev: 'लु श्याँ', en: 'dog', np: 'कुकुर', memo: 'Female dog: la chienne.', memoNp: 'माउ कुकुर: la chienne।' },
+  { cat: 'pets', p: 1, fr: 'le chien', emoji: '🐶', g: 'm', pl: 'les chiens', say: 'luh shyan', dev: 'लु श्येँ', en: 'dog', np: 'कुकुर', memo: 'Female dog: la chienne.', memoNp: 'माउ कुकुर: la chienne।' },
   { cat: 'pets', p: 1, fr: 'le chat', emoji: '🐱', g: 'm', pl: 'les chats', say: 'luh sha', dev: 'लु शा', en: 'cat', np: 'बिरालो', memo: 'Silent t: "sha".', memoNp: 't बोलिँदैन: "शा"।' },
-  { cat: 'pets', p: 1, fr: 'le lapin', emoji: '🐰', g: 'm', pl: 'les lapins', say: 'luh la-pan', dev: 'लु लापँ', en: 'rabbit', np: 'खरायो' },
+  { cat: 'pets', p: 1, fr: 'le lapin', emoji: '🐰', g: 'm', pl: 'les lapins', say: 'luh la-pan', dev: 'लु लापेँ', en: 'rabbit', np: 'खरायो' },
   { cat: 'pets', p: 1, fr: "l'oiseau", emoji: '🐦', g: 'm', pl: 'les oiseaux', say: 'lwa-zoh', dev: 'ल्वाजो', en: 'bird', np: 'चरा', memo: 'All 5 vowels: o-i-e-a-u.', memoNp: 'पाँचै स्वर: o-i-e-a-u।' },
   { cat: 'pets', p: 1, fr: 'le poisson', emoji: '🐟', g: 'm', pl: 'les poissons', say: 'luh pwa-sohn', dev: 'लु प्वासोँ', en: 'fish', np: 'माछा', memo: 'poisson (fish) ≠ poison (poison).', memoNp: 'poisson (माछा) ≠ poison (विष)।' },
-  { cat: 'pets', p: 2, fr: 'le hamster', emoji: '🐹', g: 'm', pl: 'les hamsters', say: 'luh am-stair', en: 'hamster', np: 'ह्याम्स्टर', memo: 'Not "l\'hamster": the h is a wall.', memoNp: '"l\'hamster" होइन।' },
+  { cat: 'pets', p: 2, fr: 'le hamster', emoji: '🐹', g: 'm', pl: 'les hamsters', say: 'luh amm-stair', en: 'hamster', np: 'ह्याम्स्टर', memo: 'Not "l\'hamster": the h is a wall.', memoNp: '"l\'hamster" होइन।' },
   { cat: 'pets', p: 2, fr: 'le poisson rouge', emoji: '🐠', g: 'm', pl: 'les poissons rouges', say: 'luh pwa-sohn roozh', en: 'goldfish', np: 'सुनौलो माछा', memo: 'French says "red fish".', memoNp: 'फ्रेन्चमा "रातो माछा"।' },
   { cat: 'pets', p: 2, fr: 'la tortue', emoji: '🐢', g: 'f', pl: 'les tortues', say: 'la tor-tü', en: 'turtle / tortoise', np: 'कछुवा' },
   { cat: 'pets', p: 3, fr: "le cochon d'Inde", emoji: '🐹', g: 'm', pl: "les cochons d'Inde", say: 'luh ko-shohn dand', en: 'guinea pig', np: 'गिनी पिग' },
@@ -61,7 +61,7 @@ const words: VocabWord[] = [
   { cat: 'farm', p: 1, fr: 'le canard', emoji: '🦆', g: 'm', pl: 'les canards', say: 'luh ka-nar', en: 'duck', np: 'हाँस', memo: 'Silent d.', memoNp: 'd बोलिँदैन।' },
   { cat: 'farm', p: 2, fr: 'le coq', emoji: '🐓', g: 'm', pl: 'les coqs', say: 'luh kok', en: 'rooster', np: 'भाले', memo: 'Symbol of France. It says "cocorico"!', memoNp: 'फ्रान्सको प्रतीक। "cocorico" बास्छ!' },
   { cat: 'farm', p: 2, fr: 'le taureau', emoji: '🐂', g: 'm', pl: 'les taureaux', say: 'luh toh-roh', en: 'bull', np: 'साँढे', memo: 'Taurus = taureau.', memoNp: 'वृष राशि (Taurus) = taureau।' },
-  { cat: 'farm', p: 2, fr: "l'âne", emoji: '🐴', g: 'm', pl: 'les ânes', say: 'lahn', en: 'donkey', np: 'गधा' },
+  { cat: 'farm', p: 2, fr: "l'âne", emoji: '🐴', g: 'm', pl: 'les ânes', say: 'lann', en: 'donkey', np: 'गधा' },
   { cat: 'farm', p: 3, fr: 'la dinde', emoji: '🦃', g: 'f', pl: 'les dindes', say: 'la dand', en: 'turkey', np: 'टर्की' },
 
   // Garden & small creatures
@@ -81,7 +81,7 @@ const words: VocabWord[] = [
   { cat: 'wild', p: 1, fr: 'le lion', emoji: '🦁', g: 'm', pl: 'les lions', say: 'luh lyohn', en: 'lion', np: 'सिंह' },
   { cat: 'wild', p: 1, fr: 'le tigre', emoji: '🐯', g: 'm', pl: 'les tigres', say: 'luh teegr', en: 'tiger', np: 'बाघ', memo: 'Nepal\'s Bengal tiger: le tigre du Bengale.', memoNp: 'नेपालको पाटे बाघ: le tigre du Bengale।' },
   { cat: 'wild', p: 1, fr: "l'éléphant", emoji: '🐘', g: 'm', pl: 'les éléphants', say: 'lay-lay-fon', en: 'elephant', np: 'हात्ती' },
-  { cat: 'wild', p: 1, fr: 'le singe', emoji: '🐒', g: 'm', pl: 'les singes', say: 'luh sanzh', dev: 'लु सँज', en: 'monkey', np: 'बाँदर' },
+  { cat: 'wild', p: 1, fr: 'le singe', emoji: '🐒', g: 'm', pl: 'les singes', say: 'luh sanzh', dev: 'लु सेँज', en: 'monkey', np: 'बाँदर' },
   { cat: 'wild', p: 1, fr: "l'ours", emoji: '🐻', g: 'm', pl: 'les ours', say: 'loors', dev: 'लुर्स', en: 'bear', np: 'भालु', memo: 'Here the s IS pronounced. Plural does not change.', memoNp: 'यहाँ s बोलिन्छ। बहुवचनमा बदलिँदैन।' },
   { cat: 'wild', p: 1, fr: 'le serpent', emoji: '🐍', g: 'm', pl: 'les serpents', say: 'luh sair-pon', en: 'snake', np: 'सर्प', memo: 'serpent ≈ सर्प: almost the same word!', memoNp: 'serpent ≈ सर्प: झन्डै उस्तै!' },
   { cat: 'wild', p: 2, fr: 'le loup', emoji: '🐺', g: 'm', pl: 'les loups', say: 'luh loo', en: 'wolf', np: 'ब्वाँसो', memo: 'Silent p.', memoNp: 'p बोलिँदैन।' },

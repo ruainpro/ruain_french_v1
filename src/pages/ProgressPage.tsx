@@ -113,7 +113,7 @@ export default function ProgressPage() {
             </div>
             <ol className="card divide-y divide-fr-line overflow-hidden">
               <PlanRow icon="📘" title="todayLesson" sub={resume ? <Bi en={resume.ref.en} np={resume.ref.np} /> : '—'} minutes={10} to={resumeUrl} />
-              <PlanRow icon="⭐" title="todayReview" sub={due ? <>{due} <T k="reviewDue" /></> : <T k="nothingDue" />} minutes={5} to="/words?tab=review" done={words.length > 0 && due === 0} />
+              <PlanRow icon="⭐" title="todayReview" sub={due ? <>{due} <T k="reviewDue" /></> : <T k="nothingDue" />} minutes={5} to="/vocabulary/today" done={words.length > 0 && due === 0} />
               {mistakes > 0 ? (
                 <PlanRow icon="❗" title="todayMistakes" sub={<>{mistakes} <T k="mistakesToFix" /></>} minutes={5} to="/practice?scope=mistakes&mode=quiz" />
               ) : (
@@ -191,7 +191,7 @@ export default function ProgressPage() {
 
           {/* Shortcuts */}
           <section className="card divide-y divide-fr-line overflow-hidden">
-            <Link to="/lists/animaux" className="flex items-center gap-3 p-4 hover:bg-fr-soft/50">
+            <Link to="/vocabulary/animaux" className="flex items-center gap-3 p-4 hover:bg-fr-soft/50">
               <span className="text-2xl" aria-hidden="true">🐾</span>
               <span className="min-w-0 flex-1"><T k="wordLists" className="block font-semibold" /><span className="text-xs text-fr-mute">{animalList.en} · {animalList.words.length} <T k="words" /></span></span>
               <Icon name="chevron" className="size-4 text-fr-mute" />

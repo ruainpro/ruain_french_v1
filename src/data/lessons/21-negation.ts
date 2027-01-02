@@ -59,7 +59,7 @@ const lesson: Lesson = {
         { fr: 'Je ne fume jamais.', say: 'zhuh nuh füm zha-may', en: 'I never smoke. (ne … jamais)', np: 'म कहिल्यै चुरोट खाँदिनँ।' },
         { fr: "Je n'habite plus à Pokhara.", say: 'zhuh na-beet plü za po-ka-ra', en: "I don't live in Pokhara anymore. (ne … plus)", np: 'म अब पोखरामा बस्दिनँ।' },
         { fr: 'Je ne comprends rien.', say: 'zhuh nuh kohn-pron ryan', en: "I don't understand anything. (ne … rien)", np: 'मैले केही बुझिनँ।' },
-        { fr: 'Il ne connaît personne.', say: 'eel nuh ko-nay pehr-son', en: "He doesn't know anybody. (ne … personne)", np: 'उसले कसैलाई चिन्दैन।' },
+        { fr: 'Il ne connaît personne.', say: 'eel nuh ko-nay pehr-sonn', en: "He doesn't know anybody. (ne … personne)", np: 'उसले कसैलाई चिन्दैन।' },
       ],
       rule: 'Exam listening trap: « Je ne travaille plus le lundi » = I DON’T work on Mondays anymore. One small word (plus) changes the answer.',
       ruleNp: 'सुनाइ जाल: « Je ne travaille plus le lundi » = म अब सोमबार काम गर्दिनँ। एउटा सानो शब्द (plus) ले उत्तर बदल्छ।',

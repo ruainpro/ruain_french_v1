@@ -60,7 +60,7 @@ const lesson: Lesson = {
       intro: 'One question to ask: is it a city, a masculine country, a feminine country, or a plural country?',
       introNp: 'एउटा प्रश्न सोध्नुहोस्: सहर हो, पुलिङ्ग देश, स्त्रीलिङ्ग देश, कि बहुवचन देश?',
       items: [
-        { fr: 'à Toronto · à Katmandou', say: 'a to-ron-to', en: 'city → à', np: 'सहर → à' },
+        { fr: 'à Toronto · à Katmandou', say: 'a to-rohn-to', en: 'city → à', np: 'सहर → à' },
         { fr: 'au Canada · au Népal', say: 'o ka-na-da · o nay-pal', en: 'masculine country → au', np: 'पुलिङ्ग देश → au' },
         { fr: 'en France · en Inde', say: 'on frons · on nand', en: 'feminine country (often ends in -e) or vowel → en', np: 'स्त्रीलिङ्ग देश (प्रायः -e अन्त्य) वा स्वर → en' },
         { fr: 'aux États-Unis', say: 'o zay-ta-zü-nee', en: 'plural country → aux', np: 'बहुवचन देश → aux' },

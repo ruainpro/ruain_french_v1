@@ -4,9 +4,12 @@ import type { ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { CHECKLIST, FAQ, PHRASES, SKILL_META, STRATEGIES, TCF, TCF_NCLC, TEF, type ExamPart } from '../data/exam'
 import { ELIMINATION, GOLDEN_RULES, SKILL_TIPS, TIME_BUDGET } from '../data/examTips'
-import { BT, DocPage, DocTitle, Example, ExLine, H2, Note, P, PrevNext, TryIt, UL, type Text } from '../components/Doc'
+import { BT, DocPage, DocTitle, Example, ExLine, H2, Note, P, PrevNext, TryIt, UL } from '../components/Doc'
 import { Bi } from '../lib/i18n'
+import { EXAM_GLANCE } from '../data/glance'
+import { GlanceOf } from '../components/Glance'
 import Icon from '../components/Icon'
+import PlanPage from './PlanPage'
 
 const IRCC = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html'
 
@@ -89,6 +92,7 @@ function SkillChapter({ skill }: { skill: ExamPart['skill'] }) {
   return (
     <>
       <DocTitle title={{ en: m.en, np: m.np }} fr={m.fr.split(' (')[0]} lead={{ en: `How the ${m.en.toLowerCase()} part works in each test, and the strategies that raise your score.`, np: `हरेक परीक्षामा ${m.np} भाग कसरी हुन्छ, र अंक बढाउने रणनीति।` }} />
+      <GlanceOf key={skill} g={EXAM_GLANCE[skill]} />
       <PrevNext />
       <H2 t={{ en: 'What is tested', np: 'के जाँचिन्छ' }} />
       <Table
@@ -286,133 +290,12 @@ const CHAPTERS: Record<string, () => ReactNode> = {
         ]}
       />
       <Example>
-        <BT t={{ en: 'Rupesh has English CLB 6 and French NCLC 7, 8, 7, 7 → he gets +50 bonus points (plus the normal second-language points).', np: 'रुपेशको अंग्रेजी CLB 6 र फ्रेन्च NCLC 7, 8, 7, 7 → उसले +५० बोनस अंक पाउँछ (साथै दोस्रो भाषाका सामान्य अंक)।' }} />
+        <BT t={{ en: 'Maya has English CLB 6 and French NCLC 7, 8, 7, 7 → she gets +50 bonus points (plus the normal second-language points).', np: 'मायाको अंग्रेजी CLB 6 र फ्रेन्च NCLC 7, 8, 7, 7 → उनले +५० बोनस अंक पाउँछिन् (साथै दोस्रो भाषाका सामान्य अंक)।' }} />
       </Example>
       <Official />
     </>
   ),
-  '3-months': () => (
-    <>
-      <DocTitle
-        title={{ en: '3-month TEF / TCF plan', np: '३ महिनाको TEF / TCF योजना' }}
-        lead={{ en: 'An intensive 12-week plan (2½–3 hours a day) to get exam-ready. Read the honest expectations first, then follow the plan week by week.', np: 'परीक्षाका लागि तयार हुन १२ हप्ताको गहन योजना (दिनको २½–३ घण्टा)। पहिले यथार्थ अपेक्षा पढ्नुहोस्, अनि हप्ता-हप्ता योजना पछ्याउनुहोस्।' }}
-      />
-      <PrevNext />
-
-      <H2 t={{ en: 'What 3 months can do (honestly)', np: '३ महिनामा के सम्भव छ (इमानदारीपूर्वक)' }} />
-      <P t={{ en: '3 months × 2½ hours a day ≈ 200 hours. This is what that usually gives:', np: '३ महिना × दिनको २½ घण्टा ≈ २०० घण्टा। यसले प्रायः यति दिन्छ:' }} />
-      <Table
-        head={[<Bi en="You start at" np="सुरुको स्तर" />, <Bi en="After 3 months" np="३ महिनापछि" />, <Bi en="What it means" np="यसको अर्थ" />]}
-        rows={[
-          [<Bi en="Zero" np="शून्य" />, 'A2 · NCLC 3–4', <BT t={{ en: 'A strong base, not yet the bonus. Keep going with the syllabus.', np: 'बलियो आधार, तर बोनस होइन। पाठ्यक्रम जारी राख्नुहोस्।' }} className="text-sm" />],
-          ['A2 · NCLC 3–4', 'B1 · NCLC 5', <BT t={{ en: 'Halfway. Many CEC jobs (TEER 2–3) need NCLC 5.', np: 'आधा बाटो। धेरै CEC काम (TEER 2–3) लाई NCLC 5 चाहिन्छ।' }} className="text-sm" />],
-          ['B1 · NCLC 5–6', 'B2 · NCLC 7 🎯', <BT t={{ en: 'The classic 3-month exam sprint: this plan is made for you.', np: '३ महिनाको परीक्षा तयारी: यो योजना तपाईंकै लागि।' }} className="text-sm" />],
-          ['B2 · NCLC 7', 'NCLC 8–9', <BT t={{ en: 'More CRS points for each skill.', np: 'हरेक सीपमा थप CRS अंक।' }} className="text-sm" />],
-        ]}
-        highlight={2}
-      />
-      <Note tone="warn">
-        <BT t={{ en: 'From zero, NCLC 7 usually takes 550–650 hours (12–16 months at 1–1½ hours a day). If you start from zero, use these 3 months for Stages 1–2 of the syllabus, and use this exam plan in your last 3 months before the test.', np: 'शून्यबाट NCLC 7 पुग्न प्रायः ५५०–६५० घण्टा लाग्छ (दिनको १–१½ घण्टामा १२–१६ महिना)। शून्यबाट सुरु गर्दै हुनुहुन्छ भने यी ३ महिना पाठ्यक्रमको चरण १–२ मा लगाउनुहोस्, र परीक्षाअघिका अन्तिम ३ महिनामा यो योजना प्रयोग गर्नुहोस्।' }} />
-      </Note>
-
-      <H2 t={{ en: 'Your daily schedule (2½–3 hours)', np: 'तपाईंको दैनिक तालिका (२½–३ घण्टा)' }} />
-      <Table
-        head={[<Bi en="Time" np="समय" />, <Bi en="Activity" np="गतिविधि" />, <Bi en="Where" np="कहाँ" />]}
-        rows={[
-          ['30 min', <BT t={{ en: 'Vocabulary: 15–20 new words + review of due words.', np: 'शब्द: १५–२० नयाँ शब्द + बाँकी शब्द दोहोर्याइ।' }} className="text-sm" />, <a className="text-fr-link hover:underline" href="#vocab">Vocabulary · Words</a>],
-          ['45 min', <BT t={{ en: 'Grammar / lesson: one chapter section, then write 5 example sentences.', np: 'व्याकरण / पाठ: एउटा खण्ड, अनि ५ उदाहरण वाक्य लेख्नुहोस्।' }} className="text-sm" />, 'French Course'],
-          ['45 min', <BT t={{ en: 'Listening: exam-style questions + 15 min shadowing (see below).', np: 'सुनाइ: परीक्षा शैलीका प्रश्न + १५ मिनेट shadowing (तल हेर्नुहोस्)।' }} className="text-sm" />, 'Practice · Radio-Canada · RFI'],
-          ['30 min', <BT t={{ en: 'Reading: one text with timed questions (1½ min per question).', np: 'पढाइ: समय सहितका प्रश्नसहित एउटा लेख (प्रति प्रश्न १½ मिनेट)।' }} className="text-sm" />, 'Practice · TV5MONDE'],
-          ['30 min', <BT t={{ en: 'Output: writing task on Mon / Wed / Fri, recorded speaking task on Tue / Thu / Sat.', np: 'प्रयोग: सोम / बुध / शुक्र लेखन कार्य, मंगल / बिही / शनि रेकर्ड गरिएको बोलाइ।' }} className="text-sm" />, 'Notes · phone recorder'],
-        ]}
-      />
-
-      <H2 t={{ en: 'The 12-week plan', np: '१२ हप्ताको योजना' }} />
-      <Table
-        head={[<Bi en="Weeks" np="हप्ता" />, <Bi en="Focus" np="केन्द्र" />, <Bi en="Key tasks" np="मुख्य काम" />, <Bi en="Goal" np="लक्ष्य" />]}
-        rows={[
-          ['1', <b><Bi en="Diagnose" np="जाँच" /></b>, <BT className="text-sm" t={{ en: 'Do a full timed mock. Choose TEF or TCF and book a date ~12 weeks away. Read the format chapters.', np: 'पूर्ण समय सहितको नमुना परीक्षा दिनुहोस्। TEF वा TCF छानी ~१२ हप्तापछिको मिति बुक गर्नुहोस्। ढाँचाका अध्याय पढ्नुहोस्।' }} />, <BT className="text-sm" t={{ en: 'Know your weakest skill.', np: 'सबैभन्दा कमजोर सीप थाहा पाउने।' }} />],
-          ['2–4', <b><Bi en="Foundations" np="आधार" /></b>, <BT className="text-sm" t={{ en: 'Core tenses: présent, passé composé, imparfait, futur, conditionnel. 300+ words. Daily listening. 3 short writings a week.', np: 'मुख्य काल: présent, passé composé, imparfait, futur, conditionnel। ३००+ शब्द। दैनिक सुनाइ। हप्तामा ३ छोटा लेख।' }} />, <BT className="text-sm" t={{ en: 'Write 120 words without big mistakes.', np: 'ठूलो गल्ती बिना १२० शब्द लेख्ने।' }} />],
-          ['5–8', <b><Bi en="Exam skills" np="परीक्षा सीप" /></b>, <BT className="text-sm" t={{ en: 'Every task type every week. Learn templates and the phrase bank. Timed sections. 2 corrected writings and daily recorded speaking.', np: 'हरेक हप्ता सबै प्रकारका काम। ढाँचा र वाक्यांश संग्रह सिक्ने। समय सहितका खण्ड। २ सच्याइएका लेख र दैनिक रेकर्ड गरिएको बोलाइ।' }} />, <BT className="text-sm" t={{ en: 'Finish every section on time.', np: 'हरेक खण्ड समयमै सक्ने।' }} />],
-          ['9–11', <b><Bi en="Mock exams" np="नमुना परीक्षा" /></b>, <BT className="text-sm" t={{ en: '2 full timed mocks a week. Keep an error log. Extra work on the weakest skill. Polish opinion answers (3 arguments + examples).', np: 'हप्तामा २ पूर्ण नमुना परीक्षा। गल्तीको सूची राख्ने। कमजोर सीपमा थप काम। विचारका उत्तर (३ तर्क + उदाहरण) निखार्ने।' }} />, <BT className="text-sm" t={{ en: 'NCLC 7 level in every mock section.', np: 'हरेक नमुना खण्डमा NCLC 7 स्तर।' }} />],
-          ['12', <b><Bi en="Taper" np="हल्का दोहोर्याइ" /></b>, <BT className="text-sm" t={{ en: 'Light review only: phrase bank, error log, self-introduction. Check ID, centre and time. Sleep well.', np: 'हल्का दोहोर्याइ मात्र: वाक्यांश, गल्तीको सूची, आफ्नो परिचय। परिचयपत्र, केन्द्र र समय जाँच्ने। राम्रोसँग सुत्ने।' }} />, <BT className="text-sm" t={{ en: 'Arrive calm and rested.', np: 'शान्त र आराम गरेर पुग्ने।' }} />],
-        ]}
-      />
-      <TryIt to="/practice/exam?mode=exam" label={<Bi en="Start with a full mock exam »" np="पूर्ण नमुना परीक्षाबाट सुरु गर्नुहोस् »" />} />
-
-      <H2 t={{ en: 'Weekly checklist', np: 'साप्ताहिक जाँचसूची' }} />
-      <UL items={[
-        { en: 'At least 6 study days.', np: 'कम्तीमा ६ दिन अध्ययन।' },
-        { en: '100+ new words learned and reviewed.', np: '१००+ नयाँ शब्द सिकेर दोहोर्याइएको।' },
-        { en: '2 writing tasks written AND corrected.', np: '२ लेखन कार्य लेखिएको र सच्याइएको।' },
-        { en: '3 speaking tasks recorded and listened back.', np: '३ बोलाइ रेकर्ड गरी फेरि सुनिएको।' },
-        { en: '1 timed mock section (from week 9: 2 full mocks).', np: '१ समय सहितको नमुना खण्ड (हप्ता ९ देखि: २ पूर्ण नमुना)।' },
-        { en: 'Error log updated and reviewed.', np: 'गल्तीको सूची अद्यावधिक र दोहोर्याइएको।' },
-      ]} />
-
-      <H2 t={{ en: 'Shadowing: the best listening + speaking trick', np: 'Shadowing: सुनाइ र बोलाइको उत्तम तरिका' }} />
-      <P t={{ en: 'Shadowing means speaking at the same time as a recording, like a shadow. It trains your ear, your pronunciation and your speed together.', np: 'Shadowing भनेको छायाँ जस्तै रेकर्डिङसँगै बोल्नु हो। यसले कान, उच्चारण र गति सँगै अभ्यास गराउँछ।' }} />
-      <ol className="my-3 list-decimal space-y-1.5 pl-6 text-[16px] leading-7 marker:font-bold marker:text-fr-blue">
-        {[
-          { en: 'Choose 1–2 minutes of audio with a transcript (e.g. RFI Français facile).', np: 'लिखित पाठ भएको १–२ मिनेटको अडियो छान्नुहोस् (जस्तै RFI Français facile)।' },
-          { en: 'Listen once. Then read the transcript and check new words.', np: 'एक पटक सुन्नुहोस्। अनि लिखित पाठ पढी नयाँ शब्द हेर्नुहोस्।' },
-          { en: 'Play it again and speak WITH the speaker, one second behind.', np: 'फेरि बजाउनुहोस् र वक्तासँगै, एक सेकेन्ड पछाडि बोल्नुहोस्।' },
-          { en: 'Repeat 5 times, then record yourself and compare.', np: '५ पटक दोहोर्याउनुहोस्, अनि आफ्नो आवाज रेकर्ड गरी तुलना गर्नुहोस्।' },
-        ].map((x) => <li key={x.en}><BT t={x} /></li>)}
-      </ol>
-
-      <H2 t={{ en: 'Keep an error log', np: 'गल्तीको सूची राख्नुहोस्' }} />
-      <P t={{ en: 'Create a note called "Erreurs" in Notes. For every mistake write: what I said → the correct French → the rule. Read it every Sunday. Most learners repeat the same 20 mistakes: fix those and your score jumps.', np: 'Notes मा "Erreurs" नामको नोट बनाउनुहोस्। हरेक गल्तीमा लेख्नुहोस्: मैले के भनेँ → सही फ्रेन्च → नियम। हरेक आइतबार पढ्नुहोस्। धेरैजसो विद्यार्थी उही २० गल्ती दोहोर्याउँछन्: ती सुधारे अंक उफ्रिन्छ।' }} />
-      <Example title={<Bi en="Error log example" np="गल्तीको सूचीको उदाहरण" />}>
-        <ExLine fr="J'ai 30 ans." t={{ en: '❌ Je suis 30 ans → ✅ J’ai 30 ans. Rule: age uses avoir.', np: '❌ Je suis 30 ans → ✅ J’ai 30 ans। नियम: उमेरमा avoir।' }} />
-        <ExLine fr="Je suis allé au Canada." t={{ en: '❌ J’ai allé → ✅ Je suis allé. Rule: aller uses être in the past.', np: '❌ J’ai allé → ✅ Je suis allé। नियम: aller को भूतकालमा être।' }} />
-      </Example>
-
-      <H2 t={{ en: 'Topics that often come up', np: 'प्रायः आउने विषय' }} />
-      <P t={{ en: 'Prepare vocabulary and 3 arguments for each of these. They appear again and again in reading, writing and speaking:', np: 'यी हरेकका लागि शब्द र ३ तर्क तयार राख्नुहोस्। पढाइ, लेखाइ र बोलाइमा बारम्बार आउँछन्:' }} />
-      <div id="vocab" className="my-3 flex flex-wrap gap-2 text-sm">
-        {[
-          ['💼 Work & jobs', '/lists/travail'], ['🏙️ Housing & city life', '/lists/ville'], ['🩺 Health', '/lists/sante'], ['🌦️ Environment & weather', '/lists/meteo'],
-          ['🛒 Shopping & consumption', '/lists/nourriture'], ['👨‍👩‍👧 Family & society', '/lists/famille'], ['🍁 Immigration & integration', '/lists/canada'], ['🔗 Opinions & linking words', '/lists/connecteurs'],
-        ].map(([label, to]) => <Link key={to} to={to} className="chip bg-fr-soft hover:bg-fr-line">{label}</Link>)}
-        <span className="chip bg-fr-soft text-fr-mute">📱 Technology</span>
-        <span className="chip bg-fr-soft text-fr-mute">🎓 Education</span>
-        <span className="chip bg-fr-soft text-fr-mute">✈️ Travel & leisure</span>
-      </div>
-
-      <H2 t={{ en: '10 tutor tips for your last 3 months', np: 'अन्तिम ३ महिनाका लागि शिक्षकका १० सुझाव' }} />
-      <ol className="my-3 list-decimal space-y-2 pl-6 text-[16px] leading-7 marker:font-bold marker:text-fr-blue">
-        {[
-          { en: 'Book your test now. A fixed date makes you study every day.', np: 'अहिल्यै परीक्षा बुक गर्नुहोस्। तोकिएको मितिले हरेक दिन पढ्न बाध्य बनाउँछ।' },
-          { en: 'Use the official sample tests on the TEF / TCF websites to learn the exact format.', np: 'ठ्याक्कै ढाँचा सिक्न TEF / TCF वेबसाइटका आधिकारिक नमुना परीक्षा प्रयोग गर्नुहोस्।' },
-          { en: 'From week 5, always practise with a timer.', np: 'हप्ता ५ देखि सधैं टाइमर राखेर अभ्यास गर्नुहोस्।' },
-          { en: 'Learn 5–6 writing templates (email, letter, story, opinion) and adapt them. Never memorise whole texts.', np: '५–६ लेखन ढाँचा (इमेल, पत्र, कथा, विचार) सिकेर मिलाउनुहोस्। पूरा लेख कहिल्यै कण्ठ नगर्नुहोस्।' },
-          { en: 'For speaking, prepare: your introduction, 10 question forms, and 3 arguments for common topics.', np: 'बोलाइका लागि तयार राख्नुहोस्: आफ्नो परिचय, १० प्रश्नका रूप, र सामान्य विषयका ३ तर्क।' },
-          { en: 'Get your writing corrected (teacher, tutor or language partner). Uncorrected mistakes become habits.', np: 'लेखाइ सच्याउन लगाउनुहोस् (शिक्षक, ट्युटर वा भाषा साथी)। नसच्याइएका गल्ती बानी बन्छन्।' },
-          { en: 'Listen to French every day, including Canadian accents (Radio-Canada OHdio).', np: 'हरेक दिन फ्रेन्च सुन्नुहोस्, क्यानडाली लवज सहित (Radio-Canada OHdio)।' },
-          { en: 'Balance all four skills: the weakest one decides your bonus.', np: 'चारै सीप सन्तुलित राख्नुहोस्: सबैभन्दा कमजोरले बोनस तय गर्छ।' },
-          { en: 'Review your error log every week.', np: 'हरेक हप्ता गल्तीको सूची दोहोर्याउनुहोस्।' },
-          { en: 'Rest the last two days. A tired brain loses points in listening.', np: 'अन्तिम दुई दिन आराम गर्नुहोस्। थाकेको दिमागले सुनाइमा अंक गुमाउँछ।' },
-        ].map((x) => <li key={x.en}><BT t={x} /></li>)}
-      </ol>
-
-      <H2 t={{ en: 'Free resources', np: 'निःशुल्क स्रोत' }} />
-      <ul className="my-3 space-y-2 text-[16px]">
-        {[
-          ['TV5MONDE · Apprendre le français', 'https://apprendre.tv5monde.com/', { en: 'videos + exercises by level', np: 'स्तर अनुसार भिडियो + अभ्यास' }],
-          ['RFI · Français facile', 'https://francaisfacile.rfi.fr/', { en: 'easy news with transcripts (great for shadowing)', np: 'लिखित पाठसहित सजिलो समाचार (shadowing का लागि उत्तम)' }],
-          ['Radio-Canada · OHdio', 'https://ici.radio-canada.ca/ohdio', { en: 'Canadian radio and podcasts', np: 'क्यानडाली रेडियो र पोडकास्ट' }],
-          ['TCF Canada (official)', TCF.url, { en: 'format and sample questions', np: 'ढाँचा र नमुना प्रश्न' }],
-          ['TEF Canada (official)', TEF.url, { en: 'format and practice material', np: 'ढाँचा र अभ्यास सामग्री' }],
-        ].map(([name, url, d]) => (
-          <li key={url as string} className="flex flex-wrap items-baseline gap-x-2">
-            <a href={url as string} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-fr-link hover:underline">{name as string} <Icon name="external" className="size-3.5" /></a>
-            <span className="text-sm text-fr-mute">· <Bi en={(d as Text).en} np={(d as Text).np} /></span>
-          </li>
-        ))}
-      </ul>
-    </>
-  ),
+  '3-months': () => <PlanPage />,
   tips: () => (
     <>
       <DocTitle

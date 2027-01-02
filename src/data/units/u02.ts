@@ -56,7 +56,7 @@ To write a silent letter, think of the feminine: grande tells you that grand end
 Pencil a line through the silent letters of a text, then read it aloud. After two weeks you will not need the pencil. | पाठका मौन अक्षर पेन्सिलले काटेर ठूलो स्वरमा पढ्नुहोस्। दुई हप्तापछि पेन्सिल चाहिँदैन।
 A sleeping s, x, z, t or d can wake up before a vowel: les‿amis. That is linking, and it has its own lesson. | सुतेको s, x, z, t, d स्वरअघि ब्युँझिन सक्छ: les‿amis। यो शब्द जोड्ने नियम हो, छुट्टै पाठ छ।`),
       wrong: wrong(`Paris = पारीस | Paris = पारी | The last s is silent. | अन्तिम s मौन।
-ils parlent = पार्लोँ | ils parlent = पार्ल | -ent after ils is never spoken. | ils पछिको -ent कहिल्यै बोलिँदैन।
+ils parlent = पार्लाँ | ils parlent = पार्ल | -ent after ils is never spoken. | ils पछिको -ent कहिल्यै बोलिँदैन।
 hôtel = होतेल | hôtel = ओतेल | There is no ह sound in French. | फ्रेन्चमा ह आवाज छैन।
 petite = पुतीते | petite = पुतीत | Say the t and stop. Do not add ए. | t मा रोकिनुहोस्। ए नथप्नुहोस्।`),
       quiz: SILENT_QUIZ.slice(0, 10),
@@ -124,8 +124,8 @@ le{s} livres | les livres | Before a consonant the s sleeps: ले लीभ्
 les [a]mis | - | Now a vowel comes. The s wakes up. | अब स्वर आयो। s ब्युँझियो।
 le[s‿a]mis | les amis | It joins the next word and says z: ले जामी. | अर्को शब्दमा जोडिएर z भन्छ: ले जामी।`),
         scene(`Some letters change their sound | केही अक्षरको आवाज बदलिन्छ
-deu[x‿]ans | deux ans | x says z: दु जोँ. | x ले z भन्छ: दु जोँ।
-gran[d‿]homme | grand homme | d says t: ग्रोँ तोम. | d ले t भन्छ: ग्रोँ तोम।
+deu[x‿]ans | deux ans | x says z: दु जाँ. | x ले z भन्छ: दु जाँ।
+gran[d‿]homme | grand homme | d says t: ग्राँ तोम. | d ले t भन्छ: ग्राँ तोम।
 neu[f‿]heures | neuf heures | f says v: नु भुर. | f ले v भन्छ: नु भुर।`),
         scene(`n, k and r | n, k र r
 u[n‿]ami | un ami | n starts the next word: अँ नामी. | n ले अर्को शब्द सुरु गर्छ: अँ नामी।
@@ -162,7 +162,7 @@ Listening: a strange word that starts with z, n or t is often a link. Take the s
 Draw ‿ under your text before you read it aloud. | ठूलो स्वरमा पढ्नुअघि पाठमा ‿ चिन्ह लगाउनुहोस्।`),
       wrong: wrong(`les amis = ले आमी | les amis = ले जामी | Always link les with a vowel. | स्वरअघि les सधैँ जोडिन्छ।
 ils ont = ईल सोँ | ils ont = ईल जोँ | z = they have. s = they are. | ज = छ। स = हुन्।
-grand homme = ग्रोँ दोम | grand homme = ग्रोँ तोम | d says t when it links. | जोडिँदा d ले t भन्छ।
+grand homme = ग्राँ दोम | grand homme = ग्राँ तोम | d says t when it links. | जोडिँदा d ले t भन्छ।
 les héros = ले जेरो | les héros = ले एरो | That is « les zéros »! The special h refuses the link. | त्यो « les zéros » हो! विशेष h ले जोड मान्दैन।
 les zamis | les amis | You hear the z, but you do not write it. | z सुनिन्छ, लेखिँदैन।`),
       quiz: LIAISON_QUIZ.slice(0, 10),

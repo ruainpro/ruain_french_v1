@@ -31,10 +31,10 @@ const lesson: Lesson = {
         np: '५ वटा "दहाइ" शब्द सिक्नुहोस्: vingt, trente, quarante, cinquante, soixante। ६९ सम्मका सबै संख्या = दहाइ शब्द + तपाईंलाई आउने सानो संख्या।',
       },
       items: [
-        { num: 20, fr: 'vingt', say: 'van', dev: 'वाँ', en: 'twenty', np: 'बीस', memo: 'vingt = "van".', memoNp: "'वाँ'।" },
+        { num: 20, fr: 'vingt', say: 'van', dev: 'भेँ', en: 'twenty', np: 'बीस', memo: 'vingt = "van".', memoNp: "'भेँ'।" },
         { num: 30, fr: 'trente', say: 'tront', dev: 'त्राँत', en: 'thirty', np: 'तीस', memo: 'Starts like trois (3): 3 tens.', memoNp: 'trois (३) जस्तै सुरु: ३ दहाइ।' },
         { num: 40, fr: 'quarante', say: 'ka-ront', dev: 'काराँत', en: 'forty', np: 'चालीस', memo: 'Quarantine was 40 days (quarante jours).', memoNp: 'quarantine = ४० दिन (quarante jours)।' },
-        { num: 50, fr: 'cinquante', say: 'san-kont', dev: 'सँकाँत', en: 'fifty', np: 'पचास', memo: 'cinq (5) + -ante.', memoNp: 'cinq (५) + -ante।' },
+        { num: 50, fr: 'cinquante', say: 'san-kont', dev: 'सेँकाँत', en: 'fifty', np: 'पचास', memo: 'cinq (5) + -ante.', memoNp: 'cinq (५) + -ante।' },
         { num: 60, fr: 'soixante', say: 'swa-sont', dev: 'स्वासाँत', en: 'sixty', np: 'साठी', memo: 'x sounds like s: swa-SONT.', memoNp: "x को आवाज s: 'स्वासाँत'।" },
       ],
     },

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { LEVELS, topicKey, topicsOf, type LevelInfo } from '../data/levels'
 import type { Topic } from '../data/levels/types'
+import { SKILL_GLANCE } from '../data/glance'
 import { READY, STARTERS, sectionOfTopic } from '../data/myLearning'
 import { UNITS, unitKey } from '../data/units'
 import { topicTag, youtubeSearch } from '../data/tutorialLinks'
@@ -12,6 +13,7 @@ import { KINDS, linesOf, toMarkdown, type Line, type MyItem, type MyKind } from 
 import { download, safeUrl, useStore } from '../lib/store'
 import { useMy, type AnySection } from '../lib/useMy'
 import { BT, DocPage, DocTitle, Example, ExLine, H2, More, Note, PrevNext, UL } from '../components/Doc'
+import { GlanceOf } from '../components/Glance'
 import Icon from '../components/Icon'
 import { Formula } from '../components/LevelPics'
 import { ItemCard, ItemForm, field } from '../components/MyItems'
@@ -91,6 +93,17 @@ function Home() {
           </Link>
         )
       })}
+
+      <Link to="/my/combinations" data-combos className="card mt-5 flex items-center gap-4 p-4 hover:border-fr-blue">
+        <span className="text-4xl" aria-hidden="true">🧩</span>
+        <span className="min-w-0 flex-1"><span className="block font-display text-xl font-bold text-fr-link"><Bi en="All combinations" np="सबै जोडी" /></span><BT t={{ en: 'Every letter team and word join, with sound, reason and trick.', np: 'हरेक अक्षर जोडी र शब्द जोडाइ, आवाज, कारण र जुक्तिसहित।' }} /></span>
+        <span aria-hidden="true">❯</span>
+      </Link>
+      <Link to="/my/gallery" data-gallery className="card mt-3 flex items-center gap-4 p-4 hover:border-fr-blue">
+        <span className="text-4xl" aria-hidden="true">🖼️</span>
+        <span className="min-w-0 flex-1"><span className="block font-display text-xl font-bold text-fr-link"><Bi en="Pictures and PDFs" np="चित्र र PDF" /></span><BT t={{ en: 'Every poster, memory picture and PDF in one place, for quick review.', np: 'सबै पोस्टर, सम्झने चित्र र PDF एकै ठाउँमा, छिटो दोहोर्याउन।' }} /></span>
+        <span aria-hidden="true">❯</span>
+      </Link>
 
       <H2 t={{ en: 'My notebook', np: 'मेरो कापी' }} />
       <p className="mb-4"><BT t={{ en: 'Finished lessons, notes, words and links, sorted by skill.', np: 'सकेका पाठ, नोट, शब्द र लिङ्क, सीपअनुसार।' }} /></p>
@@ -276,7 +289,7 @@ function SectionPage({ section, number }: { section: AnySection; number: number 
   const [params] = useSearchParams()
   const sub = params.get('sub')
   const { id, own } = section
-  const [tab, setTab] = useState<Tab>(own || sub ? 'mine' : 'learn')
+  const [tab, setTab] = useState<Tab>(own || sub || params.get('tab') === 'mine' ? 'mine' : 'learn')
   const [seenSub, setSeenSub] = useState(sub)
   if (sub !== seenSub) {
     setSeenSub(sub)
@@ -334,6 +347,7 @@ function SectionPage({ section, number }: { section: AnySection; number: number 
 
       {tab === 'learn' && starter && (
         <div className="animate-slide-up">
+          {SKILL_GLANCE[id] && <GlanceOf key={id} g={SKILL_GLANCE[id]} />}
           <H2 t={{ en: '💡 Tips and tricks', np: '💡 सुझाव र जुक्ति' }} />
           <UL items={starter.tips} />
           <H2 t={{ en: '🧠 Things to remember', np: '🧠 सम्झने कुरा' }} />
@@ -357,7 +371,7 @@ function SectionPage({ section, number }: { section: AnySection; number: number 
       {tab === 'practise' && (
         <div className="animate-slide-up">
           {!own && own1.length > 0 && <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={onlyMine} onChange={(e) => setOnlyMine(e.target.checked)} className="size-5" /> <Bi en="Only what I added" np="मैले थपेका मात्र" /></label>}
-          <MyPractice key={String(onlyMine)} lines={lines} />
+          <MyPractice key={String(onlyMine)} lines={lines} name={`My words · ${section.en}`} section={id} />
         </div>
       )}
       {tab === 'links' && ready && <LinksTab id={id} />}
